@@ -1,0 +1,82 @@
+# Build FramesLean from scratch and run its checks: file hashes, the pinned statements, a clean build of Frames36 and
+# FramesTau (sorry only in the two pinned statements; the known linter warnings must equal ci/warning_baseline.tsv),
+# and the axiom audit. The steps are those of the README's "Build and check" section.
+name: build
+on:
+  push:
+    branches: [main]
+  pull_request: {}
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (elan-init.sh of elan v4.5.0, checked; the toolchain comes from lean-toolchain)
+        timeout-minutes: 3
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/36ddaff586712bd1b667caf5ee2a55137eb5a89a/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          [ "$(git hash-object "$RUNNER_TEMP/elan-init.sh")" = ab8c346be2d665b2c77a6eba0dc2338c43413a9c ] || { echo 'elan-init.sh differs from the pinned version'; exit 1; }
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          mkdir -p "$RUNNER_TEMP/logs"
+      - name: File hashes and pinned statements
+        timeout-minutes: 2
+        run: |
+          L="$RUNNER_TEMP/logs"
+          echo "tree: $(git rev-parse 'HEAD^{tree}')" | tee "$L/shas.txt"
+          printf '%s\n' '5cdc285021c78930159f5321449389c0b3d85a6198b02598de422282773d101b  Frames36/Statement.lean' \
+            '10e2da1e02abb915b7ae09ddc07559cd51f2c2d79258333f1506fa8a4cc97d0c  FramesTau/Statement.lean' \
+            | sha256sum -c | tee -a "$L/shas.txt"
+          sha256sum -c SHA256SUMS | tee "$L/sha256sums.log"
+          echo "SHA256SUMS: $(grep -c ': OK$' "$L/sha256sums.log") files OK" | tee -a "$L/shas.txt"
+          git ls-files -- . ':!SHA256SUMS' ':!.github' ':!CITATION.cff' | LC_ALL=C sort > "$L/tracked.txt"
+          sed 's/^[0-9a-f]\{64\}  //' SHA256SUMS | LC_ALL=C sort > "$L/listed.txt"
+          cmp "$L/tracked.txt" "$L/listed.txt" || { echo 'FILE LIST: tracked files and SHA256SUMS differ'; diff "$L/tracked.txt" "$L/listed.txt"; exit 1; }
+          echo "FILE LIST OK: every tracked file is in SHA256SUMS" | tee -a "$L/shas.txt"
+          find Frames36 FramesTau -name '*.lean' | LC_ALL=C sort | sed 's#\.lean$##; s#/#.#g' > "$L/modules.txt"
+          echo "modules: $(wc -l < "$L/modules.txt")" | tee -a "$L/shas.txt"
+      - name: Mathlib cache (a cache miss stops the build instead of compiling Mathlib)
+        timeout-minutes: 5
+        run: |
+          L="$RUNNER_TEMP/logs"
+          lake exe cache get 2>&1 | tail -5
+          if ! lake build --no-build Mathlib > "$L/cache_check.log" 2>&1; then
+            tail -20 "$L/cache_check.log"
+            echo 'CACHE MISS: Mathlib would be compiled from source; stopping'; exit 1
+          fi
+          echo 'CACHE OK: all Mathlib modules present'
+          [ ! -e .lake/build ] || { echo 'NOT CLEAN: .lake/build exists before the build'; exit 1; }
+          { lean --version; lake --version; } | tee -a "$L/shas.txt"
+          cp lake-manifest.json "$L/lake-manifest.json.txt"
+      - name: Clean build of Frames36 and FramesTau, and the build check (known warnings pinned)
+        timeout-minutes: 6
+        run: |
+          L="$RUNNER_TEMP/logs"
+          lake build Frames36 FramesTau 2>&1 | tee "$L/build.log"
+          bash ci/check_build.sh "$L/build.log" "$L/modules.txt" | tee "$L/check.log"
+      - name: Axiom audit against the expected table
+        timeout-minutes: 3
+        run: |
+          L="$RUNNER_TEMP/logs"
+          for f in Frames36/AxiomAudit.lean FramesTau/AxiomAudit.lean FramesTau/AxiomAudit2.lean; do
+            echo "== $f" >> "$L/audit.log"
+            lake env lean "$f" 2>&1 | tee -a "$L/audit.log"
+          done
+          python3 -I ci/audit_check.py "$L/audit.log" | tee "$L/audit_table.log"
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          retention-days: 30
+          path: ${{ runner.temp }}/logs/

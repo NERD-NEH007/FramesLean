@@ -1,0 +1,25 @@
+# FramesLean known build warnings: exact count per (file, message), from a clean build of these sources
+# (Lean 4.33.0, Mathlib db584cd6d46c92f209a44c0f1c829460d327499d). Columns: count, kind (W: a warning line,
+# line and column dropped; L: another line containing 'warning:'), file, message. Read by ci/check_build.sh.
+17	L	-	Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+8	W	Frames36/Attain.lean	Unused tactic linter: `all_goals
+20	W	Frames36/Attain.lean	Unused tactic linter: `all_goals (try norm_num)` does nothing
+17	W	Frames36/Attain.lean	Unused tactic linter: `all_goals (try ring_nf)` does nothing
+6	W	Frames36/Attain.lean	Unused tactic linter: `all_goals (try simp only [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3), s_pow])` does nothing
+49	W	Frames36/Attain.lean	this tactic is never executed
+6	W	Frames36/Statement.lean	declaration uses `sorry`
+1	W	FramesTau/F0Tau.lean	This simp argument is unused:
+2	W	FramesTau/Spectral.lean	This simp argument is unused:
+2	W	FramesTau/Statement.lean	declaration uses `sorry`
+1	W	FramesTau/StatementChecks.lean	This simp argument is unused:
+21	W	FramesTau/VertexSum.lean	This simp argument is unused:
+1	W	FramesTau/WeightedFivePoint.lean	`push_neg` has been deprecated. Prefer using `push Not` instead.
+2	W	FramesTau/WeightedFivePointCore.lean	Variable name `h45` is not explicitly referenced.
+5	W	FramesTau/WeightedFivePointCore.lean	Variable name `hD12` is not explicitly referenced.
+1	W	FramesTau/WeightedFivePointCore.lean	Variable name `hD34` is not explicitly referenced.
+1	W	FramesTau/WeightedFivePointCore.lean	Variable name `ha2` is not explicitly referenced.
+1	W	FramesTau/WeightedFivePointCore.lean	Variable name `hc4` is not explicitly referenced.
+1	W	FramesTau/WeightedFivePointCore.lean	Variable name `hd2` is not explicitly referenced.
+1	W	FramesTau/WeightedFivePointCore.lean	Variable name `hd4` is not explicitly referenced.
+1	W	FramesTau/WeightedFivePointCore.lean	Variable name `hd5` is not explicitly referenced.
+4	W	FramesTau/WeightedFivePointCore.lean	Variable name `hm` is not explicitly referenced.
