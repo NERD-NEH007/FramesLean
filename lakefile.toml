@@ -1,5 +1,6 @@
 name = "FramesLean"
-defaultTargets = ["Frames36", "FramesTau"]
+defaultTargets = ["Frames36", "FramesTau", "Frames37", "RectangularCB", "FramesCeiling", "BaseFive", "DualFive",
+  "Uniqueness", "Local37", "ETF6", "Five", "Unbiased", "PrimeFourier", "Paley"]
 
 # One shared pin for every result: Lean v4.33.0 (lean-toolchain) and this Mathlib revision.
 [[require]]
@@ -7,7 +8,7 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
 
-# One library per result, one folder and one namespace each.
+# One library per folder.
 [[lean_lib]]
 name = "Frames36"
 globs = ["Frames36.+"]
@@ -15,3 +16,51 @@ globs = ["Frames36.+"]
 [[lean_lib]]
 name = "FramesTau"
 globs = ["FramesTau.+"]
+
+[[lean_lib]]
+name = "Frames37"
+globs = ["Frames37.+"]
+
+[[lean_lib]]
+name = "RectangularCB"
+globs = ["RectangularCB.+"]
+
+[[lean_lib]]
+name = "FramesCeiling"
+globs = ["FramesCeiling.+"]
+
+[[lean_lib]]
+name = "BaseFive"
+globs = ["BaseFive.+"]
+
+[[lean_lib]]
+name = "DualFive"
+globs = ["DualFive.+"]
+
+[[lean_lib]]
+name = "Uniqueness"
+globs = ["Uniqueness.+"]
+
+[[lean_lib]]
+name = "Local37"
+globs = ["Local37.+"]
+
+[[lean_lib]]
+name = "ETF6"
+globs = ["ETF6.+"]
+
+[[lean_lib]]
+name = "Five"
+globs = ["Five.+"]
+
+[[lean_lib]]
+name = "Unbiased"
+globs = ["Unbiased.+"]
+
+[[lean_lib]]
+name = "PrimeFourier"
+globs = ["PrimeFourier.+"]
+
+[[lean_lib]]
+name = "Paley"
+globs = ["Paley.+"]

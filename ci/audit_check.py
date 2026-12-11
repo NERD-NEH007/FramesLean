@@ -1,8 +1,8 @@
 """FramesLean: check the `#print axioms` output of the library's audit files against one expected table.
-The audit files are Frames36/AxiomAudit.lean, FramesTau/AxiomAudit.lean and FramesTau/AxiomAudit2.lean, elaborated
-with `lake env lean` into one log. Exit 0 only if every expected name is printed with the expected axioms (every time
-it is printed), nothing unexpected is printed, and no ofReduceBool / trustCompiler appears.
-  exact:  exactly the three standard axioms;
+The audit files are the AxiomAudit*.lean files of the library folders (the README's "Build and check" section),
+elaborated with `lake env lean` into one log. Exit 0 only if every expected name is printed with the expected axioms
+(every time it is printed), nothing unexpected is printed, and no ofReduceBool / trustCompiler appears.
+  exact:  exactly the listed axioms (the three standard axioms; a few lemmas use a subset of them);
   has:    must include sorryAx (a pinned statement keeps its own `sorry`: the audit's built-in check).
   python3 -I ci/audit_check.py LOG
 """
@@ -23,6 +23,125 @@ for _n in ('FramesTau.Release.tau_bound', 'FramesTau.qf_eq', 'FramesTau.tau_star
     EXPECT[_n] = ('exact', STD)
 EXPECT['FramesTau.tau_bound'] = ('has', 'sorryAx')
 EXPECT['FramesTau.F0_tau'] = ('has', 'sorryAx')
+# Frames37: the (7,3) frame attains 1/49, so M_C(3,7) >= 1/49 (the upper bound is open). No sorry anywhere.
+for _n in ('all_ge', 'minN_eq', 'value_classes', 'multiplicities', 'sum_eq_one', 'attainment', 'equal_norm',
+           'equiangular', 'fourier_entry', 'conj_e', 'scale_prod', 'row_orthogonality', 'parseval', 'period_sum',
+           'period_prod', 'gram_difference', 'gram_diag', 'gram_edge', 'gram_reverse', 'gram_minor', 'minor_value',
+           'MC37_bddAbove', 'MC37_nonempty', 'MC37_lower', 'Release.attainment', 'Release.F_parseval', 'Release.F_ge',
+           'Release.F_sum', 'Release.MC37_nonempty', 'Release.MC37_bddAbove', 'Release.MC37_lower', 'tripleN_eq',
+           'triples_nonempty', 'class_counts', 'cycle_lines', 'fano_incidence'):
+    EXPECT['Frames37.' + _n] = ('exact', STD)
+# RectangularCB: rectangular Cauchy-Binet, its complex corollaries and the 3 x 6 specialization. No sorry anywhere.
+for _n in ('cauchyBinet36', 'sum_normSq', 'sum_normSq_parseval', 'det_mul_embeddings', 'det_mul',
+           'enumerate_injective', 'enumerate_surjective', 'enumeration_apply'):
+    EXPECT['RectangularCB.' + _n] = ('exact', STD)
+
+# FramesCeiling (with Real), BaseFive, DualFive: the five-sixths ceiling over C and R, M_C(2,5) = M_C(3,5) = 1/12. No sorry anywhere.
+for _n in ('CeilingProof.min_le', 'CeilingProof.le_min', 'CeilingProof.floor_injective',
+           'CeilingProof.coordinate_parseval', 'CeilingProof.floors_nonempty', 'CeilingProof.floor_le_one',
+           'CeilingProof.floors_bddAbove', 'CeilingProof.floor_equivalence', 'CeilingProof.sup_bridge',
+           'CeilingProof.mass_eq_sum', 'CeilingProof.minor_le_mass', 'CeilingProof.floor_le_mass',
+           'CeilingProof.minor_left', 'CeilingProof.whiten', 'CeilingProof.normalize_floor',
+           'CeilingProof.complete_rows', 'CeilingProof.link_transfer', 'CeilingProof.energy_sum',
+           'CeilingProof.large_column', 'CeilingProof.deletion_mass', 'CeilingProof.deletion',
+           'CeilingProof.complementary_blocks', 'CeilingProof.complementary_frame', 'CeilingProof.dual',
+           'CeilingProof.base_two', 'CeilingProof.link', 'CeilingProof.at_rank', 'CeilingProof.complex_ceiling',
+           'CeilingProof.complex_floor_ceiling', 'CeilingProof.complex_sup_ceiling',
+           'FramesCeiling.Release.complex_ceiling', 'FramesCeiling.Release.complex_floor_ceiling',
+           'FramesCeiling.Release.complex_sup_ceiling', 'FramesCeiling.Release.real_ceiling',
+           'FramesCeiling.Release.real_floor_ceiling', 'FramesCeiling.Release.real_sup_ceiling',
+           'RealCeilingProof.embed_gram', 'RealCeilingProof.embed_parseval', 'RealCeilingProof.embed_minor',
+           'RealCeilingProof.embed_min', 'RealCeilingProof.embed_floor', 'RealCeilingProof.bddAbove',
+           'RealCeilingProof.real_of_complex', 'RealCeilingProof.real_ceiling', 'RealCeilingProof.real_floor_ceiling',
+           'RealCeilingProof.real_sup_ceiling', 'BaseFive.D_symm', 'BaseFive.D_diag', 'BaseFive.minor_pair',
+           'BaseFive.ordered_sum', 'BaseFive.homogeneous', 'BaseFive.upper', 'BaseFive.W_parseval',
+           'BaseFive.triple_factor', 'BaseFive.W_floor', 'BaseFive.Release.min_le', 'BaseFive.Release.attainment',
+           'BaseFive.Release.pointwise', 'BaseFive.Release.feasible_upper', 'BaseFive.Release.attained_floor',
+           'BaseFive.Release.nonempty', 'BaseFive.Release.bddAbove', 'BaseFive.Release.exact_value',
+           'DualFive.attained_floor', 'DualFive.upper', 'DualFive.pointwise', 'DualFive.attainment',
+           'DualFive.nonempty', 'DualFive.bddAbove', 'DualFive.exact_value'):
+    EXPECT[_n] = ('exact', STD)
+
+# Uniqueness: two unbiased bases attain both optima; equal norms and the link matching at an optimizer. No sorry anywhere.
+for _n in ('Uniqueness.witness_in_orbit', 'Uniqueness.link_lb', 'Uniqueness.equal_energy_of_minor',
+           'Uniqueness.eig_closed', 'Uniqueness.box_closed', 'Uniqueness.minor_of_closed_box',
+           'Uniqueness.triple_floor', 'Uniqueness.minor_optimal_of_tau_and_equal_energy', 'Uniqueness.unit_at_two',
+           'Uniqueness.unit_at_three', 'Uniqueness.pasch_det', 'Uniqueness.two_triple_chart',
+           'Uniqueness.orbit_attains', 'Uniqueness.no_collision', 'Uniqueness.same_side_floor',
+           'Uniqueness.five_point_matching', 'Uniqueness.optimizer_links'):
+    EXPECT[_n] = ('exact', STD)
+
+# Local37: the local statement at the (7,3) ETF; ChartCertificate is a hypothesis of local_theorem, not an axiom. No sorry anywhere.
+for _n in ('Local37.closest', 'Local37.chord_trace', 'Local37.overlap_lower', 'Local37.graph_det_lower',
+           'Local37.resolution', 'Local37.graph_exists', 'Local37.radius_bound', 'Local37.chart_zero',
+           'Local37.strict_minor', 'Local37.phase_real', 'Local37.horizontal_of_max', 'Local37.orbit_value',
+           'Local37.local_theorem', 'Local37.gram_simplex', 'Local37.pack_zero', 'Local37.packed_entries',
+           'Local37.packed_simplex', 'Local37.continuous_phased', 'Local37.continuous_chord', 'Local37.maximum_overlap',
+           'Local37.eval_fin_sum', 'Local37.repunit_div', 'Local37.checked_bounds', 'Local37.cross_zero',
+           'Local37.complement_parseval', 'Local37.frob_entries', 'Local37.chart_gram', 'Local37.normalization',
+           'Local37.phases_comp', 'Local37.phases_one', 'Local37.phase_cross', 'Local37.phase_min',
+           'Local37.phase_left', 'Local37.unitary_min', 'Local37.label_cross', 'Local37.label_parseval',
+           'Local37.label_undo', 'Local37.label_dist', 'Local37.label_min'):
+    EXPECT[_n] = ('exact', STD)
+EXPECT['Local37.checked_entry'] = ('exact', {'Quot.sound', 'propext'})
+EXPECT['Local37.eval_sub'] = ('exact', {'Quot.sound', 'propext'})
+EXPECT['Local37.eval_add'] = ('exact', {'propext'})
+EXPECT['Local37.eval_mul'] = ('exact', {'propext'})
+EXPECT['Local37.digit_shift'] = ('exact', {'propext'})
+EXPECT['Local37.digit_bits'] = ('exact', {'propext'})
+EXPECT['Local37.eval_decode'] = ('exact', {'Quot.sound', 'propext'})
+EXPECT['Local37.repunit_formula'] = ('exact', {'Quot.sound', 'propext'})
+EXPECT['Local37.eval_ones'] = ('exact', {'propext'})
+EXPECT['Local37.eval_unique'] = ('exact', {'Quot.sound', 'propext'})
+EXPECT['Local37.digit_uniform'] = ('exact', {'Quot.sound', 'propext'})
+
+# ETF6, Five, Unbiased, PrimeFourier, Paley: the exact frame quantities. No sorry anywhere.
+for _n in ('ETF6.checked_pairs', 'ETF6.checked_real', 'ETF6.check_sound', 'ETF6.gram_formula', 'ETF6.comparison',
+           'ETF6.atNode0', 'ETF6.atNode1', 'ETF6.atNode2', 'ETF6.atNode3', 'ETF6.atNode4', 'ETF6.atNode5',
+           'ETF6.atNode6', 'ETF6.atNode7', 'ETF6.atNode8', 'ETF6.atNode9', 'ETF6.atNode10', 'ETF6.atNode11',
+           'ETF6.atNode12', 'ETF6.atNode13', 'ETF6.atNode14', 'ETF6.atNode15', 'ETF6.atNode16', 'ETF6.atNode17',
+           'ETF6.atNode18', 'ETF6.atNode19', 'ETF6.atNode20', 'ETF6.atNode21', 'ETF6.complete_tree',
+           'ETF6.conference_triangle', 'ETF6.negative_triangle', 'ETF6.normalized_triangle', 'ETF6.coeff_pos',
+           'ETF6.coeff_sq', 'ETF6.seidel_facts', 'ETF6.etf_triangle', 'ETF6.forms_correct', 'ETF6.targets_correct',
+           'ETF6.reindex_six', 'ETF6.opposite_pairs', 'ETF6.verified0', 'ETF6.verified1', 'ETF6.verified2',
+           'ETF6.verified3', 'ETF6.verified4', 'ETF6.verified5', 'ETF6.verified6', 'ETF6.verified7', 'ETF6.verified40',
+           'ETF6.verified41', 'ETF6.verified42', 'ETF6.verified43', 'ETF6.verified44', 'ETF6.verified8',
+           'ETF6.verified9', 'ETF6.verified10', 'ETF6.verified11', 'ETF6.verified12', 'ETF6.verified13',
+           'ETF6.verified14', 'ETF6.verified15', 'ETF6.verified16', 'ETF6.verified17', 'ETF6.verified18',
+           'ETF6.verified19', 'ETF6.verified20', 'ETF6.verified21', 'ETF6.verified22', 'ETF6.verified23',
+           'ETF6.verified24', 'ETF6.verified25', 'ETF6.verified26', 'ETF6.verified27', 'ETF6.verified28',
+           'ETF6.verified29', 'ETF6.verified30', 'ETF6.verified31', 'ETF6.verified32', 'ETF6.verified33',
+           'ETF6.verified34', 'ETF6.verified35', 'ETF6.verified36', 'ETF6.verified37', 'ETF6.verified38',
+           'ETF6.verified39', 'Five.saturation', 'FiveCensus.size0', 'FiveCensus.size1', 'FiveCensus.size2',
+           'FiveCensus.size3', 'FiveCensus.size4', 'FiveCensus.size5', 'FiveCensus.spectrum_checked',
+           'FiveCensus.sorted_covers', 'FiveCensus.enumerated', 'FiveCensus.primitive', 'FiveCensus.char_add',
+           'FiveCensus.char_unit', 'FiveCensus.char_sub', 'FiveCensus.char_real', 'Five.dephased_classification',
+           'Five.classification', 'Five.moment_dual', 'FiveCensus.det_evaluate', 'FiveCensus.norm_evaluate',
+           'Five.vanishing_five', 'Five.orthomorphisms', 'FiveCensus.fourier_floor', 'FiveCensus.exact_unbiased_five',
+           'Five.expansion', 'Five.recurrence', 'Five.saturated_moments', 'Five.equal_phases', 'Five.fifth_roots',
+           'Unbiased.exact_two', 'Unbiased.exact_three', 'Unbiased.exact_four', 'Unbiased.exact_five',
+           'Unbiased.four_dephased', 'Unbiased.dimension_four', 'Unbiased.paired_minor', 'Unbiased.reindex_volume',
+           'Unbiased.paired_spectrum', 'Unbiased.dimension_three', 'Unbiased.dimension_two',
+           'PrimeFourier.binomial_det_ne_zero', 'PrimeFourier.alternant_factor', 'PrimeFourier.at_one',
+           'PrimeFourier.prime_fourier_minor', 'PrimeFourier.finite_border', 'PrimeFourier.border_floor_finite',
+           'PrimeFourier.progression_floor', 'PrimeFourier.power_inj', 'PrimeFourier.power_primitive',
+           'PrimeFourier.product_one_sub', 'PrimeFourier.squared_difference_product', 'PrimeFourier.integer_product',
+           'PrimeFourier.norm_floor', 'PrimeFourier.minor_scale', 'PrimeFourier.progression_value',
+           'PrimeFourier.exact_family', 'PrimeFourier.stable_floor', 'PrimeFourier.residue_floor',
+           'PrimeFourier.stable_reference', 'PrimeFourier.reference_value', 'PrimeFourier.border_pivot',
+           'PrimeFourier.paley_family', 'PrimeFourier.paley_relative_density', 'PrimeFourier.relative_density_limit',
+           'PrimeFourier.square_or_neg', 'PrimeFourier.stable_invariant', 'PrimeFourier.invariant',
+           'PrimeFourier.prime_dvd_eval_one', 'PrimeFourier.nonzero_specialization', 'PrimeFourier.consecutive_minor',
+           'Paley.conference', 'Paley.census', 'Paley.det_gram_quad', 'Paley.minor_formula', 'Paley.distribution',
+           'Paley.hermitian', 'Paley.idempotent', 'Paley.gram_trace', 'Paley.realization', 'Paley.paley_distribution'):
+    EXPECT[_n] = ('exact', STD)
+EXPECT['ETF6.distinct_vertices'] = ('exact', {'propext'})
+EXPECT['ETF6.ordered_pair'] = ('exact', {'propext'})
+EXPECT['ETF6.other_indices'] = ('exact', {'propext'})
+EXPECT['PrimeFourier.stable_zeroRows'] = ('exact', {'Quot.sound', 'propext'})
+EXPECT['PrimeFourier.stable_of_residue'] = ('exact', {'Quot.sound', 'propext'})
+EXPECT['Paley.sign_skew'] = ('exact', {'Quot.sound', 'propext'})
+EXPECT['Paley.sign_sq'] = ('exact', {'Quot.sound', 'propext'})
 
 
 def main(path):

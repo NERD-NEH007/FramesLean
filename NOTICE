@@ -2,3 +2,7 @@ FramesLean
 Copyright 2026 Ethan Hendren
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+RectangularCB/Determinant.lean adapts code from Mathlib and keeps its copyright header:
+Copyright (c) 2018 Kenny Lau. Released under the Apache License, Version 2.0.
+Authors: Kenny Lau, Chris Hughes, Anne Baanen.

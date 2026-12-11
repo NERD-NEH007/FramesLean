@@ -1,6 +1,6 @@
-# Build FramesLean from scratch and run its checks: file hashes, the pinned statements, a clean build of Frames36 and
-# FramesTau (sorry only in the two pinned statements; the known linter warnings must equal ci/warning_baseline.tsv),
-# and the axiom audit. The steps are those of the README's "Build and check" section.
+# Build FramesLean from scratch and run its checks: file hashes, the nine pinned statements, a clean build of every
+# library (sorry only in the two pinned statements of Frames36 and FramesTau; the known linter warnings must equal
+# ci/warning_baseline.tsv), and the axiom audit. The steps are those of the README's "Build and check" section.
 name: build
 on:
   push:
@@ -15,10 +15,18 @@ concurrency:
 defaults:
   run:
     shell: bash
+env:
+  LIBS: Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley
+  AUDITS: >-
+    Frames36/AxiomAudit.lean FramesTau/AxiomAudit.lean FramesTau/AxiomAudit2.lean Frames37/AxiomAudit.lean
+    RectangularCB/AxiomAudit.lean FramesCeiling/AxiomAudit.lean FramesCeiling/Real/AxiomAudit.lean
+    BaseFive/AxiomAudit.lean DualFive/AxiomAudit.lean Uniqueness/AxiomAudit.lean Local37/AxiomAudit.lean
+    ETF6/AxiomAudit.lean Five/AxiomAudit.lean Unbiased/AxiomAudit.lean PrimeFourier/AxiomAudit.lean
+    Paley/AxiomAudit.lean
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 9
+    timeout-minutes: 23
     steps:
       - uses: actions/checkout@v4
       - name: Install elan (elan-init.sh of elan v4.5.0, checked; the toolchain comes from lean-toolchain)
@@ -36,6 +44,13 @@ jobs:
           echo "tree: $(git rev-parse 'HEAD^{tree}')" | tee "$L/shas.txt"
           printf '%s\n' '5cdc285021c78930159f5321449389c0b3d85a6198b02598de422282773d101b  Frames36/Statement.lean' \
             '10e2da1e02abb915b7ae09ddc07559cd51f2c2d79258333f1506fa8a4cc97d0c  FramesTau/Statement.lean' \
+            'f7333167abade007c6425beeb0b4e60eb4b398b181f574eab4a71259de8172f8  Frames37/Statement.lean' \
+            'cbbcfe83c673ee228d3c5a1ee680e014e88155ae09569b89fe9e71331835daa3  RectangularCB/Statement.lean' \
+            '1556b70afbf73efa83e78b4f1a9cea4e2d6e3598db850ee4f7c8f30124b50e61  FramesCeiling/Statement.lean' \
+            '5e548abd3bebf4ead42f0df01daccb8ec36a213d04b991502f2c1246364d51e9  FramesCeiling/Real/Statement.lean' \
+            '4cbae747c810e11983e4fb3745e81989a67942eb32edb685f95bb9405639b3f0  BaseFive/Statement.lean' \
+            'a8bd79afa2de8cf5fe89011b0192b09f31e4e206787eb1dcd8acee94bc3de398  DualFive/Statement.lean' \
+            '9b3e693f0d0f66fb778fe663356008796fd4819cd00d7db7ad7ab5e06b9f07dc  Local37/Statement.lean' \
             | sha256sum -c | tee -a "$L/shas.txt"
           sha256sum -c SHA256SUMS | tee "$L/sha256sums.log"
           echo "SHA256SUMS: $(grep -c ': OK$' "$L/sha256sums.log") files OK" | tee -a "$L/shas.txt"
@@ -43,7 +58,7 @@ jobs:
           sed 's/^[0-9a-f]\{64\}  //' SHA256SUMS | LC_ALL=C sort > "$L/listed.txt"
           cmp "$L/tracked.txt" "$L/listed.txt" || { echo 'FILE LIST: tracked files and SHA256SUMS differ'; diff "$L/tracked.txt" "$L/listed.txt"; exit 1; }
           echo "FILE LIST OK: every tracked file is in SHA256SUMS" | tee -a "$L/shas.txt"
-          find Frames36 FramesTau -name '*.lean' | LC_ALL=C sort | sed 's#\.lean$##; s#/#.#g' > "$L/modules.txt"
+          find $LIBS -name '*.lean' | LC_ALL=C sort | sed 's#\.lean$##; s#/#.#g' > "$L/modules.txt"
           echo "modules: $(wc -l < "$L/modules.txt")" | tee -a "$L/shas.txt"
       - name: Mathlib cache (a cache miss stops the build instead of compiling Mathlib)
         timeout-minutes: 5
@@ -58,17 +73,17 @@ jobs:
           [ ! -e .lake/build ] || { echo 'NOT CLEAN: .lake/build exists before the build'; exit 1; }
           { lean --version; lake --version; } | tee -a "$L/shas.txt"
           cp lake-manifest.json "$L/lake-manifest.json.txt"
-      - name: Clean build of Frames36 and FramesTau, and the build check (known warnings pinned)
-        timeout-minutes: 6
+      - name: Clean build of every library, and the build check (known warnings pinned)
+        timeout-minutes: 15
         run: |
           L="$RUNNER_TEMP/logs"
-          lake build Frames36 FramesTau 2>&1 | tee "$L/build.log"
+          lake build $LIBS 2>&1 | tee "$L/build.log"
           bash ci/check_build.sh "$L/build.log" "$L/modules.txt" | tee "$L/check.log"
       - name: Axiom audit against the expected table
-        timeout-minutes: 3
+        timeout-minutes: 8
         run: |
           L="$RUNNER_TEMP/logs"
-          for f in Frames36/AxiomAudit.lean FramesTau/AxiomAudit.lean FramesTau/AxiomAudit2.lean; do
+          for f in $AUDITS; do
             echo "== $f" >> "$L/audit.log"
             lake env lean "$f" 2>&1 | tee -a "$L/audit.log"
           done

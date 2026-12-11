@@ -3,30 +3,103 @@
 Machine-checked results on frames, in Lean 4 with Mathlib. The library grows by one folder per result. A result enters
 the library only after an independent proof read and a clean rebuild from scratch.
 
-Library DOI: 10.5281/zenodo.24987009.
+Library DOI (all versions): 10.5281/zenodo.24987008. Version 1.0.0: 10.5281/zenodo.24987009. CHANGELOG.md lists what
+each version added.
 
-Version 1 holds two results, both about complex 3 × 6 Parseval frames (3 × 6 complex matrices F with F F* = I), from
-the paper "Erasure-robust Parseval frames: exact max–min minors and the optimality of unbiased bases",
-DOI 10.5281/zenodo.24987005.
+Most results are from the paper "Erasure-robust Parseval frames: exact max–min minors and the optimality of unbiased
+bases", DOI 10.5281/zenodo.24987005; theorem numbers below are those of that version of the paper. A frame here is a
+complex (or real) d × n matrix F with F F* = I (a Parseval frame); m(F) is the least squared modulus of its d × d
+minors, M(d,n) the supremum of m over all such F, and ρ(d,n) = C(n,d) · M(d,n).
 
 ## Results
 
 | Result | Lean (folder, pinned statement) | What is machine-checked | Axioms of the released theorems |
 |---|---|---|---|
-| M_C(3,6) = 1/24 | `Frames36/`, `Frames36/Statement.lean` (sha256 in SHA256SUMS) | The 1/24 bound (24 · min ≤ Σ over the 20 triples, for every complex 3 × 6 matrix), the two-MUB attainment, the 3 × 6 Cauchy–Binet identity and M_C(3,6) = 1/24 | propext, Classical.choice, Quot.sound |
-| max τ = 1/2 − 1/√6 | `FramesTau/`, `FramesTau/Statement.lean` (sha256 in SHA256SUMS) | The bound τ(F) ≤ 1/2 − 1/√6 for every complex 3 × 6 Parseval frame, and its attainment by two MUBs | propext, Classical.choice, Quot.sound |
+| M_C(3,6) = 1/24 | `Frames36/`, `Frames36/Statement.lean` | The 1/24 bound (24 · min ≤ Σ over the 20 triples, for every complex 3 × 6 matrix), the two-MUB attainment, the 3 × 6 Cauchy–Binet identity and M_C(3,6) = 1/24 (Theorem 3.1) | propext, Classical.choice, Quot.sound |
+| max τ = 1/2 − 1/√6 | `FramesTau/`, `FramesTau/Statement.lean` | The bound τ(F) ≤ 1/2 − 1/√6 for every complex 3 × 6 Parseval frame, and its attainment by two MUBs (Theorem 5.5, the bound) | propext, Classical.choice, Quot.sound |
+| M_C(3,7) ≥ 1/49 (upper bound open) | `Frames37/`, `Frames37/Statement.lean` | The (7,3) equiangular tight frame (rows 1, 2, 4 of the 7-point Fourier matrix, scaled by 1/√7) is Parseval and its least squared 3 × 3 minor is 1/49 (21 minors equal 1/49 and 14 equal 2/49); hence M_C(3,7) ≥ 1/49 | propext, Classical.choice, Quot.sound |
+| Rectangular Cauchy–Binet | `RectangularCB/`, `RectangularCB/Statement.lean` | det(A B) = Σ over k-element column sets s of det A_s · det B_s, for A a k × n and B an n × k matrix over any commutative ring; the complex squared-minor corollary; the 3 × 6 identity of Frames36 derived from it | propext, Classical.choice, Quot.sound |
+| The five-sixths ceiling | `FramesCeiling/` (with `FramesCeiling/Real/`), `FramesCeiling/Statement.lean`, `FramesCeiling/Real/Statement.lean` | C(n,d) · m(F) ≤ 5/6 for every Parseval frame F with d ≥ 2, n − d ≥ 2 and n ≥ 5, over ℂ and over ℝ, in three forms: pointwise, for feasible floors, and for the supremum ρ(d,n) ≤ 5/6 (Theorem 4.1, first sentence) | propext, Classical.choice, Quot.sound |
+| M_C(2,5) = 1/12 | `BaseFive/`, `BaseFive/Statement.lean` | Every complex 2 × 5 Parseval frame has m ≤ 1/12; an explicit frame attains it; M_C(2,5) = 1/12 | propext, Classical.choice, Quot.sound |
+| M_C(3,5) = 1/12 | `DualFive/`, `DualFive/Statement.lean` | Every complex 3 × 5 Parseval frame has m ≤ 1/12; some frame attains it; M_C(3,5) = 1/12 (Theorem 4.1) | propext, Classical.choice, Quot.sound |
+| Two unbiased bases attain both optima | `Uniqueness/` (no separate statement file) | Every frame of the form in Theorem 3.2 is Parseval with m = 1/24 and τ = 1/2 − 1/√6; every frame with m = 1/24 has six equal column norms and the link matching of the proof of Theorem 3.2; equal norms and τ = 1/2 − 1/√6 give m = 1/24. Uniqueness itself is not formalized | propext, Classical.choice, Quot.sound |
+| A local statement at the (7,3) ETF, conditional | `Local37/`, `Local37/Statement.lean` | Conditional on the hypothesis `Local37.ChartCertificate` (not proved here): every Parseval frame within chordal orbit distance 9/41 of the (7,3) ETF has m ≤ 1/49, with equality exactly on the orbit (compare Proposition 7.2) | propext, Classical.choice, Quot.sound; `Local37.ChartCertificate` is an explicit hypothesis, not an axiom |
+| The (6,3) ETFs | `ETF6/` (no separate statement file) | Every complex (6,3) equiangular tight frame has m = (5 − √5)/100 and τ = 1/2 − 1/√5 (Proposition 5.2) | propext, Classical.choice, Quot.sound |
+| Two unbiased bases in dimensions 2 to 5 | `Unbiased/` (no separate statement file) | For F = [I \| H]/√2 with H a unitary complex Hadamard matrix, the squared minors of F are the squared square subminors of H scaled by 2^(−d); for d = 2, 3, 4, 5 the minimum is 1/8, 1/24, 0 and (5 − √5)/1600 for every such H (Proposition 6.1, the values in (i) to (iv)) | propext, Classical.choice, Quot.sound |
+| Complex Hadamard matrices of order 5 | `Five/` (no separate statement file) | Every 5 × 5 matrix with unimodular entries and orthogonal columns is u_i v_j z^(σ(i) τ(j)) for a primitive fifth root of unity z (Haagerup's classification, used in Proposition 6.1(iv)) | propext, Classical.choice, Quot.sound |
+| The quadratic-residue frames | `PrimeFourier/` (no separate statement file) | Every square minor of the p × p Fourier matrix is nonzero (p prime); for p = 4k + 3 the residue-row frame has least squared minor p^(−(k+1)) = p^(−(p+1)/4), attained by every arithmetic progression; the bordered frame has half that minimum; the common ρ tends to 0 (Proposition 6.2) | propext, Classical.choice, Quot.sound |
+| The Paley (8,4) ETF | `Paley/` (no separate statement file) | Every 4 × 8 frame with the Paley Gram matrix has 42 squared minors equal to 1/98 and 28 equal to 1/49; such a frame exists (Proposition 6.3, the census) | propext, Classical.choice, Quot.sound |
+
+The sha256 of every pinned statement file is in SHA256SUMS. In the last column, some supporting lemmas use a subset of
+the three axioms; `ci/audit_check.py` lists the exact axioms of every audited name.
 
 ### Scope
 - **Frames36.** "The 1/24 bound, the two-MUB attainment and M_C(3,6) = 1/24 are machine-checked in Lean 4 + Mathlib
   (axioms propext, Classical.choice, Quot.sound only)." The checked constants are `Frames36.Release.*`. The Lean proof
   follows the same route as the paper's proof (link lemma, rank lemma, five-point lemma, double count); it is not a
   line-by-line formalization (the five-point core uses a regrouped case split).
-  - Uniqueness of the optimizer is not formalized; it is proved in the paper only.
 - **FramesTau.** "machine-checked: max τ = 1/2 − 1/√6 over complex 3 × 6 Parseval frames, attained by two MUBs (Lean 4
   + Mathlib; propext, Classical.choice, Quot.sound)". The checked constants are `FramesTau.Release.tau_bound` (the
   bound), `FramesTau.Release2.F0_tau` (the attainment) and `Frames36.Release.F0_parseval` (the two-MUB frame is
   Parseval).
-  - Uniqueness of the optimizer (the equality case of the bound) is not formalized; it is proved in the paper only.
+- **Frames37.** Machine-checked: the frame F (rows 1, 2, 4 of the 7-point Fourier matrix, scaled by 1/√7) is Parseval,
+  attains least squared minor 1/49, and so M_C(3,7) ≥ 1/49. The checked constants are `Frames37.Release.attainment`,
+  `F_parseval`, `F_ge`, `F_sum`, `MC37_nonempty`, `MC37_bddAbove` and `MC37_lower`. Only the lower bound is
+  established: the upper bound M_C(3,7) ≤ 1/49 is open, and M_C(3,7) = 1/49 is not claimed. The minor classes
+  (`Frames37.multiplicities`, `Frames37.value_classes`) and the two seven-line Fano systems formed by the 14 larger
+  minors (`Frames37.fano_incidence`) are checked as well.
+- **RectangularCB.** Machine-checked: `RectangularCB.det_mul` (rectangular Cauchy–Binet over a commutative ring, for
+  every k and every finite linearly ordered column index type), `RectangularCB.sum_normSq` and
+  `RectangularCB.sum_normSq_parseval` (the complex squared-minor identity and its Parseval form), and
+  `RectangularCB.cauchyBinet36`, whose type is definitionally that of the pinned `Frames36.cauchyBinet`: the 3 × 6
+  identity of Frames36 follows from the rectangular formula. `Frames36/` itself is unchanged.
+- **FramesCeiling, BaseFive, DualFive.** Machine-checked: `FramesCeiling.Release.complex_ceiling`,
+  `FramesCeiling.Release.complex_floor_ceiling` and `FramesCeiling.Release.complex_sup_ceiling` over ℂ, and
+  `FramesCeiling.Release.real_ceiling`, `FramesCeiling.Release.real_floor_ceiling` and
+  `FramesCeiling.Release.real_sup_ceiling` over ℝ (the real case is reduced to the complex one in
+  `FramesCeiling/Real/`). The proof reduces every cell to the base cells (2,5) and (3,5) by the link and deletion steps
+  and duality, as in the paper; `BaseFive.Release.exact_value` (M_C(2,5) = 1/12) and `DualFive.exact_value`
+  (M_C(3,5) = 1/12) are the base cases, with their pointwise, floor and attainment forms.
+- **Uniqueness.** Machine-checked: `Uniqueness.orbit_attains` (every frame U F0 with permuted and rephased columns,
+  `Uniqueness.TwoMUB`, is Parseval, has m = 1/24, and has τ = 1/2 − 1/√6 in the form `Uniqueness.TauFloor`),
+  `Uniqueness.equal_energy_of_minor` (m = 1/24 forces six equal column norms), `Uniqueness.optimizer_links` (in each
+  link of a frame with m = 1/24, no two positive excesses share a vertex) and
+  `Uniqueness.minor_optimal_of_tau_and_equal_energy` (equal norms and τ = 1/2 − 1/√6 give m = 1/24). The converse,
+  that every optimizer is of the form `Uniqueness.TwoMUB` (Theorem 3.2, and the equality case of Theorem 5.5), is not
+  formalized; it is proved in the paper only.
+- **Local37.** Machine-checked: `Local37.local_theorem`, conditional on `Local37.ChartCertificate`. The hypothesis
+  states that for every nonzero horizontal chart direction C ∈ ℂ^(3×4) with ‖C‖ ≤ 9/40 some triple has
+  49 · N(F + C B) < det(I + C C*), where F is the (7,3) ETF and B the complementary rows of the 7-point Fourier
+  matrix. The hypothesis is an explicit argument of the theorem; it is not proved in this library, and the theorem
+  says nothing without it. Also checked: `Local37.packed_simplex`, which turns integer interval checks of a Gram
+  matrix into strict positivity on a simplex.
+- **ETF6.** Machine-checked: `ETF6.comparison`, for every frame satisfying `ETF6.ETF` (Parseval, diagonal 1/2, every
+  off-diagonal Gram entry of squared modulus 1/20). The Lean proof finds a triangle of the conference matrix with
+  product −1 directly; it does not use the classification of the complex (6,3) ETFs that the paper's proof uses.
+- **Unbiased, Five.** Machine-checked: `Unbiased.paired_spectrum` (the minors of [I | H]/√2 and the subminors of H),
+  `Unbiased.exact_two`, `Unbiased.exact_three`, `Unbiased.exact_four` and `Unbiased.exact_five` (the minima for every
+  unitary H with all |H_ij|² = 1/d), and `Five.classification`. Because the classification of 5 × 5 complex Hadamard
+  matrices is itself checked here, `Unbiased.exact_five` does not depend on it as an outside result.
+- **PrimeFourier.** Machine-checked: `PrimeFourier.prime_fourier_minor` (Chebotarev's theorem on the minors of the
+  Fourier matrix of prime order), `PrimeFourier.exact_family` (the minimum p^(−(k+1)) over the residue rows and its
+  attainment by every arithmetic progression), `PrimeFourier.paley_family` (half that minimum for the bordered frame
+  `PrimeFourier.border`), `PrimeFourier.paley_relative_density` and `PrimeFourier.relative_density_limit` (the same ρ
+  for both frames, and ρ → 0). Lean states the Paley value for the explicit bordered quadratic-residue frame; that this
+  frame is the Paley ETF of the paper is not formalized.
+- **Paley.** Machine-checked: `Paley.distribution` (the census for every 4 × 8 frame F with F* F equal to the Paley
+  Gram matrix `Paley.gram`) and `Paley.paley_distribution` (such a frame exists).
+
+### Proved in Lean and proved on paper only
+Of the paper's results, these are proved in the paper only (not formalized here):
+- Theorem 3.2 (the optimizers of Theorem 3.1 are exactly the frames equivalent to two unbiased bases) and the equality
+  case of Theorem 5.5; this library checks the "if" direction and steps of the proof (Uniqueness).
+- In Theorem 4.1, M_C(3,7) < 1/42 (its proof uses Theorem 3.2); Corollary 4.2 is not restated in Lean.
+- In Proposition 6.1, the comparison 1/8 < M_C(2,4) in (i), and the final sentence: two unbiased bases reach the
+  ceiling 5/6 only at d = 3 (the bound ρ ≤ r(d) for every d).
+- In Proposition 6.2, the identification of the bordered frame with the Paley ETF.
+- In Proposition 6.3, the consequences 1/98 ≤ M_C(4,8) < 1/84 and the conditional statement.
+- Proposition 7.2 as stated (a first-order certificate); `Local37.local_theorem` is a different, conditional statement.
+- Every other numbered result of the paper not named in the Results table.
 
 ## Lean names and the paper
 The Lean names were chosen for this release; the last column gives the paper's numbers. They are the numbering of the
@@ -48,47 +121,100 @@ paper's version cited above and are refreshed when that numbering changes.
 | `FramesTau.box_gt` (`Spectral.lean`) | box lemma, strict form | Lemma 5.3 |
 | `FramesTau.weighted_five_point`, `FramesTau.weighted_five_point_core` (`WeightedFivePoint.lean`, `WeightedFivePointCore.lean`) | weighted five-point lemma | Lemma 5.4 |
 | `FramesTau.tau_bound_proof` (`TauBound.lean`) | the proof of the bound on τ | Theorem 5.5 (proof) |
+| `FramesCeiling.Release.complex_ceiling`, `FramesCeiling.Release.complex_floor_ceiling`, `FramesCeiling.Release.complex_sup_ceiling` | the ceiling 5/6 over ℂ | Theorem 4.1 |
+| `FramesCeiling.Release.real_ceiling`, `FramesCeiling.Release.real_floor_ceiling`, `FramesCeiling.Release.real_sup_ceiling` | the ceiling 5/6 over ℝ | Theorem 4.1 |
+| `CeilingProof.dual`, `CeilingProof.link`, `CeilingProof.deletion` | duality, link step, deletion step | Lemmas 2.1 and 2.3 |
+| `BaseFive.Release.exact_value` | M_C(2,5) = 1/12 | (cited in the proof of Theorem 4.1) |
+| `DualFive.exact_value` | M_C(3,5) = 1/12 | Theorem 4.1 |
+| `Uniqueness.orbit_attains` | two unbiased bases attain m = 1/24 and the bound on τ | Theorems 3.2 and 5.5 ("if" direction) |
+| `Uniqueness.equal_energy_of_minor`, `Uniqueness.optimizer_links` | equal norms and the link matching at an optimizer | Theorem 3.2 (steps of the proof) |
+| `Uniqueness.minor_optimal_of_tau_and_equal_energy` | equal norms at the τ bound give m ≥ 1/24 | Appendix B (a step) |
+| `Local37.local_theorem` | a quantitative local statement at the (7,3) ETF, conditional on `Local37.ChartCertificate` | compare Proposition 7.2 |
+| `ETF6.comparison` | the complex (6,3) ETFs | Proposition 5.2 |
+| `Unbiased.paired_spectrum`, `Unbiased.exact_two`, `Unbiased.exact_three`, `Unbiased.exact_four`, `Unbiased.exact_five` | two unbiased bases: the minor formula and the values in (i) to (iv) | Proposition 6.1 |
+| `Five.classification` | complex Hadamard matrices of order 5 | used in Proposition 6.1(iv) |
+| `PrimeFourier.prime_fourier_minor` | Chebotarev's theorem | used in Proposition 6.2 |
+| `PrimeFourier.exact_family`, `PrimeFourier.paley_family`, `PrimeFourier.paley_relative_density`, `PrimeFourier.relative_density_limit` | the quadratic-residue ETFs and the Paley value | Proposition 6.2 |
+| `Paley.distribution`, `Paley.paley_distribution` | the census of the Paley (8,4) ETF | Proposition 6.3 |
+
+The results Frames37 and RectangularCB are not results of that paper; their Lean names are listed in
+`Frames37/README.md` and `RectangularCB/README.md`.
 
 ## What "pinned" means
-Each result has one statement file. Its statements were fixed before any proof was written (later edits changed
-comments and theorem names only; the statements' content is unchanged), and the file is pinned by its sha256 in SHA256SUMS. The proofs live in other files. Each released
+A pinned statement file is fixed by its sha256 in SHA256SUMS. The proofs live in other files.
+- **Frames36 and FramesTau.** Their statements were fixed before any proof was written (later edits changed
+comments and theorem names only; the statements' content is unchanged). Each released
 theorem is restated in the folder's `Release` file (`Release.lean`, and `Release2.lean` for the attainment of τ) and
 tied to the pinned statement by `rfl` on its type. So the released theorem is, definitionally, the pinned statement.
 The pinned files keep their own `sorry` placeholders; this is expected. `#print axioms` shows `sorryAx` for the pinned
 names, and only the three standard axioms for the released ones. `FramesTau/Statement.lean` reuses the definitions of
 `Frames36/Statement.lean` unchanged.
+- **Frames37 and RectangularCB.** Their statement files state each released theorem as a proposition (a `def … : Prop`)
+  and contain no `sorry`; they were written together with the proofs. Each released theorem is tied to its proposition
+  by `rfl` on its type: in `Frames37/Release.lean`, and for RectangularCB in `RectangularCB/Check36.lean`.
+- **FramesCeiling, BaseFive, DualFive.** The same convention as Frames37: the statement files define the propositions
+  and contain no `sorry`. The released theorems of `FramesCeiling/Release.lean` have the pinned propositions as their
+  types; those of `BaseFive/Release.lean` and `DualFive/Release.lean` are tied to them by `rfl` on their types.
+- **Local37.** `Local37/Statement.lean` pins the definitions used by `Local37.local_theorem`: the orbit of the (7,3) ETF
+  (`Local37.Orbit`), the orbit distance (`Local37.orbitDistSq`) and the hypothesis `Local37.ChartCertificate`. It
+  contains no `sorry`.
+- **Uniqueness, ETF6, Five, Unbiased, PrimeFourier, Paley.** These folders have no separate statement file; their
+  theorems are stated in their own modules, with the definitions of the pinned files where they use them.
 
 ## Known build warnings
-The build prints linter warnings: unused tactics and "this tactic is never executed" in `Frames36/Attain.lean`
+The build prints eight "declaration uses `sorry`" warnings: six from `Frames36/Statement.lean` and two from
+`FramesTau/Statement.lean`. They come only from these two pinned statement files, whose statement declarations keep a
+`sorry` placeholder by design (see "What pinned means" above); no other file prints one. No released theorem depends on
+them: the axiom audit prints the axioms of every released theorem and of the lemmas behind it, and `ci/audit_check.py`
+requires exactly the listed axioms for each name (only propext, Classical.choice and Quot.sound, or a subset), and
+`sorryAx` only for the four pinned statement names `Frames36.minor_bound`, `Frames36.MC36`, `FramesTau.tau_bound` and
+`FramesTau.F0_tau`.
+
+The build also prints linter warnings: unused tactics and "this tactic is never executed" in `Frames36/Attain.lean`
 (generated proofs), unused simp arguments, unused variable names in `FramesTau/WeightedFivePointCore.lean`, and one
-`push_neg` deprecation. They do not affect the proofs (the kernel checks every proof; the axiom audit is the check of record).
-The build check does not ignore them: `ci/warning_baseline.tsv` pins their exact count per file and message, and any
-new or extra warning fails the check.
+`push_neg` deprecation. They do not affect the proofs (the kernel checks every proof; the axiom audit is the check of
+record). The build check does not ignore them: `ci/warning_baseline.tsv` pins their exact count per file and message,
+and any new or extra warning fails the check. The folders added after version 1.0 build without warnings.
 
 ## Layout
 ```
 lean-toolchain, lakefile.toml   one shared pin: Lean v4.33.0, Mathlib db584cd6d46c92f209a44c0f1c829460d327499d
 Frames36/                       M_C(3,6) = 1/24 (README.md: modules and notes)
 FramesTau/                      max τ = 1/2 − 1/√6 (README.md: modules and notes)
+Frames37/                       M_C(3,7) ≥ 1/49, upper bound open (README.md: modules and notes)
+RectangularCB/                  rectangular Cauchy–Binet (README.md: modules and notes)
+FramesCeiling/                  the five-sixths ceiling over ℂ; Real/: over ℝ
+BaseFive/                       M_C(2,5) = 1/12
+DualFive/                       M_C(3,5) = 1/12
+Uniqueness/                     two unbiased bases attain both optima; steps toward uniqueness
+Local37/                        a local statement at the (7,3) ETF, conditional on Local37.ChartCertificate
+ETF6/                           the complex (6,3) ETFs
+Five/                           complex Hadamard matrices of order 5
+Unbiased/                       two unbiased bases in dimensions 2 to 5
+PrimeFourier/                   the quadratic-residue frames
+Paley/                          the Paley (8,4) ETF
 ci/                             the build check (with the warning baseline) and the axiom audit
+CHANGELOG.md                    what each version added
 SHA256SUMS                      the sha256 of every other file of the library
 LICENSE, NOTICE                 Apache-2.0
 ```
+Each folder has an `AxiomAudit.lean` (FramesTau also `AxiomAudit2.lean`, FramesCeiling also `Real/AxiomAudit.lean`).
 
 ## Build and check
 ```
 sha256sum -c SHA256SUMS
 lake exe cache get
-lake build Frames36 FramesTau 2>&1 | tee build.log
-find Frames36 FramesTau -name '*.lean' | LC_ALL=C sort | sed 's#\.lean$##; s#/#.#g' > modules.txt
+LIBS="Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley"
+lake build $LIBS 2>&1 | tee build.log
+find $LIBS -name '*.lean' | LC_ALL=C sort | sed 's#\.lean$##; s#/#.#g' > modules.txt
 bash ci/check_build.sh build.log modules.txt
-for f in Frames36/AxiomAudit.lean FramesTau/AxiomAudit.lean FramesTau/AxiomAudit2.lean; do
-  lake env lean "$f"; done 2>&1 | tee audit.log
+for f in $(find $LIBS -name 'AxiomAudit*.lean' | LC_ALL=C sort); do lake env lean "$f"; done 2>&1 | tee audit.log
 python3 -I ci/audit_check.py audit.log
 ```
-- `sha256sum -c SHA256SUMS` checks every file, the two pinned statements included, before anything is built.
+- `sha256sum -c SHA256SUMS` checks every file, the nine pinned statement files included, before anything is built.
 - `ci/check_build.sh` requires that every module is built, that there are no errors, that `sorry` appears only in
-  the two pinned statements (with fixed counts: 6 and 2), and that the warnings equal `ci/warning_baseline.tsv`.
+  the two pinned statements of Frames36 and FramesTau (with fixed counts: 6 and 2), and that the warnings equal
+  `ci/warning_baseline.tsv`.
 - `ci/audit_check.py` compares every `#print axioms` line with one expected table.
 
 ## License
