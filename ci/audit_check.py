@@ -143,6 +143,10 @@ EXPECT['PrimeFourier.stable_of_residue'] = ('exact', {'Quot.sound', 'propext'})
 EXPECT['Paley.sign_skew'] = ('exact', {'Quot.sound', 'propext'})
 EXPECT['Paley.sign_sq'] = ('exact', {'Quot.sound', 'propext'})
 
+# TwoRow: complex 2 x n frames, M_C(2,n) for n = 2, 3, 4, 6, 12, bounds for 8 and 11, the equality counts. No sorry anywhere.
+for _n in ('TwoRow.M_two', 'TwoRow.M_three', 'TwoRow.M_four', 'TwoRow.M_six', 'TwoRow.M_twelve', 'TwoRow.six_pointwise', 'TwoRow.twelve_pointwise', 'TwoRow.six_attained', 'TwoRow.twelve_attained', 'TwoRow.eight_lower', 'TwoRow.eight_upper', 'TwoRow.eleven_lower', 'TwoRow.eleven_upper', 'TwoRow.six_rigidity', 'TwoRow.twelve_rigidity', 'TwoRow.six_counts', 'TwoRow.twelve_counts', 'TwoRow.Release.M_two', 'TwoRow.Release.M_three', 'TwoRow.Release.M_four', 'TwoRow.Release.M_six', 'TwoRow.Release.M_twelve', 'TwoRow.Release.six_pointwise', 'TwoRow.Release.twelve_pointwise', 'TwoRow.Release.six_attained', 'TwoRow.Release.twelve_attained', 'TwoRow.Release.eight_lower', 'TwoRow.Release.eight_upper', 'TwoRow.Release.eleven_lower', 'TwoRow.Release.eleven_upper', 'TwoRow.Release.six_counts', 'TwoRow.Release.twelve_counts'):
+    EXPECT[_n] = ('exact', STD)
+
 
 def main(path):
     text = open(path, encoding='utf-8', errors='replace').read()

@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.0
+One folder added; the files of version 1.2.0 are unchanged except README.md, CHANGELOG.md, `Frames37/README.md`,
+`lakefile.toml`, `ci/audit_check.py`, the build workflow and SHA256SUMS.
+- `TwoRow/`: complex 2 × n Parseval frames. M_C(2,n) = 1, 1/3, 1/6, 1/18 and (5 − √5)/360 for n = 2, 3, 4, 6 and 12,
+  with attaining frames; bounds (4 − √2)/112 ≤ M_C(2,8) ≤ 137/5684 and (5 − √5)/300 ≤ M_C(2,11) ≤ 36/3685; at every
+  optimal 2 × 6 and 2 × 12 frame, the column norms and the number of columns at each squared determinant from every
+  column. The sharp value at n = 8 and a classification of the optimal frames are not formalized.
+- One new pinned statement file, `TwoRow/Statement.lean` (ten in total).
+- README.md and `Frames37/README.md`: the upper bound M_C(3,7) ≤ 1/49 is now proved with computer
+  assistance (DOI 10.5281/zenodo.25125524); it is not formalized here. The Lean files of Frames37 are
+  unchanged and prove the lower bound M_C(3,7) ≥ 1/49.
+
 ## 1.2.0
 Twelve folders added since 1.0.0; the files of version 1.0.0 are unchanged except README.md, NOTICE,
 `lakefile.toml`, `ci/audit_check.py`, the build workflow and SHA256SUMS.

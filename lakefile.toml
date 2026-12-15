@@ -1,6 +1,6 @@
 name = "FramesLean"
 defaultTargets = ["Frames36", "FramesTau", "Frames37", "RectangularCB", "FramesCeiling", "BaseFive", "DualFive",
-  "Uniqueness", "Local37", "ETF6", "Five", "Unbiased", "PrimeFourier", "Paley"]
+  "Uniqueness", "Local37", "ETF6", "Five", "Unbiased", "PrimeFourier", "Paley", "TwoRow"]
 
 # One shared pin for every result: Lean v4.33.0 (lean-toolchain) and this Mathlib revision.
 [[require]]
@@ -64,3 +64,7 @@ globs = ["PrimeFourier.+"]
 [[lean_lib]]
 name = "Paley"
 globs = ["Paley.+"]
+
+[[lean_lib]]
+name = "TwoRow"
+globs = ["TwoRow.+"]

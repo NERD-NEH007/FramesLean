@@ -1,4 +1,4 @@
-# Frames37: M_C(3,7) ≥ 1/49 (the upper bound is open)
+# Frames37: M_C(3,7) ≥ 1/49 (the upper bound is proved with computer assistance outside Lean)
 
 For a complex 3 × 7 matrix G and columns a < b < c, N(G; a, b, c) = |det G_abc|² is the squared modulus of the 3 × 3
 minor on those columns; there are 35 such triples. M_C(3,7) is the supremum of min N over all Parseval frames
@@ -8,7 +8,9 @@ The frame F has rows 1, 2 and 4 of the 7-point Fourier matrix, scaled by 1/√7:
 (r_1, r_2, r_3) = (1, 2, 4). It is an equiangular tight frame of 7 vectors in ℂ³.
 
 Machine-checked: F is Parseval, its least squared minor is 1/49, and so M_C(3,7) ≥ 1/49. Only this lower bound is
-established here. The upper bound M_C(3,7) ≤ 1/49 is open, and M_C(3,7) = 1/49 is not claimed.
+established here. The upper bound M_C(3,7) ≤ 1/49 is proved with computer assistance in
+"Erasure-robust Parseval frames with seven vectors — The sharp determinant bound in complex dimension three" by Ethan Hendren (all versions: DOI 10.5281/zenodo.25125524).
+It is not formalized here, and this library does not claim M_C(3,7) = 1/49.
 
 ## The released theorems (`Frames37.Release.*`)
 - `attainment`: F F* = I and min N(F) = 1/49 (the headline).
