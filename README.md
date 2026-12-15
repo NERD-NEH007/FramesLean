@@ -3,11 +3,15 @@
 Machine-checked results on frames, in Lean 4 with Mathlib. The library grows by one folder per result. A result enters
 the library only after an independent proof read and a clean rebuild from scratch.
 
-Library DOI (all versions): 10.5281/zenodo.24987008. Version 1.0.0: 10.5281/zenodo.24987009. CHANGELOG.md lists what
-each version added.
+Library DOI (all versions): 10.5281/zenodo.24987008. Latest version 1.3.0: 10.5281/zenodo.25222931. Earlier
+versions: 1.2.0, 10.5281/zenodo.25075503; 1.0.0, 10.5281/zenodo.24987009. CHANGELOG.md lists what each version
+added.
 
 Most results are from the paper "Erasure-robust Parseval frames: exact max–min minors and the optimality of unbiased
-bases", DOI 10.5281/zenodo.24987005; theorem numbers below are those of that version of the paper. A frame here is a
+bases", DOI 10.5281/zenodo.24987005; theorem numbers below are those of that version of the paper. The two-row
+results (`TwoRow/`) are from the paper "Optimal two-row complex Parseval frames and a weighted Tammes problem"
+(10.5281/zenodo.25075730) and, for what equality forces at n = 6 and n = 12, Section 6 of "Symmetry orbits of
+optimal complex two-row Parseval frames" (10.5281/zenodo.25132010). A frame here is a
 complex (or real) d × n matrix F with F F* = I (a Parseval frame); m(F) is the least squared modulus of its d × d
 minors, M(d,n) the supremum of m over all such F, and ρ(d,n) = C(n,d) · M(d,n).
 
