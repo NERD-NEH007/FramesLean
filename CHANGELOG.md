@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.4.0
+Five folders added; the files of version 1.3.0 are unchanged except README.md, CHANGELOG.md, `lakefile.toml`,
+`ci/audit_check.py`, `ci/warning_baseline.tsv` (the linter warnings of the new folders), the build workflow and
+SHA256SUMS. The build workflow builds the new folders and allows 55 minutes for the build step and 65 for
+the job (was 15 and 23).
+- `Eight/` (with `Strict37/`): Eight/ proves (4 − √2)/112 ≤ M_C(2,8) < 753/31250 (improving the v1.3.0 upper bound
+  137/5684), and that (4 − √2)/112 is the largest least squared minor among two-row Parseval frames whose minimizing
+  pairs contain the square of an eight-cycle (`contact_maximum`). It also proves that M_C(2,8) = (4 − √2)/112 holds if
+  and only if some optimal frame has this contact pattern (`global_iff`). The equality M_C(2,8) = (4 − √2)/112 itself
+  is proved with computer assistance outside Lean (10.5281/zenodo.25130775) and is not formalized here. `Strict37/`
+  proves that every M_C(d,n) is attained.
+- `Symmetry2n/`: Symmetry2n/ formalizes Theorem A of 'Symmetry orbits of optimal complex two-row Parseval frames'
+  (10.5281/zenodo.25218340): for n ≥ 3 the full orthogonal symmetry group of the Bloch directions of any maximizer has
+  at most 120 elements, contains no rotation of order twelve or more, and has at least ⌈n/120⌉ (and at most n) site
+  orbits. The statement that the icosahedron attains the bound 120 is not formalized.
+- `SharpMoment38/`: SharpMoment38/ proves that every complex Parseval frame with 3 rows and 8 columns has
+  Σ_{|T|=3} |det Φ_T|⁴ ≥ 1/48, that the minimum 1/48 is attained, and that, among such frames, equality holds exactly
+  for whitened deletions of a SIC in ℂ³ (up to a unitary and the order of the columns). It also proves that the minimum
+  over 3 × 9 Parseval frames is 1/72. The computer-assisted Theorem 2 of the source paper is not formalized.
+  The source paper is "A sharp moment bound for eight complex columns" by Ethan Hendren (version 1.0, DOI 10.5281/zenodo.25239235; all versions: 10.5281/zenodo.25239234).
+- `SharpMoment39/`: SharpMoment39/ proves that a complex Parseval frame with 3 rows and 9 columns has
+  Σ_{|T|=3} |det Φ_T|⁴ = 1/72 exactly when its columns are 1/√3 times a SIC in ℂ³, up to one unitary common to all
+  columns, and that such frames exist; and that for every n ≥ 10, every complex Parseval frame with 3 rows and
+  n columns has C(n,3) · Σ_{|T|=3} |det Φ_T|⁴ > 7/6.
+- Four new pinned statement files, `Eight/Statement.lean`, `Symmetry2n/Statement.lean`,
+  `SharpMoment38/Statement.lean` and `SharpMoment39/Statement.lean` (fourteen in total).
+
 ## 1.3.0
 One folder added; the files of version 1.2.0 are unchanged except README.md, CHANGELOG.md, `Frames37/README.md`,
 `lakefile.toml`, `ci/audit_check.py`, the build workflow and SHA256SUMS.

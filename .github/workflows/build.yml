@@ -1,4 +1,4 @@
-# Build FramesLean from scratch and run its checks: file hashes, the ten pinned statements, a clean build of every
+# Build FramesLean from scratch and run its checks: file hashes, the thirteen pinned statements, a clean build of every
 # library (sorry only in the two pinned statements of Frames36 and FramesTau; the known linter warnings must equal
 # ci/warning_baseline.tsv), and the axiom audit. The steps are those of the README's "Build and check" section.
 name: build
@@ -16,17 +16,17 @@ defaults:
   run:
     shell: bash
 env:
-  LIBS: Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley TwoRow
+  LIBS: Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley TwoRow Strict37 Eight Symmetry2n SharpMoment38 SharpMoment39
   AUDITS: >-
     Frames36/AxiomAudit.lean FramesTau/AxiomAudit.lean FramesTau/AxiomAudit2.lean Frames37/AxiomAudit.lean
     RectangularCB/AxiomAudit.lean FramesCeiling/AxiomAudit.lean FramesCeiling/Real/AxiomAudit.lean
     BaseFive/AxiomAudit.lean DualFive/AxiomAudit.lean Uniqueness/AxiomAudit.lean Local37/AxiomAudit.lean
     ETF6/AxiomAudit.lean Five/AxiomAudit.lean Unbiased/AxiomAudit.lean PrimeFourier/AxiomAudit.lean
-    Paley/AxiomAudit.lean TwoRow/AxiomAudit.lean
+    Paley/AxiomAudit.lean TwoRow/AxiomAudit.lean Strict37/AxiomAudit.lean Eight/AxiomAudit.lean Symmetry2n/AxiomAudit.lean SharpMoment38/AxiomAudit.lean SharpMoment39/AxiomAudit.lean
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 23
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
       - name: Install elan (elan-init.sh of elan v4.5.0, checked; the toolchain comes from lean-toolchain)
@@ -52,6 +52,10 @@ jobs:
             'a8bd79afa2de8cf5fe89011b0192b09f31e4e206787eb1dcd8acee94bc3de398  DualFive/Statement.lean' \
             '9b3e693f0d0f66fb778fe663356008796fd4819cd00d7db7ad7ab5e06b9f07dc  Local37/Statement.lean' \
             'acd0583fabcb855368bd696ff0093f4ca30a0aa5ec8165087b01777573bacbb3  TwoRow/Statement.lean' \
+            'd21450c3a17a74142ee858c7e178156100960fe33e1fc9e8f99bd7f26b694599  Eight/Statement.lean' \
+            'a8f40f2fcf825a5a7e7f974dbaed1cef1ee34e441d6bd5639e39b358072df031  Symmetry2n/Statement.lean' \
+            '478b80963abc4bfc70d23ee7586488f16cfeabb85bad4e7c998a75ce53ae486b  SharpMoment38/Statement.lean' \
+            '6a9a9037b836c65317c438766f4ad3611e7824bf3a9657755c856e6b3916542f  SharpMoment39/Statement.lean' \
             | sha256sum -c | tee -a "$L/shas.txt"
           sha256sum -c SHA256SUMS | tee "$L/sha256sums.log"
           echo "SHA256SUMS: $(grep -c ': OK$' "$L/sha256sums.log") files OK" | tee -a "$L/shas.txt"
@@ -75,7 +79,7 @@ jobs:
           { lean --version; lake --version; } | tee -a "$L/shas.txt"
           cp lake-manifest.json "$L/lake-manifest.json.txt"
       - name: Clean build of every library, and the build check (known warnings pinned)
-        timeout-minutes: 15
+        timeout-minutes: 55
         run: |
           L="$RUNNER_TEMP/logs"
           lake build $LIBS 2>&1 | tee "$L/build.log"

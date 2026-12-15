@@ -3,8 +3,8 @@
 Machine-checked results on frames, in Lean 4 with Mathlib. The library grows by one folder per result. A result enters
 the library only after an independent proof read and a clean rebuild from scratch.
 
-Library DOI (all versions): 10.5281/zenodo.24987008. Latest version 1.3.0: 10.5281/zenodo.25222931. Earlier
-versions: 1.2.0, 10.5281/zenodo.25075503; 1.0.0, 10.5281/zenodo.24987009. CHANGELOG.md lists what each version
+Library DOI (all versions): 10.5281/zenodo.24987008. Latest version 1.4.0: 10.5281/zenodo.25242923. Earlier
+versions: 1.3.0, 10.5281/zenodo.25222931; 1.2.0, 10.5281/zenodo.25075503; 1.0.0, 10.5281/zenodo.24987009. CHANGELOG.md lists what each version
 added.
 
 Most results are from the paper "Erasure-robust Parseval frames: exact max–min minors and the optimality of unbiased
@@ -34,6 +34,10 @@ minors, M(d,n) the supremum of m over all such F, and ρ(d,n) = C(n,d) · M(d,n)
 | The quadratic-residue frames | `PrimeFourier/` (no separate statement file) | Every square minor of the p × p Fourier matrix is nonzero (p prime); for p = 4k + 3 the residue-row frame has least squared minor p^(−(k+1)) = p^(−(p+1)/4), attained by every arithmetic progression; the bordered frame has half that minimum; the common ρ tends to 0 (Proposition 6.2) | propext, Classical.choice, Quot.sound |
 | The Paley (8,4) ETF | `Paley/` (no separate statement file) | Every 4 × 8 frame with the Paley Gram matrix has 42 squared minors equal to 1/98 and 28 equal to 1/49; such a frame exists (Proposition 6.3, the census) | propext, Classical.choice, Quot.sound |
 | Two-row frames: M_C(2,n) for n = 2, 3, 4, 6, 12; bounds for n = 8, 11 | `TwoRow/`, `TwoRow/Statement.lean` | M_C(2,2) = 1, M_C(2,3) = 1/3, M_C(2,4) = 1/6, M_C(2,6) = 1/18 and M_C(2,12) = (5 − √5)/360, with attaining frames; (4 − √2)/112 ≤ M_C(2,8) ≤ 137/5684 and (5 − √5)/300 ≤ M_C(2,11) ≤ 36/3685; at every optimal 2 × 6 and 2 × 12 frame, the column norms and the number of columns at each squared determinant from every column | propext, Classical.choice, Quot.sound |
+| Eight columns: (4 − √2)/112 ≤ M_C(2,8) < 753/31250 | `Eight/` (with `Strict37/`), `Eight/Statement.lean` | The bounds; (4 − √2)/112 is the largest floor among frames whose minimizing pairs contain the square of an eight-cycle; M_C(2,8) = (4 − √2)/112 if and only if some optimal frame has this pattern; every M_C(d,n) is attained | propext, Classical.choice, Quot.sound |
+| Symmetry of optimal two-row frames | `Symmetry2n/`, `Symmetry2n/Statement.lean` | For n ≥ 3 the full orthogonal symmetry group of the Bloch directions of every maximizer has at most 120 elements, no rotation of order twelve or more, and between ⌈n/120⌉ and n site orbits | propext, Classical.choice, Quot.sound |
+| Second moment of 3 × 3 minors, 3 × 8 and 3 × 9 | `SharpMoment38/`, `SharpMoment38/Statement.lean` | Σ_{|T|=3} |det Φ_T|⁴ ≥ 1/48 for every complex 3 × 8 Parseval frame, with equality exactly for whitened deletions of a SIC in ℂ³; the minimum over 3 × 9 Parseval frames is 1/72 | propext, Classical.choice, Quot.sound |
+| Equality at 3 × 9 and a strict bound for n ≥ 10 | `SharpMoment39/`, `SharpMoment39/Statement.lean` | A complex 3 × 9 Parseval frame has Σ_{|T|=3} |det Φ_T|⁴ = 1/72 exactly when its columns are 1/√3 times a SIC in ℂ³, up to one unitary; for every n ≥ 10, every complex 3 × n Parseval frame has C(n,3) · Σ_{|T|=3} |det Φ_T|⁴ > 7/6 | propext, Classical.choice, Quot.sound |
 
 The sha256 of every pinned statement file is in SHA256SUMS. In the last column, some supporting lemmas use a subset of
 the three axioms; `ci/audit_check.py` lists the exact axioms of every audited name.
@@ -102,6 +106,28 @@ the three axioms; `ci/audit_check.py` lists the exact axioms of every audited na
   the squared norm of each column and the number of columns at each squared determinant from it. No sharp value at
   n = 8 or n = 11 is formalized here. The sharp value at n = 8 is proved with computer assistance outside Lean (see `TwoRow/README.md`). A
   classification of the optimal frames up to symmetry is not formalized.
+- **Eight.** Eight/ proves (4 − √2)/112 ≤ M_C(2,8) < 753/31250 (improving the v1.3.0 upper bound 137/5684), and that
+  (4 − √2)/112 is the largest least squared minor among two-row Parseval frames whose minimizing pairs contain the
+  square of an eight-cycle (`contact_maximum`). It also proves that M_C(2,8) = (4 − √2)/112 holds if and only if some
+  optimal frame has this contact pattern (`global_iff`). The equality M_C(2,8) = (4 − √2)/112 itself is proved with
+  computer assistance outside Lean (10.5281/zenodo.25130775) and is not formalized here. The checked constants are
+  `Eight.Release.*`; `Eight.Release.M_attained` (every M_C(d,n) is attained) is proved in `Strict37/`.
+- **Symmetry2n.** Symmetry2n/ formalizes Theorem A of 'Symmetry orbits of optimal complex two-row Parseval frames'
+  (10.5281/zenodo.25218340): for n ≥ 3 the full orthogonal symmetry group of the Bloch directions of any maximizer has
+  at most 120 elements, contains no rotation of order twelve or more, and has at least ⌈n/120⌉ (and at most n) site
+  orbits. The statement that the icosahedron attains the bound 120 is not formalized. The checked constants are
+  `Symmetry2n.Release.*`.
+- **SharpMoment38.** SharpMoment38/ proves that every complex Parseval frame with 3 rows and 8 columns has
+  Σ_{|T|=3} |det Φ_T|⁴ ≥ 1/48, that the minimum 1/48 is attained, and that, among such frames, equality holds
+  exactly for whitened deletions of a SIC in ℂ³ (up to a unitary and the order of the columns). It also proves that
+  the minimum over 3 × 9 Parseval frames is 1/72. The computer-assisted Theorem 2 of the source paper is not
+  formalized. The source paper is "A sharp moment bound for eight complex columns" by Ethan Hendren (version 1.0, DOI 10.5281/zenodo.25239235; all versions: 10.5281/zenodo.25239234). The checked constants are `SharpMoment38.Release.*`.
+- **SharpMoment39.** SharpMoment39/ proves that a complex Parseval frame with 3 rows and 9 columns has
+  Σ_{|T|=3} |det Φ_T|⁴ = 1/72, the minimum proved in SharpMoment38/, exactly when its columns are 1/√3 times a SIC in
+  ℂ³, up to one unitary common to all columns, and that such frames exist. It also proves that for every n ≥ 10, every
+  complex Parseval frame with 3 rows and n columns has C(n,3) · Σ_{|T|=3} |det Φ_T|⁴ > 7/6; the value 7/6 is attained
+  at n = 8 and n = 9. The minimum for n ≥ 10 is not determined here. The checked constants are
+  `SharpMoment39.Release.*`.
 
 ### Proved in Lean and proved on paper only
 Of the paper's results, these are proved in the paper only (not formalized here):
@@ -151,8 +177,10 @@ paper's version cited above and are refreshed when that numbering changes.
 | `PrimeFourier.exact_family`, `PrimeFourier.paley_family`, `PrimeFourier.paley_relative_density`, `PrimeFourier.relative_density_limit` | the quadratic-residue ETFs and the Paley value | Proposition 6.2 |
 | `Paley.distribution`, `Paley.paley_distribution` | the census of the Paley (8,4) ETF | Proposition 6.3 |
 
-The results Frames37, RectangularCB and TwoRow are not results of that paper; their Lean names are listed in
-`Frames37/README.md`, `RectangularCB/README.md` and `TwoRow/README.md`.
+The results Frames37, RectangularCB, TwoRow, Eight, Symmetry2n, SharpMoment38 and SharpMoment39 are not results
+of that paper; their Lean names are listed in `Frames37/README.md`, `RectangularCB/README.md`,
+`TwoRow/README.md`, `Eight/README.md`, `Symmetry2n/README.md`, `SharpMoment38/README.md` and
+`SharpMoment39/README.md`.
 
 ## What "pinned" means
 A pinned statement file is fixed by its sha256 in SHA256SUMS. The proofs live in other files.
@@ -171,6 +199,11 @@ names, and only the three standard axioms for the released ones. `FramesTau/Stat
   types; those of `BaseFive/Release.lean` and `DualFive/Release.lean` are tied to them by `rfl` on their types.
 - **TwoRow.** The same convention as BaseFive: `TwoRow/Statement.lean` defines the propositions and contains no
   `sorry`, and the released theorems of `TwoRow/Release.lean` are tied to them by `rfl` on their types.
+- **Eight, Symmetry2n, SharpMoment38, SharpMoment39.** The same convention as TwoRow: `Eight/Statement.lean`,
+  `Symmetry2n/Statement.lean`, `SharpMoment38/Statement.lean` and `SharpMoment39/Statement.lean` define the
+  propositions and contain no `sorry`,
+  and the released theorems of each `Release.lean` are tied to them by `rfl` on their types. `Strict37/` has no
+  statement file; its theorem `Strict37.M_attained` is released as `Eight.Release.M_attained`.
 - **Local37.** `Local37/Statement.lean` pins the definitions used by `Local37.local_theorem`: the orbit of the (7,3) ETF
   (`Local37.Orbit`), the orbit distance (`Local37.orbitDistSq`) and the hypothesis `Local37.ChartCertificate`. It
   contains no `sorry`.
@@ -210,6 +243,11 @@ Unbiased/                       two unbiased bases in dimensions 2 to 5
 PrimeFourier/                   the quadratic-residue frames
 Paley/                          the Paley (8,4) ETF
 TwoRow/                         complex 2 × n frames: M_C(2,n) for n = 2, 3, 4, 6, 12 (README.md: modules and notes)
+Strict37/                       every M_C(d,n) is attained (compactness; used by Eight)
+Eight/                          complex 2 × 8 frames: bounds and the contact pattern (README.md)
+Symmetry2n/                     the symmetry group of an optimal complex 2 × n frame (README.md)
+SharpMoment38/                  the second moment of 3 × 3 minors, 3 × 8 and 3 × 9 (README.md)
+SharpMoment39/                  the equality case at 3 × 9 and the bound for n ≥ 10 (README.md)
 ci/                             the build check (with the warning baseline) and the axiom audit
 CHANGELOG.md                    what each version added
 SHA256SUMS                      the sha256 of every other file of the library
@@ -221,14 +259,14 @@ Each folder has an `AxiomAudit.lean` (FramesTau also `AxiomAudit2.lean`, FramesC
 ```
 sha256sum -c SHA256SUMS
 lake exe cache get
-LIBS="Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley TwoRow"
+LIBS="Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley TwoRow Strict37 Eight Symmetry2n SharpMoment38 SharpMoment39"
 lake build $LIBS 2>&1 | tee build.log
 find $LIBS -name '*.lean' | LC_ALL=C sort | sed 's#\.lean$##; s#/#.#g' > modules.txt
 bash ci/check_build.sh build.log modules.txt
 for f in $(find $LIBS -name 'AxiomAudit*.lean' | LC_ALL=C sort); do lake env lean "$f"; done 2>&1 | tee audit.log
 python3 -I ci/audit_check.py audit.log
 ```
-- `sha256sum -c SHA256SUMS` checks every file, the ten pinned statement files included, before anything is built.
+- `sha256sum -c SHA256SUMS` checks every file, the fourteen pinned statement files included, before anything is built.
 - `ci/check_build.sh` requires that every module is built, that there are no errors, that `sorry` appears only in
   the two pinned statements of Frames36 and FramesTau (with fixed counts: 6 and 2), and that the warnings equal
   `ci/warning_baseline.tsv`.

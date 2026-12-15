@@ -147,6 +147,26 @@ EXPECT['Paley.sign_sq'] = ('exact', {'Quot.sound', 'propext'})
 for _n in ('TwoRow.M_two', 'TwoRow.M_three', 'TwoRow.M_four', 'TwoRow.M_six', 'TwoRow.M_twelve', 'TwoRow.six_pointwise', 'TwoRow.twelve_pointwise', 'TwoRow.six_attained', 'TwoRow.twelve_attained', 'TwoRow.eight_lower', 'TwoRow.eight_upper', 'TwoRow.eleven_lower', 'TwoRow.eleven_upper', 'TwoRow.six_rigidity', 'TwoRow.twelve_rigidity', 'TwoRow.six_counts', 'TwoRow.twelve_counts', 'TwoRow.Release.M_two', 'TwoRow.Release.M_three', 'TwoRow.Release.M_four', 'TwoRow.Release.M_six', 'TwoRow.Release.M_twelve', 'TwoRow.Release.six_pointwise', 'TwoRow.Release.twelve_pointwise', 'TwoRow.Release.six_attained', 'TwoRow.Release.twelve_attained', 'TwoRow.Release.eight_lower', 'TwoRow.Release.eight_upper', 'TwoRow.Release.eleven_lower', 'TwoRow.Release.eleven_upper', 'TwoRow.Release.six_counts', 'TwoRow.Release.twelve_counts'):
     EXPECT[_n] = ('exact', STD)
 
+# Strict37: every M_C(d,n) is attained (compactness). No sorry anywhere.
+for _n in ('Strict37.compact_parseval', 'Strict37.continuous_minDet', 'Strict37.M_attained'):
+    EXPECT[_n] = ('exact', STD)
+
+# Eight: (4 - sqrt 2)/112 <= M_C(2,8) < 753/31250, the contact maximum and the reductions. No sorry anywhere.
+for _n in ('Eight.global_bounds', 'Eight.strict_improvement', 'Eight.contact_maximum', 'Eight.global_iff', 'Eight.reduction', 'Eight.Release.global_bounds', 'Eight.Release.strict_improvement', 'Eight.Release.contact_maximum', 'Eight.Release.global_iff', 'Eight.Release.reduction', 'Eight.Release.M_attained'):
+    EXPECT[_n] = ('exact', STD)
+
+# Symmetry2n: Theorem A, the symmetry group of an optimal complex 2 x n frame. No sorry anywhere.
+for _n in ('Symmetry2n.theoremA_groupBound', 'Symmetry2n.theoremA_noLargeRotation', 'Symmetry2n.theoremA_orbitBound', 'Symmetry2n.maximizerExists', 'Symmetry2n.Release.theoremA_groupBound', 'Symmetry2n.Release.theoremA_noLargeRotation', 'Symmetry2n.Release.theoremA_orbitBound', 'Symmetry2n.Release.maximizerExists'):
+    EXPECT[_n] = ('exact', STD)
+
+# SharpMoment38: the second moment of 3 x 3 minors, 3 x 8 (1/48, equality) and 3 x 9 (1/72). No sorry anywhere.
+for _n in ('SharpMoment38.sharpMomentLowerBound', 'SharpMoment38.sharpMomentMin', 'SharpMoment38.sharpMomentEquality', 'SharpMoment38.momentNineMin', 'SharpMoment38.whitenedSICDeletion_attains', 'SharpMoment38.Release.sharpMomentLowerBound', 'SharpMoment38.Release.sharpMomentMin', 'SharpMoment38.Release.sharpMomentEquality', 'SharpMoment38.Release.momentNineMin', 'SharpMoment38.Release.whitenedSICDeletion_attains'):
+    EXPECT[_n] = ('exact', STD)
+
+# SharpMoment39: the 3 x 9 equality case (1/72 iff a scaled SIC) and J > 7/6 for n >= 10. No sorry anywhere.
+for _n in ('SharpMoment39.momentNineEquality', 'SharpMoment39.momentTenStrict', 'SharpMoment39.scaledSIC_attains', 'SharpMoment39.Release.momentNineEquality', 'SharpMoment39.Release.momentTenStrict', 'SharpMoment39.Release.scaledSIC_attains'):
+    EXPECT[_n] = ('exact', STD)
+
 
 def main(path):
     text = open(path, encoding='utf-8', errors='replace').read()

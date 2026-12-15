@@ -1,7 +1,7 @@
 # FramesLean known build warnings: exact count per (file, message), from a clean build of these sources
 # (Lean 4.33.0, Mathlib db584cd6d46c92f209a44c0f1c829460d327499d). Columns: count, kind (W: a warning line,
 # line and column dropped; L: another line containing 'warning:'), file, message. Read by ci/check_build.sh.
-17	L	-	Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+31	L	-	Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
 8	W	Frames36/Attain.lean	Unused tactic linter: `all_goals
 20	W	Frames36/Attain.lean	Unused tactic linter: `all_goals (try norm_num)` does nothing
 17	W	Frames36/Attain.lean	Unused tactic linter: `all_goals (try ring_nf)` does nothing
@@ -23,3 +23,51 @@
 1	W	FramesTau/WeightedFivePointCore.lean	Variable name `hd4` is not explicitly referenced.
 1	W	FramesTau/WeightedFivePointCore.lean	Variable name `hd5` is not explicitly referenced.
 4	W	FramesTau/WeightedFivePointCore.lean	Variable name `hm` is not explicitly referenced.
+1	W	SharpMoment38/Balance.lean	Variable name `a` is not explicitly referenced.
+1	W	SharpMoment38/Balance.lean	Variable name `i` is not explicitly referenced.
+2	W	SharpMoment38/Frame.lean	This simp argument is unused:
+1	W	SharpMoment38/HighEnergy.lean	This simp argument is unused:
+2	W	SharpMoment38/LowAlg.lean	This simp argument is unused:
+2	W	SharpMoment38/LowAlg.lean	Variable name `s2` is not explicitly referenced.
+2	W	SharpMoment38/LowAlg.lean	Variable name `z` is not explicitly referenced.
+2	W	SharpMoment38/LowBound.lean	Unused tactic linter: `ring` does nothing
+2	W	SharpMoment38/LowBound.lean	this tactic is never executed
+1	W	SharpMoment38/LowSetup.lean	`Fin.coe_castSucc` has been deprecated: Use `Fin.val_castSucc` instead
+432	W	SharpMoment38/LowStruct.lean	This simp argument is unused:
+81	W	SharpMoment38/LowStruct.lean	Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+1	W	SharpMoment38/Main.lean	This simp argument is unused:
+3	W	SharpMoment38/SIC.lean	This simp argument is unused:
+1	W	SharpMoment38/SIC.lean	Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+1	W	SharpMoment38/Spectral.lean	Variable name `hb` is not explicitly referenced.
+1	W	SharpMoment39/Deletion.lean	Variable name `hc` is not explicitly referenced.
+1	W	SharpMoment39/Deletion.lean	`push_neg` has been deprecated. Prefer using `push Not` instead.
+1	W	SharpMoment39/Ten.lean	`push_neg` has been deprecated. Prefer using `push Not` instead.
+1	W	Symmetry2n/Axis.lean	Variable name `hp` is not explicitly referenced.
+2	W	Symmetry2n/Axis.lean	`push_neg` has been deprecated. Prefer using `push Not` instead.
+6	W	Symmetry2n/CaseF.lean	`push_neg` has been deprecated. Prefer using `push Not` instead.
+2	W	Symmetry2n/CaseFRead.lean	`push_neg` has been deprecated. Prefer using `push Not` instead.
+8	W	Symmetry2n/Classification.lean	Try this: 
+1	W	Symmetry2n/Classification.lean	Variable name `g` is not explicitly referenced.
+1	W	Symmetry2n/Classification.lean	Variable name `h` is not explicitly referenced.
+4	W	Symmetry2n/Classification.lean	`push_neg` has been deprecated. Prefer using `push Not` instead.
+1	W	Symmetry2n/Classification.lean	automatically included section variable(s) unused in theorem `Symmetry2n.ncard_fixedBy_ne_one`:
+1	W	Symmetry2n/Classification.lean	automatically included section variable(s) unused in theorem `Symmetry2n.two_le_card_stabilizer`:
+1	W	Symmetry2n/Existence.lean	Try this: 
+2	W	Symmetry2n/Group.lean	`Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2	W	Symmetry2n/Lemma1.lean	`push_neg` has been deprecated. Prefer using `push Not` instead.
+5	W	Symmetry2n/Main.lean	Try this: 
+1	W	Symmetry2n/Main.lean	`Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+1	W	Symmetry2n/Main.lean	`push_neg` has been deprecated. Prefer using `push Not` instead.
+1	W	Symmetry2n/Optimal.lean	Try this: 
+1	W	Symmetry2n/Optimal.lean	`push_neg` has been deprecated. Prefer using `push Not` instead.
+1	W	Symmetry2n/RotExcl.lean	Try this: 
+1	W	Symmetry2n/RotExcl.lean	Variable name `hpos` is not explicitly referenced.
+1	W	Symmetry2n/RotExcl.lean	`push_neg` has been deprecated. Prefer using `push Not` instead.
+2	W	Symmetry2n/RotZ.lean	This simp argument is unused:
+1	W	Symmetry2n/RotZ.lean	Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+1	W	Symmetry2n/Sec4Setup.lean	This simp argument is unused:
+2	W	Symmetry2n/Sec4Setup.lean	`push_neg` has been deprecated. Prefer using `push Not` instead.
+2	W	Symmetry2n/Section4.lean	`push_neg` has been deprecated. Prefer using `push Not` instead.
+1	W	Symmetry2n/Trig.lean	Variable name `h1` is not explicitly referenced.
+1	W	Symmetry2n/Trig.lean	Variable name `h2` is not explicitly referenced.
+2	W	Symmetry2n/Whiten.lean	This simp argument is unused:
