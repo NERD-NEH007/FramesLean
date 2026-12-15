@@ -167,6 +167,10 @@ for _n in ('SharpMoment38.sharpMomentLowerBound', 'SharpMoment38.sharpMomentMin'
 for _n in ('SharpMoment39.momentNineEquality', 'SharpMoment39.momentTenStrict', 'SharpMoment39.scaledSIC_attains', 'SharpMoment39.Release.momentNineEquality', 'SharpMoment39.Release.momentTenStrict', 'SharpMoment39.Release.scaledSIC_attains'):
     EXPECT[_n] = ('exact', STD)
 
+# DeletionMono and TwoRowLower: deletion monotonicity and floor; M_C(2,7) >= 1/(25+2 sqrt 5), the nine root and M_C(2,9) >= L9. No sorry anywhere.
+for _n in ('DeletionMono.floor_step', 'DeletionMono.deletion_floor', 'DeletionMono.deletion_monotone', 'DeletionMono.Release.deletion_monotone', 'DeletionMono.Release.deletion_floor', 'TwoRowLower.seven_lower', 'TwoRowLower.nine_root', 'TwoRowLower.nine_lower', 'TwoRowLower.bipyramid', 'TwoRowLower.squares', 'TwoRowLower.Release.seven_lower', 'TwoRowLower.Release.nine_root', 'TwoRowLower.Release.nine_lower'):
+    EXPECT[_n] = ('exact', STD)
+
 
 def main(path):
     text = open(path, encoding='utf-8', errors='replace').read()

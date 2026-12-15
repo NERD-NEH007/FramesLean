@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.5.0
+Two folders added; the files of version 1.4.0 are unchanged except README.md, CHANGELOG.md, `lakefile.toml`,
+`ci/audit_check.py`, the build workflow and
+SHA256SUMS. The build workflow builds the new folders; its time limits are unchanged (55 minutes for the build step,
+65 for the job).
+- `DeletionMono/`: for every d ≥ 1 and n ≥ d + 2, C(n,d) · M_C(d,n) ≤ C(n − 1,d) · M_C(d,n − 1), that is,
+  ρ_C(d,n) ≤ ρ_C(d,n − 1), with the pointwise form `deletion_floor` (delete a column of largest norm and whiten).
+- `TwoRowLower/`: the lower bounds M_C(2,7) ≥ 1/(25 + 2√5) and M_C(2,9) ≥ 1/(4(1 + R) + 16(2 + √2/2)), where R > 1
+  is the unique real root of (R − 1)⁴ = 2R² (also proved), the bounds of the two-row paper (10.5281/zenodo.25075730).
+  Optimality is not formalized.
+- Two new pinned statement files, `DeletionMono/Statement.lean` and `TwoRowLower/Statement.lean` (sixteen in total).
+
 ## 1.4.0
 Five folders added; the files of version 1.3.0 are unchanged except README.md, CHANGELOG.md, `lakefile.toml`,
 `ci/audit_check.py`, `ci/warning_baseline.tsv` (the linter warnings of the new folders), the build workflow and

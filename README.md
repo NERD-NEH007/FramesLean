@@ -3,8 +3,8 @@
 Machine-checked results on frames, in Lean 4 with Mathlib. The library grows by one folder per result. A result enters
 the library only after an independent proof read and a clean rebuild from scratch.
 
-Library DOI (all versions): 10.5281/zenodo.24987008. Latest version 1.4.0: 10.5281/zenodo.25242923. Earlier
-versions: 1.3.0, 10.5281/zenodo.25222931; 1.2.0, 10.5281/zenodo.25075503; 1.0.0, 10.5281/zenodo.24987009. CHANGELOG.md lists what each version
+Library DOI (all versions): 10.5281/zenodo.24987008. Latest version 1.5.0: 10.5281/zenodo.25253090. Earlier
+versions: 1.4.0, 10.5281/zenodo.25242923; 1.3.0, 10.5281/zenodo.25222931; 1.2.0, 10.5281/zenodo.25075503; 1.0.0, 10.5281/zenodo.24987009. CHANGELOG.md lists what each version
 added.
 
 Most results are from the paper "Erasure-robust Parseval frames: exact max–min minors and the optimality of unbiased
@@ -38,6 +38,8 @@ minors, M(d,n) the supremum of m over all such F, and ρ(d,n) = C(n,d) · M(d,n)
 | Symmetry of optimal two-row frames | `Symmetry2n/`, `Symmetry2n/Statement.lean` | For n ≥ 3 the full orthogonal symmetry group of the Bloch directions of every maximizer has at most 120 elements, no rotation of order twelve or more, and between ⌈n/120⌉ and n site orbits | propext, Classical.choice, Quot.sound |
 | Second moment of 3 × 3 minors, 3 × 8 and 3 × 9 | `SharpMoment38/`, `SharpMoment38/Statement.lean` | Σ_{|T|=3} |det Φ_T|⁴ ≥ 1/48 for every complex 3 × 8 Parseval frame, with equality exactly for whitened deletions of a SIC in ℂ³; the minimum over 3 × 9 Parseval frames is 1/72 | propext, Classical.choice, Quot.sound |
 | Equality at 3 × 9 and a strict bound for n ≥ 10 | `SharpMoment39/`, `SharpMoment39/Statement.lean` | A complex 3 × 9 Parseval frame has Σ_{|T|=3} |det Φ_T|⁴ = 1/72 exactly when its columns are 1/√3 times a SIC in ℂ³, up to one unitary; for every n ≥ 10, every complex 3 × n Parseval frame has C(n,3) · Σ_{|T|=3} |det Φ_T|⁴ > 7/6 | propext, Classical.choice, Quot.sound |
+| Deleting a column: ρ_C(d,n) ≤ ρ_C(d,n − 1) | `DeletionMono/`, `DeletionMono/Statement.lean` | For all d ≥ 1 and n ≥ d + 2: if some complex d × n Parseval frame has every squared d × d minor at least t, then some complex d × (n − 1) Parseval frame has every squared minor at least t · n/(n − d); hence C(n,d) · M_C(d,n) ≤ C(n − 1,d) · M_C(d,n − 1) | propext, Classical.choice, Quot.sound |
+| Two-row lower bounds at n = 7 and n = 9 | `TwoRowLower/`, `TwoRowLower/Statement.lean` | M_C(2,7) ≥ 1/(25 + 2√5); exactly one real R > 1 has (R − 1)⁴ = 2R², and M_C(2,9) ≥ 1/(4(1 + R) + 16(2 + √2/2)) for it. Lower bounds only; optimality is not formalized | propext, Classical.choice, Quot.sound |
 
 The sha256 of every pinned statement file is in SHA256SUMS. In the last column, some supporting lemmas use a subset of
 the three axioms; `ci/audit_check.py` lists the exact axioms of every audited name.
@@ -128,6 +130,20 @@ the three axioms; `ci/audit_check.py` lists the exact axioms of every audited na
   complex Parseval frame with 3 rows and n columns has C(n,3) · Σ_{|T|=3} |det Φ_T|⁴ > 7/6; the value 7/6 is attained
   at n = 8 and n = 9. The minimum for n ≥ 10 is not determined here. The checked constants are
   `SharpMoment39.Release.*`.
+- **DeletionMono.** DeletionMono/ proves, for every d ≥ 1 and n ≥ d + 2, that deleting one column of a complex
+  d × n Parseval frame and whitening the remaining columns does not lower the normalized floor: if some complex d × n
+  Parseval frame has every squared d × d minor at least t, then some complex d × (n − 1) Parseval frame has every
+  squared minor at least t · n/(n − d) (`deletion_floor`). The proof deletes a column of largest norm. Hence
+  C(n,d) · M_C(d,n) ≤ C(n − 1,d) · M_C(d,n − 1), that is, ρ_C(d,n) ≤ ρ_C(d,n − 1) (`deletion_monotone`). M is
+  `FramesCeiling.M` of the pinned FramesCeiling statement. The checked constants are `DeletionMono.Release.*`.
+- **TwoRowLower.** TwoRowLower/ proves two lower bounds for complex two-row Parseval frames, each by an explicit
+  frame: M_C(2,7) ≥ 1/(25 + 2√5) (`seven_lower`); and, with R the unique real number R > 1 such that
+  (R − 1)⁴ = 2R² (`nine_root`; R = (2 + √2 + √(2 + 4√2))/2 ≈ 3.0907), M_C(2,9) ≥ 1/(4(1 + R) + 16(2 + √2/2)) =
+  1/(40 + 10√2 + 2√(2 + 4√2)) ≈ 1/59.676 (`nine_lower`). Only the lower bounds are formalized here. They are those of
+  "Optimal two-row complex Parseval frames and a weighted Tammes problem" (10.5281/zenodo.25075730): that paper proves
+  M_C(2,7) = 1/(25 + 2√5), whose upper bound is not formalized here, and gives 1/(4(1 + R) + 16(2 + √2/2)) as the lower
+  bound L9; the value of M_C(2,9) is open.
+  The checked constants are `TwoRowLower.Release.*`.
 
 ### Proved in Lean and proved on paper only
 Of the paper's results, these are proved in the paper only (not formalized here):
@@ -204,6 +220,9 @@ names, and only the three standard axioms for the released ones. `FramesTau/Stat
   propositions and contain no `sorry`,
   and the released theorems of each `Release.lean` are tied to them by `rfl` on their types. `Strict37/` has no
   statement file; its theorem `Strict37.M_attained` is released as `Eight.Release.M_attained`.
+- **DeletionMono, TwoRowLower.** The same convention as TwoRow: `DeletionMono/Statement.lean` and
+  `TwoRowLower/Statement.lean` define the propositions and contain no `sorry`, and the released theorems of each
+  `Release.lean` are tied to them by `rfl` on their types.
 - **Local37.** `Local37/Statement.lean` pins the definitions used by `Local37.local_theorem`: the orbit of the (7,3) ETF
   (`Local37.Orbit`), the orbit distance (`Local37.orbitDistSq`) and the hypothesis `Local37.ChartCertificate`. It
   contains no `sorry`.
@@ -248,6 +267,8 @@ Eight/                          complex 2 × 8 frames: bounds and the contact pa
 Symmetry2n/                     the symmetry group of an optimal complex 2 × n frame (README.md)
 SharpMoment38/                  the second moment of 3 × 3 minors, 3 × 8 and 3 × 9 (README.md)
 SharpMoment39/                  the equality case at 3 × 9 and the bound for n ≥ 10 (README.md)
+DeletionMono/                   deleting a column: ρ_C(d,n) ≤ ρ_C(d,n − 1)
+TwoRowLower/                    lower bounds for M_C(2,7) and M_C(2,9)
 ci/                             the build check (with the warning baseline) and the axiom audit
 CHANGELOG.md                    what each version added
 SHA256SUMS                      the sha256 of every other file of the library
@@ -259,14 +280,14 @@ Each folder has an `AxiomAudit.lean` (FramesTau also `AxiomAudit2.lean`, FramesC
 ```
 sha256sum -c SHA256SUMS
 lake exe cache get
-LIBS="Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley TwoRow Strict37 Eight Symmetry2n SharpMoment38 SharpMoment39"
+LIBS="Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley TwoRow Strict37 Eight Symmetry2n SharpMoment38 SharpMoment39 DeletionMono TwoRowLower"
 lake build $LIBS 2>&1 | tee build.log
 find $LIBS -name '*.lean' | LC_ALL=C sort | sed 's#\.lean$##; s#/#.#g' > modules.txt
 bash ci/check_build.sh build.log modules.txt
 for f in $(find $LIBS -name 'AxiomAudit*.lean' | LC_ALL=C sort); do lake env lean "$f"; done 2>&1 | tee audit.log
 python3 -I ci/audit_check.py audit.log
 ```
-- `sha256sum -c SHA256SUMS` checks every file, the fourteen pinned statement files included, before anything is built.
+- `sha256sum -c SHA256SUMS` checks every file, the sixteen pinned statement files included, before anything is built.
 - `ci/check_build.sh` requires that every module is built, that there are no errors, that `sorry` appears only in
   the two pinned statements of Frames36 and FramesTau (with fixed counts: 6 and 2), and that the warnings equal
   `ci/warning_baseline.tsv`.
