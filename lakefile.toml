@@ -1,6 +1,6 @@
 name = "FramesLean"
 defaultTargets = ["Frames36", "FramesTau", "Frames37", "RectangularCB", "FramesCeiling", "BaseFive", "DualFive",
-  "Uniqueness", "Local37", "ETF6", "Five", "Unbiased", "PrimeFourier", "Paley", "TwoRow", "Strict37", "Eight", "Symmetry2n", "SharpMoment38", "SharpMoment39", "DeletionMono", "TwoRowLower"]
+  "Uniqueness", "Local37", "ETF6", "Five", "Unbiased", "PrimeFourier", "Paley", "TwoRow", "Strict37", "Eight", "Symmetry2n", "SharpMoment38", "SharpMoment39", "DeletionMono", "TwoRowLower", "Antiprism8", "Transfer38"]
 
 # One shared pin for every result: Lean v4.33.0 (lean-toolchain) and this Mathlib revision.
 [[require]]
@@ -96,3 +96,11 @@ globs = ["DeletionMono.+"]
 [[lean_lib]]
 name = "TwoRowLower"
 globs = ["TwoRowLower.+"]
+
+[[lean_lib]]
+name = "Antiprism8"
+globs = ["Antiprism8.+"]
+
+[[lean_lib]]
+name = "Transfer38"
+globs = ["Transfer38.+"]

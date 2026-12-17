@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.6.0
+Two folders added; the files of version 1.5.0 are unchanged except README.md, CHANGELOG.md, `lakefile.toml`,
+`ci/audit_check.py`, `ci/warning_baseline.tsv` (the linter warnings of Antiprism8), the build workflow and
+SHA256SUMS. The build workflow builds the new folders and now also runs `Symmetry2n/Audit.lean` in the axiom audit
+(it prints the four Theorem A names of Symmetry2n, as `Symmetry2n/AxiomAudit.lean` does); its time limits are
+unchanged (55 minutes for the build step, 65 for the job).
+- `Antiprism8/`: the square-antiprism frame of "Attainment at eight" (10.5281/zenodo.25130776) is Parseval with
+  every squared 2 × 2 minor at least (4 − √2)/112, so M_C(2,8) ≥ (4 − √2)/112, a direct proof of the lower bound of
+  `Eight/`. The equality is proved outside Lean and is not formalized.
+- `Transfer38/`: M_C(d,n) = M_C(n − d,n); M_C(5,8) = M_C(3,8); the second-moment bound 1/48 and its equality case
+  for complex 5 × 8 Parseval frames; ρ_C(d,n) ≤ ρ_C(3,8) for n ≥ 9 and 3 ≤ d ≤ n − 3, and for (d,n) = (5,8); and
+  Theorem B of "A shared row and a sharper determinant bound" (10.5281/zenodo.25221427) from its Theorem A, which
+  is a hypothesis here.
+- Two new pinned statement files, `Antiprism8/Statement.lean` and `Transfer38/Statement.lean` (eighteen in total).
+
 ## 1.5.0
 Two folders added; the files of version 1.4.0 are unchanged except README.md, CHANGELOG.md, `lakefile.toml`,
 `ci/audit_check.py`, the build workflow and

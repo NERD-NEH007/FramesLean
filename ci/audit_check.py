@@ -171,6 +171,14 @@ for _n in ('SharpMoment39.momentNineEquality', 'SharpMoment39.momentTenStrict', 
 for _n in ('DeletionMono.floor_step', 'DeletionMono.deletion_floor', 'DeletionMono.deletion_monotone', 'DeletionMono.Release.deletion_monotone', 'DeletionMono.Release.deletion_floor', 'TwoRowLower.seven_lower', 'TwoRowLower.nine_root', 'TwoRowLower.nine_lower', 'TwoRowLower.bipyramid', 'TwoRowLower.squares', 'TwoRowLower.Release.seven_lower', 'TwoRowLower.Release.nine_root', 'TwoRowLower.Release.nine_lower'):
     EXPECT[_n] = ('exact', STD)
 
+# Antiprism8: the square-antiprism frame and M_C(2,8) >= (4 - sqrt 2)/112. No sorry anywhere.
+for _n in ('Antiprism8.Release.antiprism_frame', 'Antiprism8.Release.eight_lower', 'Antiprism8.Proof.parseval', 'Antiprism8.Proof.floor', 'Antiprism8.phase_eq'):
+    EXPECT[_n] = ('exact', STD)
+
+# Transfer38: the (d, n) complement transfer; Theorem B from Theorem A as a hypothesis. No sorry anywhere.
+for _n in ('Transfer38.Release.complement_five_three', 'Transfer38.Release.complement_three_five', 'Transfer38.Release.moment58_lower', 'Transfer38.Release.moment58_min', 'Transfer38.Release.moment58_equality', 'Transfer38.Release.M_compl', 'Transfer38.Release.five_eight', 'Transfer38.Release.rho_transfer', 'Transfer38.Release.pointwise_transfer', 'Transfer38.Release.TheoremB_of_A'):
+    EXPECT[_n] = ('exact', STD)
+
 
 def main(path):
     text = open(path, encoding='utf-8', errors='replace').read()

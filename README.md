@@ -3,8 +3,8 @@
 Machine-checked results on frames, in Lean 4 with Mathlib. The library grows by one folder per result. A result enters
 the library only after an independent proof read and a clean rebuild from scratch.
 
-Library DOI (all versions): 10.5281/zenodo.24987008. Latest version 1.5.0: 10.5281/zenodo.25253090. Earlier
-versions: 1.4.0, 10.5281/zenodo.25242923; 1.3.0, 10.5281/zenodo.25222931; 1.2.0, 10.5281/zenodo.25075503; 1.0.0, 10.5281/zenodo.24987009. CHANGELOG.md lists what each version
+Library DOI (all versions): 10.5281/zenodo.24987008. Latest version 1.6.0: 10.5281/zenodo.25314307. Earlier
+versions: 1.5.0, 10.5281/zenodo.25253090; 1.4.0, 10.5281/zenodo.25242923; 1.3.0, 10.5281/zenodo.25222931; 1.2.0, 10.5281/zenodo.25075503; 1.0.0, 10.5281/zenodo.24987009. CHANGELOG.md lists what each version
 added.
 
 Most results are from the paper "Erasure-robust Parseval frames: exact max–min minors and the optimality of unbiased
@@ -40,6 +40,8 @@ minors, M(d,n) the supremum of m over all such F, and ρ(d,n) = C(n,d) · M(d,n)
 | Equality at 3 × 9 and a strict bound for n ≥ 10 | `SharpMoment39/`, `SharpMoment39/Statement.lean` | A complex 3 × 9 Parseval frame has Σ_{|T|=3} |det Φ_T|⁴ = 1/72 exactly when its columns are 1/√3 times a SIC in ℂ³, up to one unitary; for every n ≥ 10, every complex 3 × n Parseval frame has C(n,3) · Σ_{|T|=3} |det Φ_T|⁴ > 7/6 | propext, Classical.choice, Quot.sound |
 | Deleting a column: ρ_C(d,n) ≤ ρ_C(d,n − 1) | `DeletionMono/`, `DeletionMono/Statement.lean` | For all d ≥ 1 and n ≥ d + 2: if some complex d × n Parseval frame has every squared d × d minor at least t, then some complex d × (n − 1) Parseval frame has every squared minor at least t · n/(n − d); hence C(n,d) · M_C(d,n) ≤ C(n − 1,d) · M_C(d,n − 1) | propext, Classical.choice, Quot.sound |
 | Two-row lower bounds at n = 7 and n = 9 | `TwoRowLower/`, `TwoRowLower/Statement.lean` | M_C(2,7) ≥ 1/(25 + 2√5); exactly one real R > 1 has (R − 1)⁴ = 2R², and M_C(2,9) ≥ 1/(4(1 + R) + 16(2 + √2/2)) for it. Lower bounds only; optimality is not formalized | propext, Classical.choice, Quot.sound |
+| M_C(2,8) ≥ (4 − √2)/112 by the square antiprism | `Antiprism8/`, `Antiprism8/Statement.lean` | An explicit complex 2 × 8 frame (the square antiprism of the paper "Attainment at eight", 10.5281/zenodo.25130776) is Parseval and every squared 2 × 2 minor is at least (4 − √2)/112; hence M_C(2,8) ≥ (4 − √2)/112 (the lower bound of `Eight/`, proved directly) | propext, Classical.choice, Quot.sound |
+| Complementation and the (d, n) transfer of the 3 × 8 results | `Transfer38/`, `Transfer38/Statement.lean` | M_C(d,n) = M_C(n − d,n); complex 3 × 8 and 5 × 8 Parseval frames are complementary (Naimark); the second moment Σ_{|S|=5} |det Φ_S|⁴ ≥ 1/48 for complex 5 × 8 Parseval frames, with minimum 1/48 and its equality case; ρ_C(d,n) ≤ ρ_C(3,8) for n ≥ 9 and 3 ≤ d ≤ n − 3, and for (d,n) = (5,8), also pointwise; Theorem B of "A shared row and a sharper determinant bound" from its Theorem A, which enters only as a hypothesis | propext, Classical.choice, Quot.sound |
 
 The sha256 of every pinned statement file is in SHA256SUMS. In the last column, some supporting lemmas use a subset of
 the three axioms; `ci/audit_check.py` lists the exact axioms of every audited name.
@@ -144,6 +146,20 @@ the three axioms; `ci/audit_check.py` lists the exact axioms of every audited na
   M_C(2,7) = 1/(25 + 2√5), whose upper bound is not formalized here, and gives 1/(4(1 + R) + 16(2 + √2/2)) as the lower
   bound L9; the value of M_C(2,9) is open.
   The checked constants are `TwoRowLower.Release.*`.
+- **Antiprism8.** Antiprism8/ proves that the square-antiprism frame is Parseval and that every one of its 28 squared
+  2 × 2 minors is at least (4 − √2)/112 (`antiprism_frame`), so M_C(2,8) ≥ (4 − √2)/112 (`eight_lower`). The frame:
+  with s = 1/(1 + 2√2), z_k = (−1)^k √s and φ_k = kπ/4 (k = 0, …, 7), column k is
+  (1/2)(√((1 + z_k)/2), e^{iφ_k} √((1 − z_k)/2)); every squared minor lies in ℚ(√2). The equality
+  M_C(2,8) = (4 − √2)/112 is proved with computer assistance outside Lean (10.5281/zenodo.25130775) and is not
+  formalized here. The checked constants are `Antiprism8.Release.*`.
+- **Transfer38.** Transfer38/ formalizes the transfer step of "A shared row and a sharper determinant bound"
+  (10.5281/zenodo.25221427), Section "Higher dimensions": complementation gives M_C(d,n) = M_C(n − d,n) (`M_compl`)
+  and M_C(5,8) = M_C(3,8), ρ_C(5,8) = ρ_C(3,8) (`five_eight`); complementation carries the second-moment theorem
+  of SharpMoment38/ to five rows (`moment58_lower`, `moment58_min`, `moment58_equality`); deletion, whitening and
+  complementation give ρ_C(d,n) ≤ ρ_C(3,8) for n ≥ 9 and 3 ≤ d ≤ n − 3, and for (d,n) = (5,8) (`rho_transfer`,
+  with the pointwise form `pointwise_transfer`). `TheoremB_of_A`: if ρ_C(3,8) < 20/29 then ρ_C(d,n) < 20/29 in
+  the same range. The bound ρ_C(3,8) < 20/29 (Theorem A of that paper) is proved with computer assistance outside
+  Lean and is only a hypothesis here. The checked constants are `Transfer38.Release.*`.
 
 ### Proved in Lean and proved on paper only
 Of the paper's results, these are proved in the paper only (not formalized here):
@@ -242,7 +258,9 @@ The build also prints linter warnings: unused tactics and "this tactic is never 
 (generated proofs), unused simp arguments, unused variable names in `FramesTau/WeightedFivePointCore.lean`, and one
 `push_neg` deprecation. They do not affect the proofs (the kernel checks every proof; the axiom audit is the check of
 record). The build check does not ignore them: `ci/warning_baseline.tsv` pins their exact count per file and message,
-and any new or extra warning fails the check. The folders added after version 1.0 build without warnings.
+and any new or extra warning fails the check. Of the folders added after version 1.0, Symmetry2n, SharpMoment38,
+SharpMoment39 and Antiprism8 also print linter warnings of these kinds (unused simp arguments, unused variable
+names, unused tactics); they are pinned in the same baseline.
 
 ## Layout
 ```
@@ -269,25 +287,28 @@ SharpMoment38/                  the second moment of 3 × 3 minors, 3 × 8 and 3
 SharpMoment39/                  the equality case at 3 × 9 and the bound for n ≥ 10 (README.md)
 DeletionMono/                   deleting a column: ρ_C(d,n) ≤ ρ_C(d,n − 1)
 TwoRowLower/                    lower bounds for M_C(2,7) and M_C(2,9)
+Antiprism8/                     M_C(2,8) ≥ (4 − √2)/112 by the square antiprism
+Transfer38/                     complementation and the (d, n) transfer of the 3 × 8 results
 ci/                             the build check (with the warning baseline) and the axiom audit
 CHANGELOG.md                    what each version added
 SHA256SUMS                      the sha256 of every other file of the library
 LICENSE, NOTICE                 Apache-2.0
 ```
-Each folder has an `AxiomAudit.lean` (FramesTau also `AxiomAudit2.lean`, FramesCeiling also `Real/AxiomAudit.lean`).
+Each folder has an `AxiomAudit.lean` (FramesTau also `AxiomAudit2.lean`, FramesCeiling also `Real/AxiomAudit.lean`,
+Symmetry2n also `Audit.lean`).
 
 ## Build and check
 ```
 sha256sum -c SHA256SUMS
 lake exe cache get
-LIBS="Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley TwoRow Strict37 Eight Symmetry2n SharpMoment38 SharpMoment39 DeletionMono TwoRowLower"
+LIBS="Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley TwoRow Strict37 Eight Symmetry2n SharpMoment38 SharpMoment39 DeletionMono TwoRowLower Antiprism8 Transfer38"
 lake build $LIBS 2>&1 | tee build.log
 find $LIBS -name '*.lean' | LC_ALL=C sort | sed 's#\.lean$##; s#/#.#g' > modules.txt
 bash ci/check_build.sh build.log modules.txt
-for f in $(find $LIBS -name 'AxiomAudit*.lean' | LC_ALL=C sort); do lake env lean "$f"; done 2>&1 | tee audit.log
+for f in $(find $LIBS -name 'AxiomAudit*.lean' | LC_ALL=C sort) Symmetry2n/Audit.lean; do lake env lean "$f"; done 2>&1 | tee audit.log
 python3 -I ci/audit_check.py audit.log
 ```
-- `sha256sum -c SHA256SUMS` checks every file, the sixteen pinned statement files included, before anything is built.
+- `sha256sum -c SHA256SUMS` checks every file, the eighteen pinned statement files included, before anything is built.
 - `ci/check_build.sh` requires that every module is built, that there are no errors, that `sorry` appears only in
   the two pinned statements of Frames36 and FramesTau (with fixed counts: 6 and 2), and that the warnings equal
   `ci/warning_baseline.tsv`.
