@@ -1,5 +1,7 @@
-# Build FramesLean from scratch and run its checks: file hashes, the thirteen pinned statements, a clean build of every
-# library (sorry only in the two pinned statements of Frames36 and FramesTau; the known linter warnings must equal
+# Build FramesLean from scratch and run its checks: file hashes, the pinned statements, a clean build of every
+# library (sorry only in the pinned statements of Frames36, FramesTau, BalanceLaw, TieCount and BalanceRankThree;
+# the known linter
+# warnings must equal
 # ci/warning_baseline.tsv), and the axiom audit. The steps are those of the README's "Build and check" section.
 name: build
 on:
@@ -16,13 +18,13 @@ defaults:
   run:
     shell: bash
 env:
-  LIBS: Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley TwoRow Strict37 Eight Symmetry2n SharpMoment38 SharpMoment39 DeletionMono TwoRowLower Antiprism8 Transfer38
+  LIBS: Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley TwoRow Strict37 Eight Symmetry2n SharpMoment38 SharpMoment39 DeletionMono TwoRowLower Antiprism8 Transfer38 BalanceLaw TieCount BalanceRankThree
   AUDITS: >-
     Frames36/AxiomAudit.lean FramesTau/AxiomAudit.lean FramesTau/AxiomAudit2.lean Frames37/AxiomAudit.lean
     RectangularCB/AxiomAudit.lean FramesCeiling/AxiomAudit.lean FramesCeiling/Real/AxiomAudit.lean
     BaseFive/AxiomAudit.lean DualFive/AxiomAudit.lean Uniqueness/AxiomAudit.lean Local37/AxiomAudit.lean
     ETF6/AxiomAudit.lean Five/AxiomAudit.lean Unbiased/AxiomAudit.lean PrimeFourier/AxiomAudit.lean
-    Paley/AxiomAudit.lean TwoRow/AxiomAudit.lean Strict37/AxiomAudit.lean Eight/AxiomAudit.lean Symmetry2n/AxiomAudit.lean Symmetry2n/Audit.lean SharpMoment38/AxiomAudit.lean SharpMoment39/AxiomAudit.lean DeletionMono/AxiomAudit.lean TwoRowLower/AxiomAudit.lean Antiprism8/AxiomAudit.lean Transfer38/AxiomAudit.lean
+    Paley/AxiomAudit.lean TwoRow/AxiomAudit.lean Strict37/AxiomAudit.lean Eight/AxiomAudit.lean Symmetry2n/AxiomAudit.lean Symmetry2n/Audit.lean SharpMoment38/AxiomAudit.lean SharpMoment39/AxiomAudit.lean DeletionMono/AxiomAudit.lean TwoRowLower/AxiomAudit.lean Antiprism8/AxiomAudit.lean Transfer38/AxiomAudit.lean BalanceLaw/AxiomAudit.lean BalanceLaw/AxiomAuditPins.lean TieCount/AxiomAudit.lean TieCount/AxiomAuditPins.lean BalanceRankThree/AxiomAudit.lean
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -60,6 +62,10 @@ jobs:
             'cce1b0fbb880a7712e1768af913cc2050ee2d64286d5c7d257830daa6d7eeeeb  TwoRowLower/Statement.lean' \
             'b98c282d7bf3532e56cd16998d87cb3f80d4d5eb6985dbe253c2e141ef4a02f5  Antiprism8/Statement.lean' \
             '6e54c28b12077e4371183405d2675dce4d343ea080191aa4ceb48763bc6e56ae  Transfer38/Statement.lean' \
+            '68d947308f34fc61e38a9c48f7f6869a13b347d5afa94586ea966092d18be95e  BalanceLaw/Statement.lean' \
+            'b8ff0162dad86ef6775609d8bb6e47d7366955b926fc0963aa051c59f78d195f  TieCount/Statement.lean' \
+            'e251c20c2f95fe55517e78dca1fcc778c88039a942729447eb0d85701227196f  TieCount/RankTwoStatement.lean' \
+            '186c5b8079e7f6937fb9fb1c0b608c96ca5a42fb3b7912847414b4149f1c18b4  BalanceRankThree/Statement.lean' \
             | sha256sum -c | tee -a "$L/shas.txt"
           sha256sum -c SHA256SUMS | tee "$L/sha256sums.log"
           echo "SHA256SUMS: $(grep -c ': OK$' "$L/sha256sums.log") files OK" | tee -a "$L/shas.txt"

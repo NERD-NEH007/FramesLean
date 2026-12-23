@@ -1,11 +1,14 @@
 # FramesLean known build warnings: exact count per (file, message), from a clean build of these sources
 # (Lean 4.33.0, Mathlib db584cd6d46c92f209a44c0f1c829460d327499d). Columns: count, kind (W: a warning line,
 # line and column dropped; L: another line containing 'warning:'), file, message. Read by ci/check_build.sh.
-31	L	-	Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+32	L	-	Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
 7	W	Antiprism8/Phase.lean	This simp argument is unused:
 24	W	Antiprism8/Proof.lean	This simp argument is unused:
 8	W	Antiprism8/Proof.lean	Unused tactic linter: `try ring` does nothing
 8	W	Antiprism8/Proof.lean	this tactic is never executed
+6	W	BalanceLaw/Statement.lean	declaration uses `sorry`
+1	W	BalanceRankThree/Release.lean	Variable name `hF` is not explicitly referenced.
+11	W	BalanceRankThree/Statement.lean	declaration uses `sorry`
 8	W	Frames36/Attain.lean	Unused tactic linter: `all_goals
 20	W	Frames36/Attain.lean	Unused tactic linter: `all_goals (try norm_num)` does nothing
 17	W	Frames36/Attain.lean	Unused tactic linter: `all_goals (try ring_nf)` does nothing
@@ -75,3 +78,5 @@
 1	W	Symmetry2n/Trig.lean	Variable name `h1` is not explicitly referenced.
 1	W	Symmetry2n/Trig.lean	Variable name `h2` is not explicitly referenced.
 2	W	Symmetry2n/Whiten.lean	This simp argument is unused:
+2	W	TieCount/RankTwoStatement.lean	declaration uses `sorry`
+6	W	TieCount/Statement.lean	declaration uses `sorry`

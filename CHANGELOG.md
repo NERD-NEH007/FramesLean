@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.7.0
+Three folders added; the files of version 1.6.0 are unchanged except README.md, CHANGELOG.md, `lakefile.toml`,
+`ci/audit_check.py`, `ci/check_build.sh`, `ci/warning_baseline.tsv`, the build workflow and SHA256SUMS. The build
+workflow builds the new folders and runs their five audit files; its time limits are unchanged (55 minutes for the build
+step, 65 for the job).
+- `BalanceLaw/`: the balance law for the least squared maximal minor on Parseval frames (real or complex), in the
+  direction "a local maximizer with positive least minor is balanced" (the converse is not formalized), on all Parseval
+  frames and, in a weaker form, on the closed slice (the all-ones vector in the row space); the idempotence of the
+  oblique projections, the leverage identity at a balance with positive least minor, the complementary projections, and the identity "the
+  minor-weighted sum of all oblique projections is F* F".
+- `TieCount/`: lower bounds for the number of weighted ties in a balance of a Parseval frame with positive least minor
+  (the leaf lemma, the free bound, its complementary form, the closed bound), under the conditions on r and n given in
+  the statement file (r ≥ 2 for the leaf lemma and the free bound, r ≥ 1 and n ≥ r + 2 for the complementary form,
+  2 ≤ r < n for the closed bound); for real frames with two rows and n ≥ 3, every local maximizer with positive least
+  minor has the value (4/n²) sin²(π/n) and exactly n ties; a balanced real 2 × n Parseval frame with positive least
+  minor (n ≥ 3) has that value and n ties; and every real 2 × n Parseval frame (n ≥ 2) has least minor at most that
+  value.
+- `BalanceRankThree/`: balance is not sufficient at real rank three. An explicit real 3 × 6 frame with integer
+  entries has no vanishing minor, least share 1/72 (least squared minor divided by det(F F*)) and exactly the six
+  cyclically consecutive column triples as ties; it is balanced with weight 1/6 on each of them and has no other
+  balancing weights; a second integer frame has the larger least share 149769/5639752. The least share and the
+  balance condition are invariant under F ↦ G F (G and F F* invertible) and agree with the least squared minor and
+  balance on Parseval frames, and every F with F F* invertible has a Parseval normalization; hence a balanced real
+  Parseval 3 × 6 frame, with positive weight on every tie and unique weights, need not be a global maximizer. The
+  strict local maximality of the first frame is not formalized. Eleven theorems are released and tied; the checks
+  of which hypotheses are needed (`Hypotheses.lean`, `Controls.lean`) are proved and audited in the tree, but not
+  released and not tied.
+- Four pinned statement files are added, `BalanceLaw/Statement.lean`, `TieCount/Statement.lean`,
+  `TieCount/RankTwoStatement.lean` and `BalanceRankThree/Statement.lean` (twenty-two in total). Their statements keep a `sorry` placeholder, as those of
+  Frames36 and FramesTau do; each released theorem is tied to its pinned statement by `rfl` on its type.
+
 ## 1.6.0
 Two folders added; the files of version 1.5.0 are unchanged except README.md, CHANGELOG.md, `lakefile.toml`,
 `ci/audit_check.py`, `ci/warning_baseline.tsv` (the linter warnings of Antiprism8), the build workflow and

@@ -1,17 +1,19 @@
 # FramesLean
 
 Machine-checked results on frames, in Lean 4 with Mathlib. The library grows by one folder per result. A result enters
-the library only after an independent proof read and a clean rebuild from scratch.
+the library only after an independent source read and a clean rebuild from scratch.
 
-Library DOI (all versions): 10.5281/zenodo.24987008. Latest version 1.6.0: 10.5281/zenodo.25314307. Earlier
-versions: 1.5.0, 10.5281/zenodo.25253090; 1.4.0, 10.5281/zenodo.25242923; 1.3.0, 10.5281/zenodo.25222931; 1.2.0, 10.5281/zenodo.25075503; 1.0.0, 10.5281/zenodo.24987009. CHANGELOG.md lists what each version
+Library DOI (all versions): 10.5281/zenodo.24987008. Latest version 1.7.0: 10.5281/zenodo.25551615. Earlier
+versions: 1.6.0, 10.5281/zenodo.25314307; 1.5.0, 10.5281/zenodo.25253090; 1.4.0, 10.5281/zenodo.25242923; 1.3.0, 10.5281/zenodo.25222931; 1.2.0, 10.5281/zenodo.25075503; 1.0.0, 10.5281/zenodo.24987009. CHANGELOG.md lists what each version
 added.
 
 Most results are from the paper "Erasure-robust Parseval frames: exact max–min minors and the optimality of unbiased
 bases", DOI 10.5281/zenodo.24987005; theorem numbers below are those of that version of the paper. The two-row
 results (`TwoRow/`) are from the paper "Optimal two-row complex Parseval frames and a weighted Tammes problem"
 (10.5281/zenodo.25075730) and, for what equality forces at n = 6 and n = 12, Section 6 of "Symmetry orbits of
-optimal complex two-row Parseval frames" (10.5281/zenodo.25132010). A frame here is a
+optimal complex two-row Parseval frames" (10.5281/zenodo.25132010). The balance law, the tie bounds and the
+rank-three example (`BalanceLaw/`, `TieCount/`, `BalanceRankThree/`) are from the paper "A balance law for max–min
+minors of Parseval frames" (10.5281/zenodo.25551669). A frame here is a
 complex (or real) d × n matrix F with F F* = I (a Parseval frame); m(F) is the least squared modulus of its d × d
 minors, M(d,n) the supremum of m over all such F, and ρ(d,n) = C(n,d) · M(d,n).
 
@@ -42,6 +44,9 @@ minors, M(d,n) the supremum of m over all such F, and ρ(d,n) = C(n,d) · M(d,n)
 | Two-row lower bounds at n = 7 and n = 9 | `TwoRowLower/`, `TwoRowLower/Statement.lean` | M_C(2,7) ≥ 1/(25 + 2√5); exactly one real R > 1 has (R − 1)⁴ = 2R², and M_C(2,9) ≥ 1/(4(1 + R) + 16(2 + √2/2)) for it. Lower bounds only; optimality is not formalized | propext, Classical.choice, Quot.sound |
 | M_C(2,8) ≥ (4 − √2)/112 by the square antiprism | `Antiprism8/`, `Antiprism8/Statement.lean` | An explicit complex 2 × 8 frame (the square antiprism of the paper "Attainment at eight", 10.5281/zenodo.25130776) is Parseval and every squared 2 × 2 minor is at least (4 − √2)/112; hence M_C(2,8) ≥ (4 − √2)/112 (the lower bound of `Eight/`, proved directly) | propext, Classical.choice, Quot.sound |
 | Complementation and the (d, n) transfer of the 3 × 8 results | `Transfer38/`, `Transfer38/Statement.lean` | M_C(d,n) = M_C(n − d,n); complex 3 × 8 and 5 × 8 Parseval frames are complementary (Naimark); the second moment Σ_{|S|=5} |det Φ_S|⁴ ≥ 1/48 for complex 5 × 8 Parseval frames, with minimum 1/48 and its equality case; ρ_C(d,n) ≤ ρ_C(3,8) for n ≥ 9 and 3 ≤ d ≤ n − 3, and for (d,n) = (5,8), also pointwise; Theorem B of "A shared row and a sharper determinant bound" from its Theorem A, which enters only as a hypothesis | propext, Classical.choice, Quot.sound |
+| The balance law (necessity) | `BalanceLaw/`, `BalanceLaw/Statement.lean` | For real or complex r × n Parseval frames F (F F* = I): a local maximizer of the least squared r × r minor with positive least minor is balanced, that is, F* F (the orthogonal projection onto the row space) is a tie-weighted average of the oblique projections; on the closed slice (the all-ones vector in the row space) a local maximizer with positive least minor carries tie weights whose average fixes every row-space vector with coordinate sum 0; each oblique projection with an invertible minor is idempotent; at a balance with positive least minor the leverage (F* F)_ii is the weight of the ties through column i; complementary column sets of complementary frames give adjoint complementary projections (when the minor of F on its column set is invertible); the minor-weighted sum of all oblique projections is F* F. The converse (balance implies a local maximizer) is not formalized | propext, Classical.choice, Quot.sound |
+| How few ties hold an optimum | `TieCount/`, `TieCount/Statement.lean`, `TieCount/RankTwoStatement.lean` | For real or complex r × n Parseval frames with positive least minor, at a balance: every column lies in a weighted tie (r ≥ 1); all leaves lie on one tie and there are at least (2n − r)/r weighted ties (r ≥ 2); there are at least (n + r)/(n − r) weighted ties (r ≥ 1, n ≥ r + 2). In the closed problem, tie weights satisfying the closed balance condition number at least 2(n − 1)/(2r − 1) (2 ≤ r < n). For real 2 × n Parseval frames (n ≥ 3), a local maximizer with positive least minor, and likewise a balanced frame with positive least minor, has least minor (4/n²) sin²(π/n) and exactly n ties; every real 2 × n Parseval frame (n ≥ 2) has least minor at most (4/n²) sin²(π/n) | propext, Classical.choice, Quot.sound |
+| Balance is not sufficient at rank three | `BalanceRankThree/`, `BalanceRankThree/Statement.lean` | Two explicit real 3 × 6 frames with integer entries, compared by the least share (the least squared 3 × 3 minor divided by det(F F*)): the first has no vanishing minor, least share 1/72 and exactly the six cyclically consecutive column triples as ties, is balanced with weight 1/6 on each of them and has no other balancing weights; the second has the larger least share 149769/5639752. The least share, the ties and balance are invariant under F ↦ G F (G and F F* invertible) and agree with the least squared minor and balance on Parseval frames, and every F with F F* invertible has a Parseval normalization. Hence there is a balanced real Parseval 3 × 6 frame, with positive weight on every tie and unique weights, with least minor 1/72, and another real Parseval 3 × 6 frame with least minor 149769/5639752: balance does not imply a global maximizer at rank three. The strict local maximality of the first frame is not formalized. Eleven theorems are released and tied; the checks of which hypotheses are needed (`Hypotheses.lean`, `Controls.lean`) are proved and audited, but not released and not tied | propext, Classical.choice, Quot.sound |
 
 The sha256 of every pinned statement file is in SHA256SUMS. In the last column, some supporting lemmas use a subset of
 the three axioms; `ci/audit_check.py` lists the exact axioms of every audited name.
@@ -242,17 +247,30 @@ names, and only the three standard axioms for the released ones. `FramesTau/Stat
 - **Local37.** `Local37/Statement.lean` pins the definitions used by `Local37.local_theorem`: the orbit of the (7,3) ETF
   (`Local37.Orbit`), the orbit distance (`Local37.orbitDistSq`) and the hypothesis `Local37.ChartCertificate`. It
   contains no `sorry`.
+- **BalanceLaw, TieCount.** As for Frames36: `BalanceLaw/Statement.lean`, `TieCount/Statement.lean` and
+  `TieCount/RankTwoStatement.lean` state the released theorems with a `sorry` placeholder, and each released theorem
+  of `BalanceLaw/Release.lean` and `TieCount/Release.lean` is tied to its pinned statement by `rfl` on its type.
+  `TieCount/Statement.lean` and `TieCount/RankTwoStatement.lean` use the definitions of `BalanceLaw/Statement.lean`
+  unchanged. `#print axioms` shows `sorryAx` for the pinned names and only the three standard axioms for the released
+  ones (`AxiomAudit.lean` and `AxiomAuditPins.lean` of each folder).
+- **BalanceRankThree.** As for Frames36: `BalanceRankThree/Statement.lean` states the eleven released theorems with a
+  `sorry` placeholder, and each released theorem of `BalanceRankThree/Release.lean` is tied to it by `rfl` on its type.
+  Its definitions of minors, ties and balance are copies of those of `BalanceLaw/Statement.lean`. The hypothesis
+  checks in `Hypotheses.lean` and `Controls.lean` are proved and printed by `AxiomAudit.lean`, but not released and not
+  tied. `#print axioms` shows only the three standard axioms for every name it prints.
 - **Uniqueness, ETF6, Five, Unbiased, PrimeFourier, Paley.** These folders have no separate statement file; their
   theorems are stated in their own modules, with the definitions of the pinned files where they use them.
 
 ## Known build warnings
-The build prints eight "declaration uses `sorry`" warnings: six from `Frames36/Statement.lean` and two from
-`FramesTau/Statement.lean`. They come only from these two pinned statement files, whose statement declarations keep a
+The build prints 33 "declaration uses `sorry`" warnings: six from `Frames36/Statement.lean`, two from
+`FramesTau/Statement.lean`, 6 from `BalanceLaw/Statement.lean`, 2 from `TieCount/RankTwoStatement.lean`, 6 from
+`TieCount/Statement.lean`, 11 from `BalanceRankThree/Statement.lean`. They come only from these pinned statement files, whose statement declarations keep a
 `sorry` placeholder by design (see "What pinned means" above); no other file prints one. No released theorem depends on
 them: the axiom audit prints the axioms of every released theorem and of the lemmas behind it, and `ci/audit_check.py`
 requires exactly the listed axioms for each name (only propext, Classical.choice and Quot.sound, or a subset), and
-`sorryAx` only for the four pinned statement names `Frames36.minor_bound`, `Frames36.MC36`, `FramesTau.tau_bound` and
-`FramesTau.F0_tau`.
+`sorryAx` only for the pinned statement names (`Frames36.minor_bound`, `Frames36.MC36`, `FramesTau.tau_bound`,
+`FramesTau.F0_tau`, and the pinned names of BalanceLaw and TieCount). The pinned names of BalanceRankThree are not
+printed.
 
 The build also prints linter warnings: unused tactics and "this tactic is never executed" in `Frames36/Attain.lean`
 (generated proofs), unused simp arguments, unused variable names in `FramesTau/WeightedFivePointCore.lean`, and one
@@ -260,7 +278,8 @@ The build also prints linter warnings: unused tactics and "this tactic is never 
 record). The build check does not ignore them: `ci/warning_baseline.tsv` pins their exact count per file and message,
 and any new or extra warning fails the check. Of the folders added after version 1.0, Symmetry2n, SharpMoment38,
 SharpMoment39 and Antiprism8 also print linter warnings of these kinds (unused simp arguments, unused variable
-names, unused tactics); they are pinned in the same baseline.
+names, unused tactics); they are pinned in the same baseline. BalanceRankThree prints one, for the hypothesis `hF` of
+`gl_invariant`, which its proof does not use.
 
 ## Layout
 ```
@@ -289,28 +308,32 @@ DeletionMono/                   deleting a column: ρ_C(d,n) ≤ ρ_C(d,n − 1)
 TwoRowLower/                    lower bounds for M_C(2,7) and M_C(2,9)
 Antiprism8/                     M_C(2,8) ≥ (4 − √2)/112 by the square antiprism
 Transfer38/                     complementation and the (d, n) transfer of the 3 × 8 results
+BalanceLaw/                     the balance law at a local maximizer (necessity), and the oblique projections
+TieCount/                       lower bounds for the number of ties; real frames with two rows
+BalanceRankThree/               balance is not sufficient at real rank three (two 3 × 6 frames)
 ci/                             the build check (with the warning baseline) and the axiom audit
 CHANGELOG.md                    what each version added
-SHA256SUMS                      the sha256 of every other file of the library
+SHA256SUMS                      the sha256 of every other file of the library, except the build workflow (.github/)
 LICENSE, NOTICE                 Apache-2.0
 ```
 Each folder has an `AxiomAudit.lean` (FramesTau also `AxiomAudit2.lean`, FramesCeiling also `Real/AxiomAudit.lean`,
-Symmetry2n also `Audit.lean`).
+Symmetry2n also `Audit.lean`, BalanceLaw and TieCount also `AxiomAuditPins.lean`).
 
 ## Build and check
 ```
 sha256sum -c SHA256SUMS
 lake exe cache get
-LIBS="Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley TwoRow Strict37 Eight Symmetry2n SharpMoment38 SharpMoment39 DeletionMono TwoRowLower Antiprism8 Transfer38"
+LIBS="Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley TwoRow Strict37 Eight Symmetry2n SharpMoment38 SharpMoment39 DeletionMono TwoRowLower Antiprism8 Transfer38 BalanceLaw TieCount BalanceRankThree"
 lake build $LIBS 2>&1 | tee build.log
 find $LIBS -name '*.lean' | LC_ALL=C sort | sed 's#\.lean$##; s#/#.#g' > modules.txt
 bash ci/check_build.sh build.log modules.txt
 for f in $(find $LIBS -name 'AxiomAudit*.lean' | LC_ALL=C sort) Symmetry2n/Audit.lean; do lake env lean "$f"; done 2>&1 | tee audit.log
 python3 -I ci/audit_check.py audit.log
 ```
-- `sha256sum -c SHA256SUMS` checks every file, the eighteen pinned statement files included, before anything is built.
+- `sha256sum -c SHA256SUMS` checks every file except the build workflow (`.github/`), the twenty-two pinned statement
+  files included, before anything is built.
 - `ci/check_build.sh` requires that every module is built, that there are no errors, that `sorry` appears only in
-  the two pinned statements of Frames36 and FramesTau (with fixed counts: 6 and 2), and that the warnings equal
+  the pinned statements of Frames36, FramesTau, BalanceLaw, TieCount and BalanceRankThree (with fixed counts), and that the warnings equal
   `ci/warning_baseline.tsv`.
 - `ci/audit_check.py` compares every `#print axioms` line with one expected table.
 
