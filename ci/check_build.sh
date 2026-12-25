@@ -3,7 +3,8 @@
 #   COVERAGE: every module in MODULES has a "Built <m>" line;
 #   ERRORS:   no "error:" line;
 #   SORRY:    "declaration uses `sorry`" only in the pinned statements, with exactly the expected count in each
-#             (Frames36/Statement.lean 6, FramesTau/Statement.lean 2, BalanceLaw/Statement.lean 6, TieCount/RankTwoStatement.lean 2, TieCount/Statement.lean 6, BalanceRankThree/Statement.lean 11) and in no other file;
+#             (Frames36/Statement.lean 6, FramesTau/Statement.lean 2, BalanceLaw/Statement.lean 6, TieCount/RankTwoStatement.lean 2, TieCount/Statement.lean 6, BalanceRankThree/Statement.lean 11,
+#             SpinorValue/Statement.lean 12, CenteredCodimTwo/Statement.lean 12, StripErasure/Statement.lean 13, RealFlagThree/Statement.lean 9, TwoRowOrder/Statement.lean 13, FriedmanSaddle/Statement.lean 13, FlagThree/Statement.lean 9, CenteredTwoRow/Statement.lean 12, SimplexRecursion/Statement.lean 14) and in no other file;
 #   WARNINGS: the build has known linter warnings (unused tactics and simp arguments, unused variables, one
 #             deprecation). Their exact counts per (file, message) are pinned in ci/warning_baseline.tsv; the
 #             warnings of this log (ci/warnings_of.sh) must equal that baseline exactly. Any new or extra warning fails.
@@ -19,15 +20,15 @@ done
 echo "COVERAGE OK: $(wc -l < "$MODS") modules built in this run"
 if grep -qE "(^|[^a-z])error:" "$BUILD"; then echo "ERROR LINES FOUND"; grep -E "(^|[^a-z])error:" "$BUILD" | head; exit 1; fi
 bad=0
-for spec in Frames36/Statement.lean:6 FramesTau/Statement.lean:2 BalanceLaw/Statement.lean:6 TieCount/RankTwoStatement.lean:2 TieCount/Statement.lean:6 BalanceRankThree/Statement.lean:11; do
+for spec in Frames36/Statement.lean:6 FramesTau/Statement.lean:2 BalanceLaw/Statement.lean:6 TieCount/RankTwoStatement.lean:2 TieCount/Statement.lean:6 BalanceRankThree/Statement.lean:11 SpinorValue/Statement.lean:12 CenteredCodimTwo/Statement.lean:12 StripErasure/Statement.lean:13 RealFlagThree/Statement.lean:9 TwoRowOrder/Statement.lean:13 FriedmanSaddle/Statement.lean:13 FlagThree/Statement.lean:9 CenteredTwoRow/Statement.lean:12 SimplexRecursion/Statement.lean:14; do
   f=${spec%:*}; want=${spec##*:}
   got=$(grep 'declaration uses `sorry`' "$BUILD" | grep -c "warning: $f:" || true)
   echo "sorry warnings in $f: $got (expected $want)"
   [ "$got" = "$want" ] || bad=1
 done
 total=$(grep -c 'declaration uses `sorry`' "$BUILD" || true)
-echo "sorry warnings in total: $total (expected 33)"
-[ "$total" = 33 ] || bad=1
+echo "sorry warnings in total: $total (expected 140)"
+[ "$total" = 140 ] || bad=1
 [ "$bad" = 0 ] || { echo "SORRY CHECK FAIL"; exit 1; }
 echo "SORRY CHECK OK"
 if ! diff <(grep -v '^#' "$D/warning_baseline.tsv") <(bash "$D/warnings_of.sh" "$BUILD"); then

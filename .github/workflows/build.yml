@@ -1,5 +1,6 @@
 # Build FramesLean from scratch and run its checks: file hashes, the pinned statements, a clean build of every
-# library (sorry only in the pinned statements of Frames36, FramesTau, BalanceLaw, TieCount and BalanceRankThree;
+# library (sorry only in the pinned statements of Frames36, FramesTau, BalanceLaw, TieCount, BalanceRankThree and the
+# nine folders of version 1.8.0;
 # the known linter
 # warnings must equal
 # ci/warning_baseline.tsv), and the axiom audit. The steps are those of the README's "Build and check" section.
@@ -18,17 +19,17 @@ defaults:
   run:
     shell: bash
 env:
-  LIBS: Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley TwoRow Strict37 Eight Symmetry2n SharpMoment38 SharpMoment39 DeletionMono TwoRowLower Antiprism8 Transfer38 BalanceLaw TieCount BalanceRankThree
+  LIBS: Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley TwoRow Strict37 Eight Symmetry2n SharpMoment38 SharpMoment39 DeletionMono TwoRowLower Antiprism8 Transfer38 BalanceLaw TieCount BalanceRankThree SpinorValue CenteredCodimTwo StripErasure RealFlagThree TwoRowOrder FriedmanSaddle FlagThree CenteredTwoRow SimplexRecursion
   AUDITS: >-
     Frames36/AxiomAudit.lean FramesTau/AxiomAudit.lean FramesTau/AxiomAudit2.lean Frames37/AxiomAudit.lean
     RectangularCB/AxiomAudit.lean FramesCeiling/AxiomAudit.lean FramesCeiling/Real/AxiomAudit.lean
     BaseFive/AxiomAudit.lean DualFive/AxiomAudit.lean Uniqueness/AxiomAudit.lean Local37/AxiomAudit.lean
     ETF6/AxiomAudit.lean Five/AxiomAudit.lean Unbiased/AxiomAudit.lean PrimeFourier/AxiomAudit.lean
-    Paley/AxiomAudit.lean TwoRow/AxiomAudit.lean Strict37/AxiomAudit.lean Eight/AxiomAudit.lean Symmetry2n/AxiomAudit.lean Symmetry2n/Audit.lean SharpMoment38/AxiomAudit.lean SharpMoment39/AxiomAudit.lean DeletionMono/AxiomAudit.lean TwoRowLower/AxiomAudit.lean Antiprism8/AxiomAudit.lean Transfer38/AxiomAudit.lean BalanceLaw/AxiomAudit.lean BalanceLaw/AxiomAuditPins.lean TieCount/AxiomAudit.lean TieCount/AxiomAuditPins.lean BalanceRankThree/AxiomAudit.lean
+    Paley/AxiomAudit.lean TwoRow/AxiomAudit.lean Strict37/AxiomAudit.lean Eight/AxiomAudit.lean Symmetry2n/AxiomAudit.lean Symmetry2n/Audit.lean SharpMoment38/AxiomAudit.lean SharpMoment39/AxiomAudit.lean DeletionMono/AxiomAudit.lean TwoRowLower/AxiomAudit.lean Antiprism8/AxiomAudit.lean Transfer38/AxiomAudit.lean BalanceLaw/AxiomAudit.lean BalanceLaw/AxiomAuditPins.lean TieCount/AxiomAudit.lean TieCount/AxiomAuditPins.lean BalanceRankThree/AxiomAudit.lean CenteredCodimTwo/AxiomAudit.lean StripErasure/AxiomAudit.lean TwoRowOrder/AxiomAudit.lean SpinorValue/AxiomAuditRelease.lean RealFlagThree/AxiomAuditRelease.lean FriedmanSaddle/AxiomAuditRelease.lean FlagThree/AxiomAuditRelease.lean CenteredTwoRow/AxiomAuditRelease.lean SimplexRecursion/AxiomAuditRelease.lean
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 65
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
       - name: Install elan (elan-init.sh of elan v4.5.0, checked; the toolchain comes from lean-toolchain)
@@ -66,6 +67,15 @@ jobs:
             'b8ff0162dad86ef6775609d8bb6e47d7366955b926fc0963aa051c59f78d195f  TieCount/Statement.lean' \
             'e251c20c2f95fe55517e78dca1fcc778c88039a942729447eb0d85701227196f  TieCount/RankTwoStatement.lean' \
             '186c5b8079e7f6937fb9fb1c0b608c96ca5a42fb3b7912847414b4149f1c18b4  BalanceRankThree/Statement.lean' \
+            '9c108a2df2c2b8eeddedbd9e596b4967c23197cd200e94fc5f12fa59dd1054a7  SpinorValue/Statement.lean' \
+            '25362d39aeaed9f07949d521b6c1b1946d32079f5d0fbabc33b39cdb69ddab81  CenteredCodimTwo/Statement.lean' \
+            '881283f7ecd84d53978ba5ca8bb530965fd37f427ee6ca05aad29704fb7caa52  StripErasure/Statement.lean' \
+            'ce5cefbde46e56a66413741f1d4b6553a6bc87fffa7e10588482bbd047768f4e  RealFlagThree/Statement.lean' \
+            '5d2d78142999d6ce3f29eb4c0fbf0273e31014275a45e80baee8fb30bef81ecd  TwoRowOrder/Statement.lean' \
+            '171de76a4a3d40ee58e901f3177f96b264e113cd6573a1573a8f18d16e59d730  FriedmanSaddle/Statement.lean' \
+            '101c63ed16182b3c77c3ba2bc0ebc782cbb032774b4fb3d0c76ac2b0f9f16552  FlagThree/Statement.lean' \
+            '847ba4d33819f74bd08a8bfa79bebbeb2508306e84ed4078496d9154987df29f  CenteredTwoRow/Statement.lean' \
+            '45fb848071413f96308d264cadd8700e1fd46f45ce828aabe75b572542b14702  SimplexRecursion/Statement.lean' \
             | sha256sum -c | tee -a "$L/shas.txt"
           sha256sum -c SHA256SUMS | tee "$L/sha256sums.log"
           echo "SHA256SUMS: $(grep -c ': OK$' "$L/sha256sums.log") files OK" | tee -a "$L/shas.txt"
@@ -89,7 +99,7 @@ jobs:
           { lean --version; lake --version; } | tee -a "$L/shas.txt"
           cp lake-manifest.json "$L/lake-manifest.json.txt"
       - name: Clean build of every library, and the build check (known warnings pinned)
-        timeout-minutes: 55
+        timeout-minutes: 90
         run: |
           L="$RUNNER_TEMP/logs"
           lake build $LIBS 2>&1 | tee "$L/build.log"

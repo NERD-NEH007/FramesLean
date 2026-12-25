@@ -3,8 +3,8 @@
 Machine-checked results on frames, in Lean 4 with Mathlib. The library grows by one folder per result. A result enters
 the library only after an independent source read and a clean rebuild from scratch.
 
-Library DOI (all versions): 10.5281/zenodo.24987008. Latest version 1.7.0: 10.5281/zenodo.25551615. Earlier
-versions: 1.6.0, 10.5281/zenodo.25314307; 1.5.0, 10.5281/zenodo.25253090; 1.4.0, 10.5281/zenodo.25242923; 1.3.0, 10.5281/zenodo.25222931; 1.2.0, 10.5281/zenodo.25075503; 1.0.0, 10.5281/zenodo.24987009. CHANGELOG.md lists what each version
+Library DOI (all versions): 10.5281/zenodo.24987008. Latest version 1.8.0: 10.5281/zenodo.25619100. Earlier
+versions: 1.7.0, 10.5281/zenodo.25551615; 1.6.0, 10.5281/zenodo.25314307; 1.5.0, 10.5281/zenodo.25253090; 1.4.0, 10.5281/zenodo.25242923; 1.3.0, 10.5281/zenodo.25222931; 1.2.0, 10.5281/zenodo.25075503; 1.0.0, 10.5281/zenodo.24987009. CHANGELOG.md lists what each version
 added.
 
 Most results are from the paper "Erasure-robust Parseval frames: exact max–min minors and the optimality of unbiased
@@ -13,7 +13,10 @@ results (`TwoRow/`) are from the paper "Optimal two-row complex Parseval frames 
 (10.5281/zenodo.25075730) and, for what equality forces at n = 6 and n = 12, Section 6 of "Symmetry orbits of
 optimal complex two-row Parseval frames" (10.5281/zenodo.25132010). The balance law, the tie bounds and the
 rank-three example (`BalanceLaw/`, `TieCount/`, `BalanceRankThree/`) are from the paper "A balance law for max–min
-minors of Parseval frames" (10.5281/zenodo.25551669). A frame here is a
+minors of Parseval frames" (10.5281/zenodo.25551669). The nine folders added in version 1.8.0 are described in
+"Version 1.8.0" below. Their sources: SpinorValue, RealFlagThree and FlagThree, 10.5281/zenodo.25578286; StripErasure,
+10.5281/zenodo.25545200; FriedmanSaddle, 10.5281/zenodo.25544533; TwoRowOrder and SimplexRecursion, 10.5281/zenodo.25546537.
+The main results of CenteredCodimTwo and CenteredTwoRow are not in a paper yet. A frame here is a
 complex (or real) d × n matrix F with F F* = I (a Parseval frame); m(F) is the least squared modulus of its d × d
 minors, M(d,n) the supremum of m over all such F, and ρ(d,n) = C(n,d) · M(d,n).
 
@@ -47,6 +50,15 @@ minors, M(d,n) the supremum of m over all such F, and ρ(d,n) = C(n,d) · M(d,n)
 | The balance law (necessity) | `BalanceLaw/`, `BalanceLaw/Statement.lean` | For real or complex r × n Parseval frames F (F F* = I): a local maximizer of the least squared r × r minor with positive least minor is balanced, that is, F* F (the orthogonal projection onto the row space) is a tie-weighted average of the oblique projections; on the closed slice (the all-ones vector in the row space) a local maximizer with positive least minor carries tie weights whose average fixes every row-space vector with coordinate sum 0; each oblique projection with an invertible minor is idempotent; at a balance with positive least minor the leverage (F* F)_ii is the weight of the ties through column i; complementary column sets of complementary frames give adjoint complementary projections (when the minor of F on its column set is invertible); the minor-weighted sum of all oblique projections is F* F. The converse (balance implies a local maximizer) is not formalized | propext, Classical.choice, Quot.sound |
 | How few ties hold an optimum | `TieCount/`, `TieCount/Statement.lean`, `TieCount/RankTwoStatement.lean` | For real or complex r × n Parseval frames with positive least minor, at a balance: every column lies in a weighted tie (r ≥ 1); all leaves lie on one tie and there are at least (2n − r)/r weighted ties (r ≥ 2); there are at least (n + r)/(n − r) weighted ties (r ≥ 1, n ≥ r + 2). In the closed problem, tie weights satisfying the closed balance condition number at least 2(n − 1)/(2r − 1) (2 ≤ r < n). For real 2 × n Parseval frames (n ≥ 3), a local maximizer with positive least minor, and likewise a balanced frame with positive least minor, has least minor (4/n²) sin²(π/n) and exactly n ties; every real 2 × n Parseval frame (n ≥ 2) has least minor at most (4/n²) sin²(π/n) | propext, Classical.choice, Quot.sound |
 | Balance is not sufficient at rank three | `BalanceRankThree/`, `BalanceRankThree/Statement.lean` | Two explicit real 3 × 6 frames with integer entries, compared by the least share (the least squared 3 × 3 minor divided by det(F F*)): the first has no vanishing minor, least share 1/72 and exactly the six cyclically consecutive column triples as ties, is balanced with weight 1/6 on each of them and has no other balancing weights; the second has the larger least share 149769/5639752. The least share, the ties and balance are invariant under F ↦ G F (G and F F* invertible) and agree with the least squared minor and balance on Parseval frames, and every F with F F* invertible has a Parseval normalization. Hence there is a balanced real Parseval 3 × 6 frame, with positive weight on every tie and unique weights, with least minor 1/72, and another real Parseval 3 × 6 frame with least minor 149769/5639752: balance does not imply a global maximizer at rank three. The strict local maximality of the first frame is not formalized. Eleven theorems are released and tied; the checks of which hypotheses are needed (`Hypotheses.lean`, `Controls.lean`) are proved and audited, but not released and not tied | propext, Classical.choice, Quot.sound |
+| The flat pure spinor | `SpinorValue/`, `SpinorValue/Statement.lean` | Spinor coordinates indexed by the subsets of `Fin n`, with the creation and annihilation operators: the canonical anticommutation relations (`car`, `adjoint`, `act_anticomm`); a nonzero spinor has at most n linearly independent annihilators in the span of the generators (`annihilator_card_le`); the flat vector (1 on every even subset, 0 on every odd one) is even and pure (`flat_isEven`, `flat_annih`, `flat_pure`); there are 2^(n − 1) even subsets (`card_evens`), the shares of a nonzero even spinor sum to 1 (`share_sum`), some share is at most 1/2^(n − 1) (`exists_share_le`), and every share of the flat vector equals 1/2^(n − 1) (`flat_share`); hence the largest least share over the even pure spinors is 1/2^(n − 1), over ℝ and over ℂ (`value`, for any `RCLike` field) | propext, Classical.choice, Quot.sound |
+| Centered real frames with n = r + 2: the value 12/(n²(n² − 1)) | `CenteredCodimTwo/`, `CenteredCodimTwo/Statement.lean` | For a centered real r × (r + 2) Parseval frame (columns summing to zero), a unit vector t with entry sum zero describes the row space (`exists_spacing`, `exists_frame_of_spacing`), and the squared minor on the columns other than i and j is (t j − t i)²/n (`minor_eq`); the largest least squared minor is 12/(n²(n² − 1)), n = r + 2 (`least_le_value`, `isGreatest_value`), reached exactly when t is equally spaced (`least_eq_value_iff`), with the optimal frame unique up to an orthogonal r × r matrix on the left and the order of the columns (`optimum_unique`); with least gap h and one gap R h the least squared minor is at most `gapBound r k R`, with equality exactly when all other gaps equal h, attained for every position and every R ≥ 1 when r ≥ 1 (`least_le_gapBound`, `gapBound_eq_iff`, `gapBound_attained`); two frames with exact entries (`threeFrame_spec`, `fourFrame_spec`) | propext, Classical.choice, Quot.sound |
+| Worst-case erasures and thin slabs | `StripErasure/`, `StripErasure/Statement.lean` | For real k × n Parseval frames, `leastSq F T` is, for k ≥ 1, the least eigenvalue of the Gram sum of the columns in T (`leastSq_isLeast_eigenvalue`), Parseval frames exist for k ≤ n (`parseval_nonempty`) and `Sig k n s` is attained (`sig_attained`); for d ≥ 1 slab widths are attained, and for n ≥ d + 1 a repeated point gives width zero (`slabWidth_attained`, `pointWidth_eq_zero_of_repeat`); w 1 n = 1/(n − 1) for n ≥ 2 (`w_one`); with d ≥ 1, k = d + 1 and m = ⌈n/(2k)⌉, 2 (w d n)²/(k (k + 3) n) ≤ Sig k n k for n ≥ k and Sig k n k ≤ 2 k² (w d m)²/n for n ≥ 2k² (`sigma_le_width`, `exists_frame_ge_width`, `strip_theorem`); every real k × n Parseval frame has s columns with least squared singular value at most 32 k³ s³/n³ when 2 ≤ k ≤ s and 2ks ≤ n (`ceiling_pointwise`, `sig_le_ceiling`); 1/(5n(n − 1)²) ≤ Sig 2 n 2 ≤ 2048/n³ for n ≥ 8 (`two_rows_order`); three equally spaced columns in the plane (`triFrame_spec`) | propext, Classical.choice, Quot.sound |
+| Real full flags of ℝ³: the value 1/16 | `RealFlagThree/`, `RealFlagThree/Statement.lean` | For orthogonal 3 × 3 matrices U and the extremal coordinates `coord U σ` of the flag of U: the complementary-minor identity (`minor_identity`); some coordinate is at most 1/16 (`exists_le`); the matrix `witness` is orthogonal, has every coordinate at least 1/16 and exactly the ties `tieA`, `tieB` (`witness_mem`, `witness_ties`); the largest least coordinate over the orthogonal group is 1/16 (`value`); every maximizer has squared first and last columns equal to one same permutation of (1/4, 1/4, 1/2) (`eq_case`) and exactly two least coordinates (`max_two_ties`); the product of the two tied coordinates has largest value 1/16, attained at `gapPoint` (`gapPoint_mem`, `tie_product`) | propext, Classical.choice, Quot.sound |
+| 2/n³ ≤ M_C(2,n) ≤ 16(n − 1)/n⁴ | `TwoRowOrder/`, `TwoRowOrder/Statement.lean` | For complex 2 × n Parseval frames, with M n the largest least squared 2 × 2 minor: Bloch vectors of the columns (`bloch_dot_self`, `bloch_surjective`, `mem_parseval_iff`, `minor_eq`, `sum_minors_through`); disjoint caps on the unit sphere (`cap_packing`); the average bound (`least_le_average`); least F ≤ 16(n − 1)/n⁴ (`least_le`); a frame with all columns of energy 2/n and least squared minor at least 2/n³ (`exists_frame_ge`); M n is attained (`M_attained`); 2/n³ ≤ M n ≤ 16(n − 1)/n⁴ for n ≥ 2 (`M_bounds`); M 2 = 1 (`M_two`); the tetrahedral 2 × 4 frame has every squared minor 1/6 (`tetraFrame_spec`). The value of M n for n ≥ 3 is not stated, except that `least_le_average` and `tetraFrame_spec` together give M 4 = 1/6 | propext, Classical.choice, Quot.sound |
+| A saddle point of the likelihood function of the squared Grassmannian | `FriedmanSaddle/`, `FriedmanSaddle/Statement.lean` | At d = 3, n = 6, for the explicit matrix `A0` and data vector `uStar`: the twenty column sets (`tri_enum`); the twenty minors at `A0`, none zero (`minor_values`, `Qsum_A0`); `A0` is a critical point of `logL uStar` (`critical`); the second derivative along every line is the quadratic form of the explicit rational matrix `Hq` (`hessian`), positive along `W` and negative along `J` (`second_W`, `second_J`); `Hq` is negative definite on the first eight coordinates and nondegenerate (`hess_negDef8`, `hess_nondegenerate`); `A0` is a strict local minimum along `W` and a strict local maximum along `J` (`along_W`, `along_J`), neither a local maximum nor a local minimum of `logL uStar` (`not_extremum`), and not a local maximum of `Lfun uStar` (`not_localMax_L`) | propext, Classical.choice, Quot.sound |
+| Complex full flags of ℂ³: the value 1/9 | `FlagThree/`, `FlagThree/Statement.lean` | For unitary 3 × 3 matrices U and the extremal coordinates `coord U σ` of the flag of U: the complementary-minor identity (`minor_identity`); phases on the rows and columns change no coordinate (`torus_invariant`); some coordinate is at most 1/9 (`exists_le`); the Fourier matrix and its complex conjugate are unitary with every coordinate 1/9 (`fourier_mem`, `fourier_coord`, `conj_fourier`); the largest least coordinate over the unitary group is 1/9 (`value`); at every maximizer the first and last columns are flat (`flat_of_max`) and the phase vector is a rotation of (1, ω, ω²) or of (1, ω², ω) (`phases_of_max`) | propext, Classical.choice, Quot.sound |
+| Centered real 2 × n frames: the power-of-two law | `CenteredTwoRow/`, `CenteredTwoRow/Statement.lean` | Every real 2 × n Parseval frame has least squared minor at most ν n = (4/n²) sin²(π/n) (`least_le_nu`); for n ≥ 3 the equally spaced frame attains it (`least_regFrame`) and is the only frame that does, up to an orthogonal matrix on the left, a reordering of the columns and column signs (`eq_regular_of_least_eq_nu`); for n ≥ 3 a centered frame reaches ν n exactly when a signing of the equally spaced columns sums to zero (`signing_iff`), which happens when an odd prime divides n and not when n is a power of two (`signing_of_odd_prime_dvd`, `no_signing_of_two_pow`); for n ≥ 3 some centered frame reaches ν n if and only if n is not a power of two (`power_of_two_law`); for n = 2^a ≥ 4 every centered frame, and the attained maximum, lies strictly below ν n (`least_lt_nu_of_two_pow`, `exists_isMaxOn`, `sup_lt_nu_of_two_pow`); ν 6 = 1/36 and a centered 2 × 6 frame attains it at exactly six column pairs (`nu_six`, `sixFrame_spec`) | propext, Classical.choice, Quot.sound |
+| The lower endpoints of the complex rank-r frame window, CONDITIONAL on five pen inputs | `SimplexRecursion/`, `SimplexRecursion/Statement.lean` | Pure arithmetic from hypotheses: for any b satisfying `Inputs b` (one point, packing, the complex Lefmann bound for an even number of points, the simplex recursion, on d ≤ 8 and 1 ≤ k ≤ d + 1), r + 2 b(r, r − 1) is at least 16/3, 13/2, 153/20, 26/3, 1371/140 and 109/10 for r = 4, …, 9, and at least 87/10 for r = 7 if also `Plane b` (b(3,2) ≥ 7/12) (`rank_four`, …, `rank_nine`, `rank_seven_plain`); each value is attained by some b meeting the same hypotheses (`rank_four_exact`, …, `rank_nine_exact`, `rank_seven_plain_exact`). Nothing here is a machine-checked bound for frames | propext, Classical.choice, Quot.sound; `Inputs` and `Plane` are explicit hypotheses, not axioms |
 
 The sha256 of every pinned statement file is in SHA256SUMS. In the last column, some supporting lemmas use a subset of
 the three axioms; `ci/audit_check.py` lists the exact axioms of every audited name.
@@ -149,7 +161,8 @@ the three axioms; `ci/audit_check.py` lists the exact axioms of every audited na
   1/(40 + 10√2 + 2√(2 + 4√2)) ≈ 1/59.676 (`nine_lower`). Only the lower bounds are formalized here. They are those of
   "Optimal two-row complex Parseval frames and a weighted Tammes problem" (10.5281/zenodo.25075730): that paper proves
   M_C(2,7) = 1/(25 + 2√5), whose upper bound is not formalized here, and gives 1/(4(1 + R) + 16(2 + √2/2)) as the lower
-  bound L9; the value of M_C(2,9) is open.
+  bound L9. Version 2.0 of that paper (10.5281/zenodo.25292603) proves, with computer assistance, that M_C(2,9) = L9;
+  that equality is not formalized here, and this library proves only the lower bound.
   The checked constants are `TwoRowLower.Release.*`.
 - **Antiprism8.** Antiprism8/ proves that the square-antiprism frame is Parseval and that every one of its 28 squared
   2 × 2 minors is at least (4 − √2)/112 (`antiprism_frame`), so M_C(2,8) ≥ (4 − √2)/112 (`eight_lower`). The frame:
@@ -165,6 +178,77 @@ the three axioms; `ci/audit_check.py` lists the exact axioms of every audited na
   with the pointwise form `pointwise_transfer`). `TheoremB_of_A`: if ρ_C(3,8) < 20/29 then ρ_C(d,n) < 20/29 in
   the same range. The bound ρ_C(3,8) < 20/29 (Theorem A of that paper) is proved with computer assistance outside
   Lean and is only a hypothesis here. The checked constants are `Transfer38.Release.*`.
+
+### Version 1.8.0
+Nine folders are added. For each, the pinned file `Statement.lean` states the released theorems with a `sorry`
+placeholder; the theorems of `Release.lean` are the released ones.
+- **Kernel check of the nine folders.** For SpinorValue, FlagThree, RealFlagThree, CenteredTwoRow, FriedmanSaddle,
+  StripErasure, CenteredCodimTwo and TwoRowOrder: "FORMALLY VERIFIED (Lean 4.33.1 kernel). Our modules were rebuilt and replayed with leanchecker; Mathlib v4.33.1 was used as officially prebuilt and was not replayed." For
+  SimplexRecursion: "Formally verified in Lean (4.33.1 kernel), CONDITIONAL on five pen inputs. Our modules were rebuilt and replayed with leanchecker; Mathlib v4.33.1 was used as officially prebuilt and was not replayed." The kernel is that of Lean 4.33.1, the version with the kernel soundness
+  fixes lean4 #14806 and #14807. Mathlib is used as its official prebuilt files for commit 0df444a360 (Mathlib tag
+  v4.33.1) and is not re-checked by this project; the replay with leanchecker covers this library's modules only.
+- **Folders of earlier versions.** Every module of the folders of versions 1.0 to 1.7 was rebuilt from source with Lean 4.33.1 and replayed with leanchecker, against the same prebuilt Mathlib. In that run a separate audit also compared the released theorems of BalanceLaw, TieCount and BalanceRankThree with their pinned statements; it did not cover the other folders of earlier versions. Where a folder ties its released theorems to its statement file by `rfl` (see "What 'pinned' means"), that check is part of every build, and it passed in that run too.
+- **SpinorValue.** SpinorValue/ models the spinor module of `Fin n` on the exterior algebra: a vector is a family of
+  coordinates, one for each subset of `Fin n`. A spinor is pure (`IsPure`) when it is nonzero and annihilated by n
+  linearly independent elements of the span of the generators. The share of an even subset is its squared coordinate
+  divided by the sum over all even subsets. `SpinorValue.value`: the largest least share over the even pure spinors is
+  exactly 1/2^(n − 1), attained by the flat vector, over ℝ and over ℂ (any `RCLike` field). Not formalized: the spin
+  group or its action, the identification of `IsPure` with the orbit of the vacuum or with the isotropic Grassmannian,
+  the Pfaffian formula, other normalizations, uniqueness of the maximizer, and any statement about Grassmannians or
+  frames. `Release.lean` prints the axioms of the twelve released theorems.
+- **CenteredCodimTwo.** CenteredCodimTwo/ treats real r × n Parseval frames with n = r + 2 whose columns sum to zero.
+  `CenteredCodimTwo.isGreatest_value`: the largest least squared minor is 12/(n²(n² − 1)); `least_eq_value_iff` and
+  `optimum_unique` give the optimal frames (equally spaced t; unique up to an orthogonal matrix on the left and the
+  order of the columns); `least_le_gapBound`, `gapBound_eq_iff` and `gapBound_attained` give the bound with one
+  enlarged gap. Its definitions `minor`, `least` and `parseval` are copies of those of `BalanceLaw/Statement.lean`. Not
+  formalized: complex frames, frames with more than r + 2 columns, frames that are not centered, signings.
+- **StripErasure.** StripErasure/ compares the best worst-case erasure `Sig k n s` of real k × n Parseval frames with
+  `w d n`, the supremum over n points of the unit cube of ℝ^d of the least width of a slab containing d + 1 of them:
+  `StripErasure.strip_theorem` gives, with d ≥ 1, k = d + 1 and m = ⌈n/(2k)⌉, 2 (w d n)²/(k (k + 3) n) ≤ Sig k n k (n ≥ k)
+  and Sig k n k ≤ 2 k² (w d m)²/n (n ≥ 2k²); `ceiling_pointwise` and `sig_le_ceiling` give the ceiling 32 k³ s³/n³;
+  `two_rows_order` gives 1/(5n(n − 1)²) ≤ Sig 2 n 2 ≤ 2048/n³ for n ≥ 8. Not formalized: complex frames, a lower bound
+  of order s³/n³ for s > k, the exact value of Sig 2 n 2, any asymptotic statement or exponent, any bound for w d n
+  with d ≥ 2.
+- **RealFlagThree.** RealFlagThree/ treats the flags of the first columns of an orthogonal 3 × 3 matrix U and their
+  extremal coordinates `coord U σ` (weight ρ). `RealFlagThree.value`: the largest least coordinate over the orthogonal
+  group is 1/16 (the complex value is 1/9, see FlagThree); `eq_case` and `max_two_ties` describe the maximizers;
+  `tie_product` gives the largest product 1/16 of the two tied coordinates. Not formalized: the flag variety as a
+  quotient, balance weights or duality, weights other than ρ, the complex case, ℝ^n for n ≥ 4.
+- **TwoRowOrder.** TwoRowOrder/ proves `TwoRowOrder.M_bounds`: for every n ≥ 2, 2/n³ ≤ M n ≤ 16(n − 1)/n⁴, where
+  M n is the largest least squared minor of a complex 2 × n Parseval frame (`M_attained`: it is attained). The upper
+  bound compares the areas of disjoint caps on the unit sphere (`cap_packing`); the lower bound is an explicit frame
+  with all columns of energy 2/n. Its definitions `minor`, `least` and `parseval` are copies of those of
+  `BalanceLaw/Statement.lean`. Not formalized: the value of M n for n ≥ 3, except that `least_le_average` and
+  `tetraFrame_spec` together give M 4 = 1/6; the limit of n³ M n; optimal frames; real frames; more than two rows.
+- **FriedmanSaddle.** FriedmanSaddle/ states, with every number exact, an explicit saddle point `A0` of the
+  logarithm `logL uStar` of the likelihood function of the squared Grassmannian at d = 3, n = 6 for the data vector
+  `uStar`: `critical`, `hessian`, `second_W`, `second_J`, `hess_negDef8`, `hess_nondegenerate`, `along_W`, `along_J`,
+  `not_extremum` and `not_localMax_L` (not a local maximum of the likelihood function `Lfun uStar` itself). That `Hq`
+  has one positive and eight negative eigenvalues follows by a count of dimensions that is not formalized. Not
+  formalized: the conjecture itself, the counts of regions, sign vectors, local maxima or critical points, the
+  persistence of the saddle for an open cone of data vectors, the second critical configuration and the two local
+  maxima in one region, eigenvalues or the signature as such, any other case.
+- **FlagThree.** FlagThree/ treats the flags of the first columns of a unitary 3 × 3 matrix U and their extremal
+  coordinates `coord U σ` (weight ρ). `FlagThree.value`: the largest least coordinate over the unitary group is 1/9,
+  attained by the Fourier matrix and its complex conjugate; `flat_of_max` and `phases_of_max` describe the maximizers.
+  Not formalized: the flag variety as a quotient, or that there are exactly two maximizing flags modulo the torus;
+  weights other than ρ; balance weights or a dual certificate; the real case; ℂ^n for n ≥ 4.
+- **CenteredTwoRow.** CenteredTwoRow/ proves `CenteredTwoRow.power_of_two_law`: for n ≥ 3 some centered real 2 × n
+  Parseval frame (columns summing to zero) has least squared minor ν n = (4/n²) sin²(π/n) if and only if n is not a
+  power of two; `sup_lt_nu_of_two_pow`: for n = 2^a ≥ 4 the maximum over the centered frames is strictly below ν n.
+  `least_le_nu` and `eq_regular_of_least_eq_nu` are the bound and its equality case without centering. Its definitions
+  `minor`, `least`, `parseval`, `nu` and `regFrame` are copies of those used for the balance law at real rank two. Not
+  formalized: the value of the maximum when n is a power of two, complex frames, more than two rows, point sets.
+- **SimplexRecursion: conditional.** These theorems are arithmetic consequences of hypotheses that are not proved in Lean. `b k d` is any real function that satisfies
+  the four inequalities of `Inputs` (one point, packing, Lefmann's bound over C for an even number of points, and the simplex recursion, for d <= 8 and k <= d + 1).
+  At rank 7 the value 87/10 also needs the plane bound b(3,2) >= 7/12 (`Plane`); without it the value is 26/3. Under these hypotheses r + 2b(r, r-1) is at least
+  16/3, 13/2, 153/20, 87/10, 1371/140 and 109/10 for r = 4, ..., 9, and some function b that meets the hypotheses attains each value, so these hypotheses give no more.
+  The link to complex frames, and the hypotheses in the cases these bounds use, are proved by hand in "The least minor of optimal Parseval frames and the
+  Heilbronn exponent", version 1.2 (10.5281/zenodo.25546537), and the plane bound in 10.5281/zenodo.25545046. Nothing here is a machine-checked bound for frames.
+  The five pen inputs are the four hypotheses of `SimplexRecursion.Inputs` (one point, packing, the complex Lefmann
+  bound for an even number of points, the simplex recursion) and `SimplexRecursion.Plane` (b(3,2) ≥ 7/12, used at
+  rank 7 only). `Release.lean` restates the fourteen pinned theorems word for word; `Sharp.lean` shows, for each rank,
+  for which numbers the lower-bound and the exact theorem stay true.
 
 ### Proved in Lean and proved on paper only
 Of the paper's results, these are proved in the paper only (not formalized here):
@@ -214,8 +298,9 @@ paper's version cited above and are refreshed when that numbering changes.
 | `PrimeFourier.exact_family`, `PrimeFourier.paley_family`, `PrimeFourier.paley_relative_density`, `PrimeFourier.relative_density_limit` | the quadratic-residue ETFs and the Paley value | Proposition 6.2 |
 | `Paley.distribution`, `Paley.paley_distribution` | the census of the Paley (8,4) ETF | Proposition 6.3 |
 
-The results Frames37, RectangularCB, TwoRow, Eight, Symmetry2n, SharpMoment38 and SharpMoment39 are not results
-of that paper; their Lean names are listed in `Frames37/README.md`, `RectangularCB/README.md`,
+The folders of version 1.8.0 have no README of their own; their released names are those of their pinned
+`Statement.lean`. The results Frames37, RectangularCB, TwoRow, Eight, Symmetry2n, SharpMoment38 and SharpMoment39
+are not results of that paper; their Lean names are listed in `Frames37/README.md`, `RectangularCB/README.md`,
 `TwoRow/README.md`, `Eight/README.md`, `Symmetry2n/README.md`, `SharpMoment38/README.md` and
 `SharpMoment39/README.md`.
 
@@ -258,13 +343,15 @@ names, and only the three standard axioms for the released ones. `FramesTau/Stat
   Its definitions of minors, ties and balance are copies of those of `BalanceLaw/Statement.lean`. The hypothesis
   checks in `Hypotheses.lean` and `Controls.lean` are proved and printed by `AxiomAudit.lean`, but not released and not
   tied. `#print axioms` shows only the three standard axioms for every name it prints.
+- **The nine folders of version 1.8.0.** As for Frames36: each `Statement.lean` states the released theorems with a
+  `sorry` placeholder. In SpinorValue, CenteredCodimTwo, StripErasure, RealFlagThree, TwoRowOrder, FriedmanSaddle,
+  FlagThree and CenteredTwoRow each released theorem of `Release.lean` is tied to its pinned statement by `rfl` on its
+  type; in SimplexRecursion `Release.lean` restates each pinned theorem word for word.
 - **Uniqueness, ETF6, Five, Unbiased, PrimeFourier, Paley.** These folders have no separate statement file; their
   theorems are stated in their own modules, with the definitions of the pinned files where they use them.
 
 ## Known build warnings
-The build prints 33 "declaration uses `sorry`" warnings: six from `Frames36/Statement.lean`, two from
-`FramesTau/Statement.lean`, 6 from `BalanceLaw/Statement.lean`, 2 from `TieCount/RankTwoStatement.lean`, 6 from
-`TieCount/Statement.lean`, 11 from `BalanceRankThree/Statement.lean`. They come only from these pinned statement files, whose statement declarations keep a
+The build prints 140 "declaration uses `sorry`" warnings: six from `Frames36/Statement.lean`, two from `FramesTau/Statement.lean`, 6 from `BalanceLaw/Statement.lean`, 2 from `TieCount/RankTwoStatement.lean`, 6 from `TieCount/Statement.lean`, 11 from `BalanceRankThree/Statement.lean`, 12 from `SpinorValue/Statement.lean`, 12 from `CenteredCodimTwo/Statement.lean`, 13 from `StripErasure/Statement.lean`, 9 from `RealFlagThree/Statement.lean`, 13 from `TwoRowOrder/Statement.lean`, 13 from `FriedmanSaddle/Statement.lean`, 9 from `FlagThree/Statement.lean`, 12 from `CenteredTwoRow/Statement.lean`, 14 from `SimplexRecursion/Statement.lean`. They come only from these pinned statement files, whose statement declarations keep a
 `sorry` placeholder by design (see "What pinned means" above); no other file prints one. No released theorem depends on
 them: the axiom audit prints the axioms of every released theorem and of the lemmas behind it, and `ci/audit_check.py`
 requires exactly the listed axioms for each name (only propext, Classical.choice and Quot.sound, or a subset), and
@@ -279,11 +366,11 @@ record). The build check does not ignore them: `ci/warning_baseline.tsv` pins th
 and any new or extra warning fails the check. Of the folders added after version 1.0, Symmetry2n, SharpMoment38,
 SharpMoment39 and Antiprism8 also print linter warnings of these kinds (unused simp arguments, unused variable
 names, unused tactics); they are pinned in the same baseline. BalanceRankThree prints one, for the hypothesis `hF` of
-`gl_invariant`, which its proof does not use.
+`gl_invariant`, which its proof does not use. Of the folders of version 1.8.0, CenteredCodimTwo, CenteredTwoRow and StripErasure print linter warnings of these kinds; they are pinned in the same baseline. StripErasure also prints one for a deprecated import in its statement file.
 
 ## Layout
 ```
-lean-toolchain, lakefile.toml   one shared pin: Lean v4.33.0, Mathlib db584cd6d46c92f209a44c0f1c829460d327499d
+lean-toolchain, lakefile.toml   one shared pin: Lean v4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (tag v4.33.1)
 Frames36/                       M_C(3,6) = 1/24 (README.md: modules and notes)
 FramesTau/                      max τ = 1/2 − 1/√6 (README.md: modules and notes)
 Frames37/                       M_C(3,7) ≥ 1/49; upper bound proved outside Lean (README.md)
@@ -311,29 +398,41 @@ Transfer38/                     complementation and the (d, n) transfer of the 3
 BalanceLaw/                     the balance law at a local maximizer (necessity), and the oblique projections
 TieCount/                       lower bounds for the number of ties; real frames with two rows
 BalanceRankThree/               balance is not sufficient at real rank three (two 3 × 6 frames)
+SpinorValue/                    the flat pure spinor: largest least share 1/2^(n − 1)
+CenteredCodimTwo/               centered real r × (r + 2) frames: the value 12/(n²(n² − 1))
+StripErasure/                   worst-case erasures of real frames and thin slabs
+RealFlagThree/                  real full flags of ℝ³: the value 1/16
+TwoRowOrder/                    2/n³ ≤ M_C(2,n) ≤ 16(n − 1)/n⁴
+FriedmanSaddle/                 a saddle point of the squared Grassmannian likelihood at d = 3, n = 6
+FlagThree/                      complex full flags of ℂ³: the value 1/9
+CenteredTwoRow/                 centered real 2 × n frames: the power-of-two law
+SimplexRecursion/               lower endpoints of the rank-r frame window, conditional on five pen inputs
 ci/                             the build check (with the warning baseline) and the axiom audit
 CHANGELOG.md                    what each version added
 SHA256SUMS                      the sha256 of every other file of the library, except the build workflow (.github/)
 LICENSE, NOTICE                 Apache-2.0
 ```
-Each folder has an `AxiomAudit.lean` (FramesTau also `AxiomAudit2.lean`, FramesCeiling also `Real/AxiomAudit.lean`,
-Symmetry2n also `Audit.lean`, BalanceLaw and TieCount also `AxiomAuditPins.lean`).
+Each folder of versions 1.0 to 1.7 has an `AxiomAudit.lean` (FramesTau also `AxiomAudit2.lean`, FramesCeiling also
+`Real/AxiomAudit.lean`, Symmetry2n also `Audit.lean`, BalanceLaw and TieCount also `AxiomAuditPins.lean`). Of the
+folders of version 1.8.0, CenteredCodimTwo, StripErasure and TwoRowOrder have an `AxiomAudit.lean`, and the other
+six an `AxiomAuditRelease.lean`, which prints the axioms of every released theorem of the folder.
 
 ## Build and check
 ```
 sha256sum -c SHA256SUMS
 lake exe cache get
-LIBS="Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley TwoRow Strict37 Eight Symmetry2n SharpMoment38 SharpMoment39 DeletionMono TwoRowLower Antiprism8 Transfer38 BalanceLaw TieCount BalanceRankThree"
+LIBS="Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley TwoRow Strict37 Eight Symmetry2n SharpMoment38 SharpMoment39 DeletionMono TwoRowLower Antiprism8 Transfer38 BalanceLaw TieCount BalanceRankThree SpinorValue CenteredCodimTwo StripErasure RealFlagThree TwoRowOrder FriedmanSaddle FlagThree CenteredTwoRow SimplexRecursion"
 lake build $LIBS 2>&1 | tee build.log
 find $LIBS -name '*.lean' | LC_ALL=C sort | sed 's#\.lean$##; s#/#.#g' > modules.txt
 bash ci/check_build.sh build.log modules.txt
 for f in $(find $LIBS -name 'AxiomAudit*.lean' | LC_ALL=C sort) Symmetry2n/Audit.lean; do lake env lean "$f"; done 2>&1 | tee audit.log
 python3 -I ci/audit_check.py audit.log
 ```
-- `sha256sum -c SHA256SUMS` checks every file except the build workflow (`.github/`), the twenty-two pinned statement
+- `sha256sum -c SHA256SUMS` checks every file except the build workflow (`.github/`), the thirty-one pinned statement
   files included, before anything is built.
 - `ci/check_build.sh` requires that every module is built, that there are no errors, that `sorry` appears only in
-  the pinned statements of Frames36, FramesTau, BalanceLaw, TieCount and BalanceRankThree (with fixed counts), and that the warnings equal
+  the pinned statements of Frames36, FramesTau, BalanceLaw, TieCount, BalanceRankThree and the nine folders of
+  version 1.8.0 (with fixed counts), and that the warnings equal
   `ci/warning_baseline.tsv`.
 - `ci/audit_check.py` compares every `#print axioms` line with one expected table.
 

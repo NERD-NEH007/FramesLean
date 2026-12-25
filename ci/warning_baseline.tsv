@@ -1,7 +1,7 @@
 # FramesLean known build warnings: exact count per (file, message), from a clean build of these sources
-# (Lean 4.33.0, Mathlib db584cd6d46c92f209a44c0f1c829460d327499d). Columns: count, kind (W: a warning line,
+# (Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474). Columns: count, kind (W: a warning line,
 # line and column dropped; L: another line containing 'warning:'), file, message. Read by ci/check_build.sh.
-32	L	-	Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+43	L	-	Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
 7	W	Antiprism8/Phase.lean	This simp argument is unused:
 24	W	Antiprism8/Proof.lean	This simp argument is unused:
 8	W	Antiprism8/Proof.lean	Unused tactic linter: `try ring` does nothing
@@ -9,6 +9,13 @@
 6	W	BalanceLaw/Statement.lean	declaration uses `sorry`
 1	W	BalanceRankThree/Release.lean	Variable name `hF` is not explicitly referenced.
 11	W	BalanceRankThree/Statement.lean	declaration uses `sorry`
+3	W	CenteredCodimTwo/Release.lean	Variable name `hF` is not explicitly referenced.
+1	W	CenteredCodimTwo/Release.lean	Variable name `hij` is not explicitly referenced.
+12	W	CenteredCodimTwo/Statement.lean	declaration uses `sorry`
+2	W	CenteredTwoRow/Release.lean	Variable name `ha` is not explicitly referenced.
+1	W	CenteredTwoRow/Release.lean	Variable name `hn` is not explicitly referenced.
+12	W	CenteredTwoRow/Statement.lean	declaration uses `sorry`
+9	W	FlagThree/Statement.lean	declaration uses `sorry`
 8	W	Frames36/Attain.lean	Unused tactic linter: `all_goals
 20	W	Frames36/Attain.lean	Unused tactic linter: `all_goals (try norm_num)` does nothing
 17	W	Frames36/Attain.lean	Unused tactic linter: `all_goals (try ring_nf)` does nothing
@@ -30,6 +37,8 @@
 1	W	FramesTau/WeightedFivePointCore.lean	Variable name `hd4` is not explicitly referenced.
 1	W	FramesTau/WeightedFivePointCore.lean	Variable name `hd5` is not explicitly referenced.
 4	W	FramesTau/WeightedFivePointCore.lean	Variable name `hm` is not explicitly referenced.
+13	W	FriedmanSaddle/Statement.lean	declaration uses `sorry`
+9	W	RealFlagThree/Statement.lean	declaration uses `sorry`
 1	W	SharpMoment38/Balance.lean	Variable name `a` is not explicitly referenced.
 1	W	SharpMoment38/Balance.lean	Variable name `i` is not explicitly referenced.
 2	W	SharpMoment38/Frame.lean	This simp argument is unused:
@@ -49,6 +58,13 @@
 1	W	SharpMoment39/Deletion.lean	Variable name `hc` is not explicitly referenced.
 1	W	SharpMoment39/Deletion.lean	`push_neg` has been deprecated. Prefer using `push Not` instead.
 1	W	SharpMoment39/Ten.lean	`push_neg` has been deprecated. Prefer using `push Not` instead.
+14	W	SimplexRecursion/Statement.lean	declaration uses `sorry`
+12	W	SpinorValue/Statement.lean	declaration uses `sorry`
+1	W	StripErasure/Release.lean	Variable name `hd` is not explicitly referenced.
+1	W	StripErasure/Release.lean	Variable name `hdn` is not explicitly referenced.
+2	W	StripErasure/Release.lean	Variable name `hks` is not explicitly referenced.
+1	W	StripErasure/Statement.lean	'Mathlib.Data.Real.Archimedean' has been deprecated: please replace this import by
+13	W	StripErasure/Statement.lean	declaration uses `sorry`
 1	W	Symmetry2n/Axis.lean	Variable name `hp` is not explicitly referenced.
 2	W	Symmetry2n/Axis.lean	`push_neg` has been deprecated. Prefer using `push Not` instead.
 6	W	Symmetry2n/CaseF.lean	`push_neg` has been deprecated. Prefer using `push Not` instead.
@@ -80,3 +96,4 @@
 2	W	Symmetry2n/Whiten.lean	This simp argument is unused:
 2	W	TieCount/RankTwoStatement.lean	declaration uses `sorry`
 6	W	TieCount/Statement.lean	declaration uses `sorry`
+13	W	TwoRowOrder/Statement.lean	declaration uses `sorry`

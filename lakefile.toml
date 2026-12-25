@@ -1,12 +1,13 @@
 name = "FramesLean"
 defaultTargets = ["Frames36", "FramesTau", "Frames37", "RectangularCB", "FramesCeiling", "BaseFive", "DualFive",
-  "Uniqueness", "Local37", "ETF6", "Five", "Unbiased", "PrimeFourier", "Paley", "TwoRow", "Strict37", "Eight", "Symmetry2n", "SharpMoment38", "SharpMoment39", "DeletionMono", "TwoRowLower", "Antiprism8", "Transfer38", "BalanceLaw", "TieCount", "BalanceRankThree"]
+  "Uniqueness", "Local37", "ETF6", "Five", "Unbiased", "PrimeFourier", "Paley", "TwoRow", "Strict37", "Eight", "Symmetry2n", "SharpMoment38", "SharpMoment39", "DeletionMono", "TwoRowLower", "Antiprism8", "Transfer38", "BalanceLaw", "TieCount", "BalanceRankThree",
+  "SpinorValue", "CenteredCodimTwo", "StripErasure", "RealFlagThree", "TwoRowOrder", "FriedmanSaddle", "FlagThree", "CenteredTwoRow", "SimplexRecursion"]
 
-# One shared pin for every result: Lean v4.33.0 (lean-toolchain) and this Mathlib revision.
+# One shared pin for every result: Lean v4.33.1 (lean-toolchain) and this Mathlib revision (Mathlib tag v4.33.1).
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
 
 # One library per folder.
 [[lean_lib]]
@@ -116,3 +117,39 @@ globs = ["TieCount.+"]
 [[lean_lib]]
 name = "BalanceRankThree"
 globs = ["BalanceRankThree.+"]
+
+[[lean_lib]]
+name = "SpinorValue"
+globs = ["SpinorValue.+"]
+
+[[lean_lib]]
+name = "CenteredCodimTwo"
+globs = ["CenteredCodimTwo.+"]
+
+[[lean_lib]]
+name = "StripErasure"
+globs = ["StripErasure.+"]
+
+[[lean_lib]]
+name = "RealFlagThree"
+globs = ["RealFlagThree.+"]
+
+[[lean_lib]]
+name = "TwoRowOrder"
+globs = ["TwoRowOrder.+"]
+
+[[lean_lib]]
+name = "FriedmanSaddle"
+globs = ["FriedmanSaddle.+"]
+
+[[lean_lib]]
+name = "FlagThree"
+globs = ["FlagThree.+"]
+
+[[lean_lib]]
+name = "CenteredTwoRow"
+globs = ["CenteredTwoRow.+"]
+
+[[lean_lib]]
+name = "SimplexRecursion"
+globs = ["SimplexRecursion.+"]

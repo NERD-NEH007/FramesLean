@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.8.0
+Nine folders added, and the toolchain moves to Lean v4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (Mathlib tag
+v4.33.1). The files of version 1.7.0 are unchanged except README.md, CHANGELOG.md, `lean-toolchain`, `lakefile.toml`,
+`ci/audit_check.py`, `ci/check_build.sh`, `ci/warning_baseline.tsv`, the build workflow and SHA256SUMS. The build
+workflow builds the new folders and runs their nine audit files (`AxiomAudit.lean` of CenteredCodimTwo, StripErasure
+and TwoRowOrder, `AxiomAuditRelease.lean` of the other six);
+its time limits are raised from 55 to 90 minutes for the build step and from 65 to 100 for the job.
+- `SpinorValue/`: the flat pure spinor; the largest least share over the even pure spinors of `Fin n` is
+  1/2^(n − 1), over ℝ and over ℂ.
+- `CenteredCodimTwo/`: centered real r × n Parseval frames with n = r + 2; the largest least squared minor is
+  12/(n²(n² − 1)), reached exactly at equally spaced points, with a unique optimum; the bound with one enlarged gap.
+- `StripErasure/`: worst-case erasures of real Parseval frames compared with thin slabs through points of the unit
+  cube, and the ceiling 32 k³ s³/n³.
+- `RealFlagThree/`: the largest least extremal coordinate on the real full flags of ℝ³ is 1/16; its maximizers.
+- `TwoRowOrder/`: 2/n³ ≤ M_C(2,n) ≤ 16(n − 1)/n⁴ for every n ≥ 2.
+- `FriedmanSaddle/`: an explicit saddle point of the likelihood function of the squared Grassmannian at d = 3, n = 6.
+- `FlagThree/`: the largest least extremal coordinate on the complex full flags of ℂ³ is 1/9; its maximizers.
+- `CenteredTwoRow/`: the power-of-two law for centered real 2 × n Parseval frames.
+- `SimplexRecursion/`: the lower endpoints of the complex rank-r frame window for r = 4, …, 9, CONDITIONAL on five pen
+  inputs that are hypotheses, not proved in Lean.
+- Nine pinned statement files are added, one `Statement.lean` per new folder (thirty-one in total). Their statements
+  keep a `sorry` placeholder, as those of Frames36 and FramesTau do.
+
 ## 1.7.0
 Three folders added; the files of version 1.6.0 are unchanged except README.md, CHANGELOG.md, `lakefile.toml`,
 `ci/audit_check.py`, `ci/check_build.sh`, `ci/warning_baseline.tsv`, the build workflow and SHA256SUMS. The build
