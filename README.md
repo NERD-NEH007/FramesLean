@@ -3,8 +3,8 @@
 Machine-checked results on frames, in Lean 4 with Mathlib. The library grows by one folder per result. A result enters
 the library only after an independent source read and a clean rebuild from scratch.
 
-Library DOI (all versions): 10.5281/zenodo.24987008. Latest version 1.8.0: 10.5281/zenodo.25619100. Earlier
-versions: 1.7.0, 10.5281/zenodo.25551615; 1.6.0, 10.5281/zenodo.25314307; 1.5.0, 10.5281/zenodo.25253090; 1.4.0, 10.5281/zenodo.25242923; 1.3.0, 10.5281/zenodo.25222931; 1.2.0, 10.5281/zenodo.25075503; 1.0.0, 10.5281/zenodo.24987009. CHANGELOG.md lists what each version
+Library DOI (all versions): 10.5281/zenodo.24987008. Latest version 1.9.0: 10.5281/zenodo.25668300. Earlier
+versions: 1.8.0, 10.5281/zenodo.25619100; 1.7.0, 10.5281/zenodo.25551615; 1.6.0, 10.5281/zenodo.25314307; 1.5.0, 10.5281/zenodo.25253090; 1.4.0, 10.5281/zenodo.25242923; 1.3.0, 10.5281/zenodo.25222931; 1.2.0, 10.5281/zenodo.25075503; 1.0.0, 10.5281/zenodo.24987009. CHANGELOG.md lists what each version
 added.
 
 Most results are from the paper "Erasure-robust Parseval frames: exact max–min minors and the optimality of unbiased
@@ -16,6 +16,8 @@ rank-three example (`BalanceLaw/`, `TieCount/`, `BalanceRankThree/`) are from th
 minors of Parseval frames" (10.5281/zenodo.25551669). The nine folders added in version 1.8.0 are described in
 "Version 1.8.0" below. Their sources: SpinorValue, RealFlagThree and FlagThree, 10.5281/zenodo.25578286; StripErasure,
 10.5281/zenodo.25545200; FriedmanSaddle, 10.5281/zenodo.25544533; TwoRowOrder and SimplexRecursion, 10.5281/zenodo.25546537.
+The folder added in version 1.9.0 is described in "Version 1.9.0" below. The three-row rule of FrameDeletion
+(`inv_share_ge_three`) is the deletion rule of the paper "Signed logarithmic certificates and optimal worst-minor designs for nine through twelve real Parseval measurements" (10.5281/zenodo.25139023).
 The main results of CenteredCodimTwo and CenteredTwoRow are not in a paper yet. A frame here is a
 complex (or real) d × n matrix F with F F* = I (a Parseval frame); m(F) is the least squared modulus of its d × d
 minors, M(d,n) the supremum of m over all such F, and ρ(d,n) = C(n,d) · M(d,n).
@@ -59,6 +61,7 @@ minors, M(d,n) the supremum of m over all such F, and ρ(d,n) = C(n,d) · M(d,n)
 | Complex full flags of ℂ³: the value 1/9 | `FlagThree/`, `FlagThree/Statement.lean` | For unitary 3 × 3 matrices U and the extremal coordinates `coord U σ` of the flag of U: the complementary-minor identity (`minor_identity`); phases on the rows and columns change no coordinate (`torus_invariant`); some coordinate is at most 1/9 (`exists_le`); the Fourier matrix and its complex conjugate are unitary with every coordinate 1/9 (`fourier_mem`, `fourier_coord`, `conj_fourier`); the largest least coordinate over the unitary group is 1/9 (`value`); at every maximizer the first and last columns are flat (`flat_of_max`) and the phase vector is a rotation of (1, ω, ω²) or of (1, ω², ω) (`phases_of_max`) | propext, Classical.choice, Quot.sound |
 | Centered real 2 × n frames: the power-of-two law | `CenteredTwoRow/`, `CenteredTwoRow/Statement.lean` | Every real 2 × n Parseval frame has least squared minor at most ν n = (4/n²) sin²(π/n) (`least_le_nu`); for n ≥ 3 the equally spaced frame attains it (`least_regFrame`) and is the only frame that does, up to an orthogonal matrix on the left, a reordering of the columns and column signs (`eq_regular_of_least_eq_nu`); for n ≥ 3 a centered frame reaches ν n exactly when a signing of the equally spaced columns sums to zero (`signing_iff`), which happens when an odd prime divides n and not when n is a power of two (`signing_of_odd_prime_dvd`, `no_signing_of_two_pow`); for n ≥ 3 some centered frame reaches ν n if and only if n is not a power of two (`power_of_two_law`); for n = 2^a ≥ 4 every centered frame, and the attained maximum, lies strictly below ν n (`least_lt_nu_of_two_pow`, `exists_isMaxOn`, `sup_lt_nu_of_two_pow`); ν 6 = 1/36 and a centered 2 × 6 frame attains it at exactly six column pairs (`nu_six`, `sixFrame_spec`) | propext, Classical.choice, Quot.sound |
 | The lower endpoints of the complex rank-r frame window, CONDITIONAL on five pen inputs | `SimplexRecursion/`, `SimplexRecursion/Statement.lean` | Pure arithmetic from hypotheses: for any b satisfying `Inputs b` (one point, packing, the complex Lefmann bound for an even number of points, the simplex recursion, on d ≤ 8 and 1 ≤ k ≤ d + 1), r + 2 b(r, r − 1) is at least 16/3, 13/2, 153/20, 26/3, 1371/140 and 109/10 for r = 4, …, 9, and at least 87/10 for r = 7 if also `Plane b` (b(3,2) ≥ 7/12) (`rank_four`, …, `rank_nine`, `rank_seven_plain`); each value is attained by some b meeting the same hypotheses (`rank_four_exact`, …, `rank_nine_exact`, `rank_seven_plain_exact`). Nothing here is a machine-checked bound for frames | propext, Classical.choice, Quot.sound; `Inputs` and `Plane` are explicit hypotheses, not axioms |
+| Deleting a column: the least share of a real k × (n + 1) matrix | `FrameDeletion/`, `FrameDeletion/Statement.lean` | For a real k × (n + 1) matrix F, share(F) is its least squared k × k minor divided by the sum of all of them, and F_i is F with column i deleted. With k ≤ n and every k × k minor of F nonzero: share(F) > 0 (`share_pos`); (Σ_i 1/share(F_i))/(n + 1 − k) ≤ 1/share(F) (`inv_share_ge`), and the same with any bounds v_i ≥ share(F_i) in place of share(F_i) (`inv_share_ge_of_le`); with one bound v for every deletion, share(F) ≤ ((n + 1 − k)/(n + 1)) v (`share_le_of_le`); some deletion has share at least ((n + 1)/(n + 1 − k)) share(F) (`exists_delete_share_ge`); for three rows and n ≥ 3, the factor 1/(n − 2) (`inv_share_ge_three`). With k ≤ n alone, the least squared minor does not decrease under deletion (`least_le_least_delete`); for every F, the squared minors of the n + 1 deletions sum to (n + 1 − k) times those of F (`sum_total_delete`) | propext, Classical.choice, Quot.sound |
 
 The sha256 of every pinned statement file is in SHA256SUMS. In the last column, some supporting lemmas use a subset of
 the three axioms; `ci/audit_check.py` lists the exact axioms of every audited name.
@@ -250,6 +253,31 @@ placeholder; the theorems of `Release.lean` are the released ones.
   rank 7 only). `Release.lean` restates the fourteen pinned theorems word for word; `Sharp.lean` shows, for each rank,
   for which numbers the lower-bound and the exact theorem stay true.
 
+### Version 1.9.0
+One folder is added, FrameDeletion. Its pinned file `Statement.lean` states the released theorems with a `sorry`
+placeholder; the theorems of `Release.lean` are the released ones. The files of version 1.8.0 are unchanged except
+README.md, CHANGELOG.md, `lakefile.toml`, `ci/audit_check.py`, `ci/check_build.sh`, `ci/warning_baseline.tsv`, the build
+workflow and SHA256SUMS.
+- **Kernel check of the folder.** For FrameDeletion: "FORMALLY VERIFIED (Lean 4.33.1 kernel). Our modules were rebuilt and replayed with leanchecker; Mathlib v4.33.1 was used as officially prebuilt and was not replayed." The toolchain is
+  that of version 1.8.0 (Lean 4.33.1, Mathlib 0df444a360, tag v4.33.1).
+- **Every folder.** For version 1.9.0 every module of every folder was rebuilt from source with Lean 4.33.1 and
+  replayed with leanchecker, in one run, against the same prebuilt Mathlib. In that run a separate audit also compared
+  the released theorems of BalanceLaw, TieCount, BalanceRankThree, the nine folders of version 1.8.0 and the
+  folder of version 1.9.0 with their pinned statements; it did not cover the other folders of earlier versions. Where a
+  folder ties its released theorems to its statement file by `rfl` (see "What 'pinned' means"), that check is part of
+  every build, and it passed in that run too.
+- **FrameDeletion.** FrameDeletion/ treats real k × (n + 1) matrices F (no Parseval condition: the share is scale
+  free), their least share `share F` (the least squared k × k minor divided by the sum of all of them) and the matrices
+  `delete F i` with one column deleted. `FrameDeletion.inv_share_ge`: if k ≤ n and every k × k minor of F is nonzero,
+  then (Σ_i 1/share(F_i))/(n + 1 − k) ≤ 1/share(F); `inv_share_ge_of_le`, `share_le_of_le` and
+  `exists_delete_share_ge` are its forms with bounds, with one equal bound, and as "some deletion raises the share by the
+  factor (n + 1)/(n + 1 − k) at least"; `inv_share_ge_three` is the three-row form with the factor 1/(n − 2), the deletion rule of the real three-row
+  paper cited above (10.5281/zenodo.25139023).
+  `sum_total_delete` is the double count behind it: every k × k minor of F is a minor of exactly n + 1 − k of the
+  deletions. This is the first part of the deletion theorem only; a merged certificate built from it is not formalized.
+  `Hypotheses.lean` shows what fails without each hypothesis; for k > n some of its versions hold only through Lean's
+  conventions (division by zero is zero, the infimum of an empty family is zero) and are not statements about frames.
+
 ### Proved in Lean and proved on paper only
 Of the paper's results, these are proved in the paper only (not formalized here):
 - Theorem 3.2 (the optimizers of Theorem 3.1 are exactly the frames equivalent to two unbiased bases) and the equality
@@ -298,7 +326,7 @@ paper's version cited above and are refreshed when that numbering changes.
 | `PrimeFourier.exact_family`, `PrimeFourier.paley_family`, `PrimeFourier.paley_relative_density`, `PrimeFourier.relative_density_limit` | the quadratic-residue ETFs and the Paley value | Proposition 6.2 |
 | `Paley.distribution`, `Paley.paley_distribution` | the census of the Paley (8,4) ETF | Proposition 6.3 |
 
-The folders of version 1.8.0 have no README of their own; their released names are those of their pinned
+The folders of versions 1.8.0 and 1.9.0 have no README of their own; their released names are those of their pinned
 `Statement.lean`. The results Frames37, RectangularCB, TwoRow, Eight, Symmetry2n, SharpMoment38 and SharpMoment39
 are not results of that paper; their Lean names are listed in `Frames37/README.md`, `RectangularCB/README.md`,
 `TwoRow/README.md`, `Eight/README.md`, `Symmetry2n/README.md`, `SharpMoment38/README.md` and
@@ -347,16 +375,21 @@ names, and only the three standard axioms for the released ones. `FramesTau/Stat
   `sorry` placeholder. In SpinorValue, CenteredCodimTwo, StripErasure, RealFlagThree, TwoRowOrder, FriedmanSaddle,
   FlagThree and CenteredTwoRow each released theorem of `Release.lean` is tied to its pinned statement by `rfl` on its
   type; in SimplexRecursion `Release.lean` restates each pinned theorem word for word.
+- **The folder of version 1.9.0.** As for Frames36: its `Statement.lean` states the released theorems with a
+  `sorry` placeholder, and each released theorem of `Release.lean` is restated word for word and tied to its pinned
+  statement by `rfl` on its type. The checks of which hypotheses are needed (`Hypotheses.lean`, `Controls.lean`) are proved and printed by
+  `AxiomAudit.lean`, but not released and not tied. `#print axioms` shows only the three standard axioms for every
+  name these audit files print; they print no pinned name.
 - **Uniqueness, ETF6, Five, Unbiased, PrimeFourier, Paley.** These folders have no separate statement file; their
   theorems are stated in their own modules, with the definitions of the pinned files where they use them.
 
 ## Known build warnings
-The build prints 140 "declaration uses `sorry`" warnings: six from `Frames36/Statement.lean`, two from `FramesTau/Statement.lean`, 6 from `BalanceLaw/Statement.lean`, 2 from `TieCount/RankTwoStatement.lean`, 6 from `TieCount/Statement.lean`, 11 from `BalanceRankThree/Statement.lean`, 12 from `SpinorValue/Statement.lean`, 12 from `CenteredCodimTwo/Statement.lean`, 13 from `StripErasure/Statement.lean`, 9 from `RealFlagThree/Statement.lean`, 13 from `TwoRowOrder/Statement.lean`, 13 from `FriedmanSaddle/Statement.lean`, 9 from `FlagThree/Statement.lean`, 12 from `CenteredTwoRow/Statement.lean`, 14 from `SimplexRecursion/Statement.lean`. They come only from these pinned statement files, whose statement declarations keep a
+The build prints 148 "declaration uses `sorry`" warnings: six from `Frames36/Statement.lean`, two from `FramesTau/Statement.lean`, 6 from `BalanceLaw/Statement.lean`, 2 from `TieCount/RankTwoStatement.lean`, 6 from `TieCount/Statement.lean`, 11 from `BalanceRankThree/Statement.lean`, 12 from `SpinorValue/Statement.lean`, 12 from `CenteredCodimTwo/Statement.lean`, 13 from `StripErasure/Statement.lean`, 9 from `RealFlagThree/Statement.lean`, 13 from `TwoRowOrder/Statement.lean`, 13 from `FriedmanSaddle/Statement.lean`, 9 from `FlagThree/Statement.lean`, 12 from `CenteredTwoRow/Statement.lean`, 14 from `SimplexRecursion/Statement.lean`, 8 from `FrameDeletion/Statement.lean`. They come only from these pinned statement files, whose statement declarations keep a
 `sorry` placeholder by design (see "What pinned means" above); no other file prints one. No released theorem depends on
 them: the axiom audit prints the axioms of every released theorem and of the lemmas behind it, and `ci/audit_check.py`
 requires exactly the listed axioms for each name (only propext, Classical.choice and Quot.sound, or a subset), and
 `sorryAx` only for the pinned statement names (`Frames36.minor_bound`, `Frames36.MC36`, `FramesTau.tau_bound`,
-`FramesTau.F0_tau`, and the pinned names of BalanceLaw and TieCount). The pinned names of BalanceRankThree are not
+`FramesTau.F0_tau`, and the pinned names of BalanceLaw and TieCount). The pinned names of BalanceRankThree and of the folder of version 1.9.0 are not
 printed.
 
 The build also prints linter warnings: unused tactics and "this tactic is never executed" in `Frames36/Attain.lean`
@@ -366,7 +399,7 @@ record). The build check does not ignore them: `ci/warning_baseline.tsv` pins th
 and any new or extra warning fails the check. Of the folders added after version 1.0, Symmetry2n, SharpMoment38,
 SharpMoment39 and Antiprism8 also print linter warnings of these kinds (unused simp arguments, unused variable
 names, unused tactics); they are pinned in the same baseline. BalanceRankThree prints one, for the hypothesis `hF` of
-`gl_invariant`, which its proof does not use. Of the folders of version 1.8.0, CenteredCodimTwo, CenteredTwoRow and StripErasure print linter warnings of these kinds; they are pinned in the same baseline. StripErasure also prints one for a deprecated import in its statement file.
+`gl_invariant`, which its proof does not use. Of the folders of version 1.8.0, CenteredCodimTwo, CenteredTwoRow and StripErasure print linter warnings of these kinds; they are pinned in the same baseline. StripErasure also prints one for a deprecated import in its statement file. Of the folders of version 1.9.0, only FrameDeletion prints a warning other than `sorry`: one for a deprecated import in its statement file, pinned in the same baseline.
 
 ## Layout
 ```
@@ -407,6 +440,7 @@ FriedmanSaddle/                 a saddle point of the squared Grassmannian likel
 FlagThree/                      complex full flags of ℂ³: the value 1/9
 CenteredTwoRow/                 centered real 2 × n frames: the power-of-two law
 SimplexRecursion/               lower endpoints of the rank-r frame window, conditional on five pen inputs
+FrameDeletion/                  deleting a column of a real k × (n + 1) matrix: the least share
 ci/                             the build check (with the warning baseline) and the axiom audit
 CHANGELOG.md                    what each version added
 SHA256SUMS                      the sha256 of every other file of the library, except the build workflow (.github/)
@@ -415,24 +449,25 @@ LICENSE, NOTICE                 Apache-2.0
 Each folder of versions 1.0 to 1.7 has an `AxiomAudit.lean` (FramesTau also `AxiomAudit2.lean`, FramesCeiling also
 `Real/AxiomAudit.lean`, Symmetry2n also `Audit.lean`, BalanceLaw and TieCount also `AxiomAuditPins.lean`). Of the
 folders of version 1.8.0, CenteredCodimTwo, StripErasure and TwoRowOrder have an `AxiomAudit.lean`, and the other
-six an `AxiomAuditRelease.lean`, which prints the axioms of every released theorem of the folder.
+six an `AxiomAuditRelease.lean`, which prints the axioms of every released theorem of the folder. Each folder of
+version 1.9.0 has an `AxiomAudit.lean`.
 
 ## Build and check
 ```
 sha256sum -c SHA256SUMS
 lake exe cache get
-LIBS="Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley TwoRow Strict37 Eight Symmetry2n SharpMoment38 SharpMoment39 DeletionMono TwoRowLower Antiprism8 Transfer38 BalanceLaw TieCount BalanceRankThree SpinorValue CenteredCodimTwo StripErasure RealFlagThree TwoRowOrder FriedmanSaddle FlagThree CenteredTwoRow SimplexRecursion"
+LIBS="Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley TwoRow Strict37 Eight Symmetry2n SharpMoment38 SharpMoment39 DeletionMono TwoRowLower Antiprism8 Transfer38 BalanceLaw TieCount BalanceRankThree SpinorValue CenteredCodimTwo StripErasure RealFlagThree TwoRowOrder FriedmanSaddle FlagThree CenteredTwoRow SimplexRecursion FrameDeletion"
 lake build $LIBS 2>&1 | tee build.log
 find $LIBS -name '*.lean' | LC_ALL=C sort | sed 's#\.lean$##; s#/#.#g' > modules.txt
 bash ci/check_build.sh build.log modules.txt
 for f in $(find $LIBS -name 'AxiomAudit*.lean' | LC_ALL=C sort) Symmetry2n/Audit.lean; do lake env lean "$f"; done 2>&1 | tee audit.log
 python3 -I ci/audit_check.py audit.log
 ```
-- `sha256sum -c SHA256SUMS` checks every file except the build workflow (`.github/`), the thirty-one pinned statement
+- `sha256sum -c SHA256SUMS` checks every file except the build workflow (`.github/`), the thirty-two pinned statement
   files included, before anything is built.
 - `ci/check_build.sh` requires that every module is built, that there are no errors, that `sorry` appears only in
-  the pinned statements of Frames36, FramesTau, BalanceLaw, TieCount, BalanceRankThree and the nine folders of
-  version 1.8.0 (with fixed counts), and that the warnings equal
+  the pinned statements of Frames36, FramesTau, BalanceLaw, TieCount, BalanceRankThree, the nine folders of
+  version 1.8.0 and the one of version 1.9.0 (with fixed counts), and that the warnings equal
   `ci/warning_baseline.tsv`.
 - `ci/audit_check.py` compares every `#print axioms` line with one expected table.
 

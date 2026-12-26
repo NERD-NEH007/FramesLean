@@ -1,6 +1,6 @@
 # Build FramesLean from scratch and run its checks: file hashes, the pinned statements, a clean build of every
 # library (sorry only in the pinned statements of Frames36, FramesTau, BalanceLaw, TieCount, BalanceRankThree and the
-# nine folders of version 1.8.0;
+# nine folders of version 1.8.0 and the folder of version 1.9.0;
 # the known linter
 # warnings must equal
 # ci/warning_baseline.tsv), and the axiom audit. The steps are those of the README's "Build and check" section.
@@ -19,13 +19,13 @@ defaults:
   run:
     shell: bash
 env:
-  LIBS: Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley TwoRow Strict37 Eight Symmetry2n SharpMoment38 SharpMoment39 DeletionMono TwoRowLower Antiprism8 Transfer38 BalanceLaw TieCount BalanceRankThree SpinorValue CenteredCodimTwo StripErasure RealFlagThree TwoRowOrder FriedmanSaddle FlagThree CenteredTwoRow SimplexRecursion
+  LIBS: Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley TwoRow Strict37 Eight Symmetry2n SharpMoment38 SharpMoment39 DeletionMono TwoRowLower Antiprism8 Transfer38 BalanceLaw TieCount BalanceRankThree SpinorValue CenteredCodimTwo StripErasure RealFlagThree TwoRowOrder FriedmanSaddle FlagThree CenteredTwoRow SimplexRecursion FrameDeletion
   AUDITS: >-
     Frames36/AxiomAudit.lean FramesTau/AxiomAudit.lean FramesTau/AxiomAudit2.lean Frames37/AxiomAudit.lean
     RectangularCB/AxiomAudit.lean FramesCeiling/AxiomAudit.lean FramesCeiling/Real/AxiomAudit.lean
     BaseFive/AxiomAudit.lean DualFive/AxiomAudit.lean Uniqueness/AxiomAudit.lean Local37/AxiomAudit.lean
     ETF6/AxiomAudit.lean Five/AxiomAudit.lean Unbiased/AxiomAudit.lean PrimeFourier/AxiomAudit.lean
-    Paley/AxiomAudit.lean TwoRow/AxiomAudit.lean Strict37/AxiomAudit.lean Eight/AxiomAudit.lean Symmetry2n/AxiomAudit.lean Symmetry2n/Audit.lean SharpMoment38/AxiomAudit.lean SharpMoment39/AxiomAudit.lean DeletionMono/AxiomAudit.lean TwoRowLower/AxiomAudit.lean Antiprism8/AxiomAudit.lean Transfer38/AxiomAudit.lean BalanceLaw/AxiomAudit.lean BalanceLaw/AxiomAuditPins.lean TieCount/AxiomAudit.lean TieCount/AxiomAuditPins.lean BalanceRankThree/AxiomAudit.lean CenteredCodimTwo/AxiomAudit.lean StripErasure/AxiomAudit.lean TwoRowOrder/AxiomAudit.lean SpinorValue/AxiomAuditRelease.lean RealFlagThree/AxiomAuditRelease.lean FriedmanSaddle/AxiomAuditRelease.lean FlagThree/AxiomAuditRelease.lean CenteredTwoRow/AxiomAuditRelease.lean SimplexRecursion/AxiomAuditRelease.lean
+    Paley/AxiomAudit.lean TwoRow/AxiomAudit.lean Strict37/AxiomAudit.lean Eight/AxiomAudit.lean Symmetry2n/AxiomAudit.lean Symmetry2n/Audit.lean SharpMoment38/AxiomAudit.lean SharpMoment39/AxiomAudit.lean DeletionMono/AxiomAudit.lean TwoRowLower/AxiomAudit.lean Antiprism8/AxiomAudit.lean Transfer38/AxiomAudit.lean BalanceLaw/AxiomAudit.lean BalanceLaw/AxiomAuditPins.lean TieCount/AxiomAudit.lean TieCount/AxiomAuditPins.lean BalanceRankThree/AxiomAudit.lean CenteredCodimTwo/AxiomAudit.lean StripErasure/AxiomAudit.lean TwoRowOrder/AxiomAudit.lean SpinorValue/AxiomAuditRelease.lean RealFlagThree/AxiomAuditRelease.lean FriedmanSaddle/AxiomAuditRelease.lean FlagThree/AxiomAuditRelease.lean CenteredTwoRow/AxiomAuditRelease.lean SimplexRecursion/AxiomAuditRelease.lean FrameDeletion/AxiomAudit.lean
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -76,6 +76,7 @@ jobs:
             '101c63ed16182b3c77c3ba2bc0ebc782cbb032774b4fb3d0c76ac2b0f9f16552  FlagThree/Statement.lean' \
             '847ba4d33819f74bd08a8bfa79bebbeb2508306e84ed4078496d9154987df29f  CenteredTwoRow/Statement.lean' \
             '45fb848071413f96308d264cadd8700e1fd46f45ce828aabe75b572542b14702  SimplexRecursion/Statement.lean' \
+            '05b9e5ba50f3c5bc957df334d00fd0c30f712fc1dae12658d733d6d521989fbd  FrameDeletion/Statement.lean' \
             | sha256sum -c | tee -a "$L/shas.txt"
           sha256sum -c SHA256SUMS | tee "$L/sha256sums.log"
           echo "SHA256SUMS: $(grep -c ': OK$' "$L/sha256sums.log") files OK" | tee -a "$L/shas.txt"

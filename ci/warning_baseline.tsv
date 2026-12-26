@@ -16,6 +16,8 @@
 1	W	CenteredTwoRow/Release.lean	Variable name `hn` is not explicitly referenced.
 12	W	CenteredTwoRow/Statement.lean	declaration uses `sorry`
 9	W	FlagThree/Statement.lean	declaration uses `sorry`
+1	W	FrameDeletion/Statement.lean	'Mathlib.Data.Real.Archimedean' has been deprecated: please replace this import by
+8	W	FrameDeletion/Statement.lean	declaration uses `sorry`
 8	W	Frames36/Attain.lean	Unused tactic linter: `all_goals
 20	W	Frames36/Attain.lean	Unused tactic linter: `all_goals (try norm_num)` does nothing
 17	W	Frames36/Attain.lean	Unused tactic linter: `all_goals (try ring_nf)` does nothing

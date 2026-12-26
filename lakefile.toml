@@ -1,7 +1,8 @@
 name = "FramesLean"
 defaultTargets = ["Frames36", "FramesTau", "Frames37", "RectangularCB", "FramesCeiling", "BaseFive", "DualFive",
   "Uniqueness", "Local37", "ETF6", "Five", "Unbiased", "PrimeFourier", "Paley", "TwoRow", "Strict37", "Eight", "Symmetry2n", "SharpMoment38", "SharpMoment39", "DeletionMono", "TwoRowLower", "Antiprism8", "Transfer38", "BalanceLaw", "TieCount", "BalanceRankThree",
-  "SpinorValue", "CenteredCodimTwo", "StripErasure", "RealFlagThree", "TwoRowOrder", "FriedmanSaddle", "FlagThree", "CenteredTwoRow", "SimplexRecursion"]
+  "SpinorValue", "CenteredCodimTwo", "StripErasure", "RealFlagThree", "TwoRowOrder", "FriedmanSaddle", "FlagThree", "CenteredTwoRow", "SimplexRecursion",
+  "FrameDeletion"]
 
 # One shared pin for every result: Lean v4.33.1 (lean-toolchain) and this Mathlib revision (Mathlib tag v4.33.1).
 [[require]]
@@ -153,3 +154,7 @@ globs = ["CenteredTwoRow.+"]
 [[lean_lib]]
 name = "SimplexRecursion"
 globs = ["SimplexRecursion.+"]
+
+[[lean_lib]]
+name = "FrameDeletion"
+globs = ["FrameDeletion.+"]

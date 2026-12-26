@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.9.0
+One folder added. The files of version 1.8.0 are unchanged except README.md, CHANGELOG.md, `lakefile.toml`,
+`ci/audit_check.py`, `ci/check_build.sh`, `ci/warning_baseline.tsv`, the build workflow and SHA256SUMS. The toolchain is
+unchanged (Lean v4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474). The build workflow builds the new folder and
+runs its audit file (`AxiomAudit.lean`); its time limits are unchanged (90 minutes for the build step,
+100 for the job).
+- `FrameDeletion/`: the deletion rule for the least share of a real k × (n + 1) matrix F with k ≤ n and every k × k
+  minor nonzero: 1/share(F) ≥ (Σ_i 1/v_i)/(n + 1 − k) whenever every one-column deletion F_i has share at most v_i;
+  the form with one bound for every deletion; some deletion keeps share at least ((n + 1)/(n + 1 − k)) share(F); the
+  three-row form (the deletion rule of the real three-row paper, 10.5281/zenodo.25139023); and the double count Σ_i total(F_i) = (n + 1 − k) total(F).
+- One pinned statement file is added, `FrameDeletion/Statement.lean` (thirty-two in total). Its statements
+  keep a `sorry` placeholder, as those of Frames36 and FramesTau do.
+
 ## 1.8.0
 Nine folders added, and the toolchain moves to Lean v4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (Mathlib tag
 v4.33.1). The files of version 1.7.0 are unchanged except README.md, CHANGELOG.md, `lean-toolchain`, `lakefile.toml`,
