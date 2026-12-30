@@ -1,0 +1,53 @@
+import DeficitIdentity.Release
+import DeficitIdentity.Controls
+import DeficitIdentity.Hypotheses
+
+#print axioms DeficitIdentity.Release.relation_step
+#print axioms DeficitIdentity.Release.size_step
+#print axioms DeficitIdentity.Release.deficit_identity
+#print axioms DeficitIdentity.Release.K_eq_kl
+#print axioms DeficitIdentity.Release.B_eq_kl
+#print axioms DeficitIdentity.Release.K_nonneg
+#print axioms DeficitIdentity.Release.B_nonneg
+#print axioms DeficitIdentity.Release.G_le_of_lam_nonneg
+#print axioms DeficitIdentity.Release.least_share_le
+#print axioms DeficitIdentity.Controls.deficit_identity_without_hw
+#print axioms DeficitIdentity.Controls.least_share_le_without_htie
+#print axioms DeficitIdentity.Controls.G_le_of_lam_nonneg_without_hlam
+#print axioms DeficitIdentity.Controls.least_share_le_satisfiable
+#print axioms DeficitIdentity.Controls.least_share_le_satisfiable_rel
+#print axioms DeficitIdentity.Hypotheses.relation_step_no_hrF
+#print axioms DeficitIdentity.Hypotheses.deficit_identity_no_hrF
+#print axioms DeficitIdentity.Hypotheses.K_nonneg_no_hF_hx
+#print axioms DeficitIdentity.Hypotheses.B_nonneg_no_hx
+#print axioms DeficitIdentity.Hypotheses.relation_step_without_hF
+#print axioms DeficitIdentity.Hypotheses.relation_step_without_hx
+#print axioms DeficitIdentity.Hypotheses.relation_step_without_hrx
+#print axioms DeficitIdentity.Hypotheses.size_step_without_hF
+#print axioms DeficitIdentity.Hypotheses.size_step_without_hx
+#print axioms DeficitIdentity.Hypotheses.deficit_identity_without_hF
+#print axioms DeficitIdentity.Hypotheses.deficit_identity_without_hx
+#print axioms DeficitIdentity.Hypotheses.deficit_identity_without_hrx
+#print axioms DeficitIdentity.Hypotheses.deficit_identity_without_hbal
+#print axioms DeficitIdentity.Hypotheses.K_eq_kl_without_hF
+#print axioms DeficitIdentity.Hypotheses.K_eq_kl_without_hx
+#print axioms DeficitIdentity.Hypotheses.B_eq_kl_without_hF
+#print axioms DeficitIdentity.Hypotheses.B_eq_kl_without_hx
+#print axioms DeficitIdentity.Hypotheses.B_eq_kl_without_hrF
+#print axioms DeficitIdentity.Hypotheses.B_eq_kl_without_hrx
+#print axioms DeficitIdentity.Hypotheses.B_nonneg_without_hF
+#print axioms DeficitIdentity.Hypotheses.B_nonneg_without_hrF
+#print axioms DeficitIdentity.Hypotheses.G_le_of_lam_nonneg_without_hF
+#print axioms DeficitIdentity.Hypotheses.least_share_le_without_hF
+#print axioms DeficitIdentity.Hypotheses.G_le_of_lam_nonneg_without_hx
+#print axioms DeficitIdentity.Hypotheses.least_share_le_without_hx
+#print axioms DeficitIdentity.Hypotheses.G_le_of_lam_nonneg_without_hrF
+#print axioms DeficitIdentity.Hypotheses.least_share_le_without_hrF
+#print axioms DeficitIdentity.Hypotheses.G_le_of_lam_nonneg_without_hrx
+#print axioms DeficitIdentity.Hypotheses.least_share_le_without_hrx
+#print axioms DeficitIdentity.Hypotheses.G_le_of_lam_nonneg_without_hw
+#print axioms DeficitIdentity.Hypotheses.least_share_le_without_hw
+#print axioms DeficitIdentity.Hypotheses.G_le_of_lam_nonneg_without_hbal
+#print axioms DeficitIdentity.Hypotheses.least_share_le_without_hbal
+#print axioms DeficitIdentity.Hypotheses.least_share_le_without_hw0
+#print axioms DeficitIdentity.Hypotheses.least_share_le_without_hlam

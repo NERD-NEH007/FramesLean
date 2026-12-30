@@ -3,8 +3,8 @@
 Machine-checked results on frames, in Lean 4 with Mathlib. The library grows by one folder per result. A result enters
 the library only after an independent source read and a clean rebuild from scratch.
 
-Library DOI (all versions): 10.5281/zenodo.24987008. Latest version 1.9.0: 10.5281/zenodo.25668300. Earlier
-versions: 1.8.0, 10.5281/zenodo.25619100; 1.7.0, 10.5281/zenodo.25551615; 1.6.0, 10.5281/zenodo.25314307; 1.5.0, 10.5281/zenodo.25253090; 1.4.0, 10.5281/zenodo.25242923; 1.3.0, 10.5281/zenodo.25222931; 1.2.0, 10.5281/zenodo.25075503; 1.0.0, 10.5281/zenodo.24987009. CHANGELOG.md lists what each version
+Library DOI (all versions): 10.5281/zenodo.24987008. Latest version 1.10.0: 10.5281/zenodo.25773540. Earlier
+versions: 1.9.0, 10.5281/zenodo.25668300; 1.8.0, 10.5281/zenodo.25619100; 1.7.0, 10.5281/zenodo.25551615; 1.6.0, 10.5281/zenodo.25314307; 1.5.0, 10.5281/zenodo.25253090; 1.4.0, 10.5281/zenodo.25242923; 1.3.0, 10.5281/zenodo.25222931; 1.2.0, 10.5281/zenodo.25075503; 1.0.0, 10.5281/zenodo.24987009. CHANGELOG.md lists what each version
 added.
 
 Most results are from the paper "Erasure-robust Parseval frames: exact max–min minors and the optimality of unbiased
@@ -18,6 +18,8 @@ minors of Parseval frames" (10.5281/zenodo.25551669). The nine folders added in 
 10.5281/zenodo.25545200; FriedmanSaddle, 10.5281/zenodo.25544533; TwoRowOrder and SimplexRecursion, 10.5281/zenodo.25546537.
 The folder added in version 1.9.0 is described in "Version 1.9.0" below. The three-row rule of FrameDeletion
 (`inv_share_ge_three`) is the deletion rule of the paper "Signed logarithmic certificates and optimal worst-minor designs for nine through twelve real Parseval measurements" (10.5281/zenodo.25139023).
+The two folders added in version 1.10.0, DeficitIdentity and RelationAMGM, are described in "Version 1.10.0" below.
+Their source is the paper "Certificates for max–min problems on products: weighted AM–GM, relative entropy and an exact deficit" (10.5281/zenodo.25773475).
 The main results of CenteredCodimTwo and CenteredTwoRow are not in a paper yet. A frame here is a
 complex (or real) d × n matrix F with F F* = I (a Parseval frame); m(F) is the least squared modulus of its d × d
 minors, M(d,n) the supremum of m over all such F, and ρ(d,n) = C(n,d) · M(d,n).
@@ -62,6 +64,8 @@ minors, M(d,n) the supremum of m over all such F, and ρ(d,n) = C(n,d) · M(d,n)
 | Centered real 2 × n frames: the power-of-two law | `CenteredTwoRow/`, `CenteredTwoRow/Statement.lean` | Every real 2 × n Parseval frame has least squared minor at most ν n = (4/n²) sin²(π/n) (`least_le_nu`); for n ≥ 3 the equally spaced frame attains it (`least_regFrame`) and is the only frame that does, up to an orthogonal matrix on the left, a reordering of the columns and column signs (`eq_regular_of_least_eq_nu`); for n ≥ 3 a centered frame reaches ν n exactly when a signing of the equally spaced columns sums to zero (`signing_iff`), which happens when an odd prime divides n and not when n is a power of two (`signing_of_odd_prime_dvd`, `no_signing_of_two_pow`); for n ≥ 3 some centered frame reaches ν n if and only if n is not a power of two (`power_of_two_law`); for n = 2^a ≥ 4 every centered frame, and the attained maximum, lies strictly below ν n (`least_lt_nu_of_two_pow`, `exists_isMaxOn`, `sup_lt_nu_of_two_pow`); ν 6 = 1/36 and a centered 2 × 6 frame attains it at exactly six column pairs (`nu_six`, `sixFrame_spec`) | propext, Classical.choice, Quot.sound |
 | The lower endpoints of the complex rank-r frame window, CONDITIONAL on five pen inputs | `SimplexRecursion/`, `SimplexRecursion/Statement.lean` | Pure arithmetic from hypotheses: for any b satisfying `Inputs b` (one point, packing, the complex Lefmann bound for an even number of points, the simplex recursion, on d ≤ 8 and 1 ≤ k ≤ d + 1), r + 2 b(r, r − 1) is at least 16/3, 13/2, 153/20, 26/3, 1371/140 and 109/10 for r = 4, …, 9, and at least 87/10 for r = 7 if also `Plane b` (b(3,2) ≥ 7/12) (`rank_four`, …, `rank_nine`, `rank_seven_plain`); each value is attained by some b meeting the same hypotheses (`rank_four_exact`, …, `rank_nine_exact`, `rank_seven_plain_exact`). Nothing here is a machine-checked bound for frames | propext, Classical.choice, Quot.sound; `Inputs` and `Plane` are explicit hypotheses, not axioms |
 | Deleting a column: the least share of a real k × (n + 1) matrix | `FrameDeletion/`, `FrameDeletion/Statement.lean` | For a real k × (n + 1) matrix F, share(F) is its least squared k × k minor divided by the sum of all of them, and F_i is F with column i deleted. With k ≤ n and every k × k minor of F nonzero: share(F) > 0 (`share_pos`); (Σ_i 1/share(F_i))/(n + 1 − k) ≤ 1/share(F) (`inv_share_ge`), and the same with any bounds v_i ≥ share(F_i) in place of share(F_i) (`inv_share_ge_of_le`); with one bound v for every deletion, share(F) ≤ ((n + 1 − k)/(n + 1)) v (`share_le_of_le`); some deletion has share at least ((n + 1)/(n + 1 − k)) share(F) (`exists_delete_share_ge`); for three rows and n ≥ 3, the factor 1/(n − 2) (`inv_share_ge_three`). With k ≤ n alone, the least squared minor does not decrease under deletion (`least_le_least_delete`); for every F, the squared minors of the n + 1 deletions sum to (n + 1 − k) times those of F (`sum_total_delete`) | propext, Classical.choice, Quot.sound |
+| The deficit identity | `DeficitIdentity/`, `DeficitIdentity/Statement.lean` | For positive vectors F and x on a finite index set that satisfy the same finitely many monomial relations (`Rel`), and real weights w and multipliers λ with **Σ w = 1** and the **balance 2 share(F) − 2 w = Σ_ρ λ_ρ a_ρ** (share(F)_S = F_S²/Σ_U F_U², a_ρ the vector `avec` of relation ρ at F): G_w(F) − G_w(x) = K(F, x) + Σ_ρ λ_ρ B_ρ(F, x), where G_w(x) = Σ_S w_S log share(x)_S (`deficit_identity`); K and every B_ρ are Kullback–Leibler divergences (`K_eq_kl`, `B_eq_kl`) and nonnegative (`K_nonneg`, `B_nonneg`); with every λ_ρ ≥ 0, G_w(x) ≤ G_w(F) (`G_le_of_lam_nonneg`), and if also w ≥ 0 and w is nonzero only on least shares of F, some share of x is at most the least share of F (`least_share_le`); the two steps `size_step` and `relation_step` | propext, Classical.choice, Quot.sound |
+| The certificate inequality | `RelationAMGM/`, `RelationAMGM/Statement.lean` | Weighted AM–GM on a size line Σ_S c_S x_S^d ≤ H and on monomial relations Σ_j mono(e_ρj)(x) ≤ mono(e_ρ)(x), for positive x, with weights w ≥ 0 summing to 1 (c ≥ 0, with c_S > 0 where w_S > 0), multipliers λ_ρ ≥ 0 and splits θ_ρj > 0 with Σ_j θ_ρj = 1 whose exponents `alpha` are nonnegative and sum to d: C m^d ≤ H for every m > 0 with m ≤ x_S for all S, where log C = Σ_S w_S log(c_S/w_S) − Σ_ρ λ_ρ Σ_j θ_ρj log θ_ρj, a term with w_S = 0 counting as 0 (`certified_bound`; the steps `size_step`, `relation_step`, `log_bound`); for d = 2 and c = 1, m²/Σ_S x_S² ≤ 1/C (`share_bound`); `sharp_example` computes C = 3 for three variables, no relation and uniform weights. This is the inequality only: no certificate, certificate checker or bound for a particular family is checked here | propext, Classical.choice, Quot.sound |
 
 The sha256 of every pinned statement file is in SHA256SUMS. In the last column, some supporting lemmas use a subset of
 the three axioms; `ci/audit_check.py` lists the exact axioms of every audited name.
@@ -278,6 +282,36 @@ workflow and SHA256SUMS.
   `Hypotheses.lean` shows what fails without each hypothesis; for k > n some of its versions hold only through Lean's
   conventions (division by zero is zero, the infimum of an empty family is zero) and are not statements about frames.
 
+### Version 1.10.0
+Two folders are added, DeficitIdentity and RelationAMGM. For each, the pinned file `Statement.lean` states the
+released theorems with a `sorry` placeholder; the theorems of `Release.lean` are the released ones. The files of
+version 1.9.0 are unchanged except README.md, CHANGELOG.md, `lakefile.toml`, `ci/audit_check.py`,
+`ci/check_build.sh`, `ci/warning_baseline.tsv`, the build workflow and SHA256SUMS.
+- **Kernel check of the two folders.** For DeficitIdentity and RelationAMGM: "FORMALLY VERIFIED (Lean 4.33.1 kernel). Our modules were rebuilt and replayed with leanchecker; Mathlib v4.33.1 was used as officially prebuilt and was not replayed." The toolchain is
+  that of version 1.8.0 (Lean 4.33.1, Mathlib 0df444a360, tag v4.33.1).
+- **Every folder.** Every module of every folder of version 1.10.0 was rebuilt from source with Lean 4.33.1 and
+  replayed with leanchecker, in one run, against the same prebuilt Mathlib. In that run a separate audit also compared
+  the released theorems of BalanceLaw, TieCount, BalanceRankThree, the nine folders of version 1.8.0, the folder of
+  version 1.9.0 and the two folders of version 1.10.0 with their pinned statements; it did not cover the other
+  folders of earlier versions.
+- **DeficitIdentity.** DeficitIdentity/ treats positive real vectors indexed by a finite set together with finitely many
+  monomial relations `Rel` (a monomial equal to a sum of monomials). `DeficitIdentity.deficit_identity`, under the two
+  hypotheses Σ w = 1 and 2 share(F) − 2 w = Σ_ρ λ_ρ a_ρ, writes the gap G_w(F) − G_w(x) as K(F, x) + Σ_ρ λ_ρ B_ρ(F, x);
+  `K_eq_kl` and `B_eq_kl` identify K and B_ρ as Kullback–Leibler divergences, `K_nonneg` and `B_nonneg` give their signs,
+  and `G_le_of_lam_nonneg` and `least_share_le` are the consequences when every λ_ρ ≥ 0. No frame, sign class or cell
+  appears in these statements, and nothing about which frames satisfy the hypotheses is formalized. Some of the
+  counterexamples in `Hypotheses.lean` rest on Lean's conventions (log 0 = 0, division by zero is zero) and are not
+  statements about frames.
+- **RelationAMGM.** RelationAMGM/ formalizes the certificate inequality: `RelationAMGM.certified_bound` gives C m^d ≤ H
+  from weighted AM–GM on the size line (`size_step`) and on each monomial relation (`relation_step`), combined in
+  `log_bound`; `share_bound` is its form for d = 2 and c = 1. The certificate inequality is formally verified; no
+  certificate, no program that checks certificates and no bound obtained from one is formalized here. `sharp_example`
+  computes the constant C = 3 for three variables with no relation and uniform weights; that the inequality is then
+  attained is shown in `Controls.lean` (`RelationAMGMControls.satisfiable`, and with a relation in use,
+  `RelationAMGMControls.satisfiable_active`), which is audited but not released. (The docstring of `sharp_example` reads "The bound is attained"; the theorem itself
+  states only that the constant is 3.) Some checks in `Hypotheses.lean` rest on log 0 = 0 in Lean and are not
+  statements about frames.
+
 ### Proved in Lean and proved on paper only
 Of the paper's results, these are proved in the paper only (not formalized here):
 - Theorem 3.2 (the optimizers of Theorem 3.1 are exactly the frames equivalent to two unbiased bases) and the equality
@@ -380,17 +414,23 @@ names, and only the three standard axioms for the released ones. `FramesTau/Stat
   statement by `rfl` on its type. The checks of which hypotheses are needed (`Hypotheses.lean`, `Controls.lean`) are proved and printed by
   `AxiomAudit.lean`, but not released and not tied. `#print axioms` shows only the three standard axioms for every
   name these audit files print; they print no pinned name.
+- **The two folders of version 1.10.0.** As for Frames36: each `Statement.lean` states the released theorems with a
+  `sorry` placeholder, and each released theorem of `Release.lean` is restated word for word and tied to its pinned
+  statement by `rfl` on its type, with the same universe levels named on both sides. The checks of which hypotheses
+  are needed (`Hypotheses.lean`, `Controls.lean`) are proved and printed by `AxiomAudit.lean`, but not released and
+  not tied. `#print axioms` shows only the three standard axioms for every name these audit files print; they print
+  no pinned name.
 - **Uniqueness, ETF6, Five, Unbiased, PrimeFourier, Paley.** These folders have no separate statement file; their
   theorems are stated in their own modules, with the definitions of the pinned files where they use them.
 
 ## Known build warnings
-The build prints 148 "declaration uses `sorry`" warnings: six from `Frames36/Statement.lean`, two from `FramesTau/Statement.lean`, 6 from `BalanceLaw/Statement.lean`, 2 from `TieCount/RankTwoStatement.lean`, 6 from `TieCount/Statement.lean`, 11 from `BalanceRankThree/Statement.lean`, 12 from `SpinorValue/Statement.lean`, 12 from `CenteredCodimTwo/Statement.lean`, 13 from `StripErasure/Statement.lean`, 9 from `RealFlagThree/Statement.lean`, 13 from `TwoRowOrder/Statement.lean`, 13 from `FriedmanSaddle/Statement.lean`, 9 from `FlagThree/Statement.lean`, 12 from `CenteredTwoRow/Statement.lean`, 14 from `SimplexRecursion/Statement.lean`, 8 from `FrameDeletion/Statement.lean`. They come only from these pinned statement files, whose statement declarations keep a
+The build prints 163 "declaration uses `sorry`" warnings: six from `Frames36/Statement.lean`, two from `FramesTau/Statement.lean`, 6 from `BalanceLaw/Statement.lean`, 2 from `TieCount/RankTwoStatement.lean`, 6 from `TieCount/Statement.lean`, 11 from `BalanceRankThree/Statement.lean`, 12 from `SpinorValue/Statement.lean`, 12 from `CenteredCodimTwo/Statement.lean`, 13 from `StripErasure/Statement.lean`, 9 from `RealFlagThree/Statement.lean`, 13 from `TwoRowOrder/Statement.lean`, 13 from `FriedmanSaddle/Statement.lean`, 9 from `FlagThree/Statement.lean`, 12 from `CenteredTwoRow/Statement.lean`, 14 from `SimplexRecursion/Statement.lean`, 8 from `FrameDeletion/Statement.lean`, 9 from `DeficitIdentity/Statement.lean`, 6 from `RelationAMGM/Statement.lean`. They come only from these pinned statement files, whose statement declarations keep a
 `sorry` placeholder by design (see "What pinned means" above); no other file prints one. No released theorem depends on
 them: the axiom audit prints the axioms of every released theorem and of the lemmas behind it, and `ci/audit_check.py`
 requires exactly the listed axioms for each name (only propext, Classical.choice and Quot.sound, or a subset), and
 `sorryAx` only for the pinned statement names (`Frames36.minor_bound`, `Frames36.MC36`, `FramesTau.tau_bound`,
-`FramesTau.F0_tau`, and the pinned names of BalanceLaw and TieCount). The pinned names of BalanceRankThree and of the folder of version 1.9.0 are not
-printed.
+`FramesTau.F0_tau`, and the pinned names of BalanceLaw and TieCount). The pinned names of BalanceRankThree and of the folders of versions 1.9.0 and 1.10.0 are
+not printed.
 
 The build also prints linter warnings: unused tactics and "this tactic is never executed" in `Frames36/Attain.lean`
 (generated proofs), unused simp arguments, unused variable names in `FramesTau/WeightedFivePointCore.lean`, and one
@@ -441,6 +481,8 @@ FlagThree/                      complex full flags of ℂ³: the value 1/9
 CenteredTwoRow/                 centered real 2 × n frames: the power-of-two law
 SimplexRecursion/               lower endpoints of the rank-r frame window, conditional on five pen inputs
 FrameDeletion/                  deleting a column of a real k × (n + 1) matrix: the least share
+DeficitIdentity/                the deficit identity under monomial relations
+RelationAMGM/                   the certificate inequality C m^d ≤ H by weighted AM–GM
 ci/                             the build check (with the warning baseline) and the axiom audit
 CHANGELOG.md                    what each version added
 SHA256SUMS                      the sha256 of every other file of the library, except the build workflow (.github/)
@@ -449,25 +491,25 @@ LICENSE, NOTICE                 Apache-2.0
 Each folder of versions 1.0 to 1.7 has an `AxiomAudit.lean` (FramesTau also `AxiomAudit2.lean`, FramesCeiling also
 `Real/AxiomAudit.lean`, Symmetry2n also `Audit.lean`, BalanceLaw and TieCount also `AxiomAuditPins.lean`). Of the
 folders of version 1.8.0, CenteredCodimTwo, StripErasure and TwoRowOrder have an `AxiomAudit.lean`, and the other
-six an `AxiomAuditRelease.lean`, which prints the axioms of every released theorem of the folder. Each folder of
-version 1.9.0 has an `AxiomAudit.lean`.
+six an `AxiomAuditRelease.lean`, which prints the axioms of every released theorem of the folder. The folder of
+version 1.9.0 and each folder of version 1.10.0 have an `AxiomAudit.lean`.
 
 ## Build and check
 ```
 sha256sum -c SHA256SUMS
 lake exe cache get
-LIBS="Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley TwoRow Strict37 Eight Symmetry2n SharpMoment38 SharpMoment39 DeletionMono TwoRowLower Antiprism8 Transfer38 BalanceLaw TieCount BalanceRankThree SpinorValue CenteredCodimTwo StripErasure RealFlagThree TwoRowOrder FriedmanSaddle FlagThree CenteredTwoRow SimplexRecursion FrameDeletion"
+LIBS="Frames36 FramesTau Frames37 RectangularCB FramesCeiling BaseFive DualFive Uniqueness Local37 ETF6 Five Unbiased PrimeFourier Paley TwoRow Strict37 Eight Symmetry2n SharpMoment38 SharpMoment39 DeletionMono TwoRowLower Antiprism8 Transfer38 BalanceLaw TieCount BalanceRankThree SpinorValue CenteredCodimTwo StripErasure RealFlagThree TwoRowOrder FriedmanSaddle FlagThree CenteredTwoRow SimplexRecursion FrameDeletion DeficitIdentity RelationAMGM"
 lake build $LIBS 2>&1 | tee build.log
 find $LIBS -name '*.lean' | LC_ALL=C sort | sed 's#\.lean$##; s#/#.#g' > modules.txt
 bash ci/check_build.sh build.log modules.txt
 for f in $(find $LIBS -name 'AxiomAudit*.lean' | LC_ALL=C sort) Symmetry2n/Audit.lean; do lake env lean "$f"; done 2>&1 | tee audit.log
 python3 -I ci/audit_check.py audit.log
 ```
-- `sha256sum -c SHA256SUMS` checks every file except the build workflow (`.github/`), the thirty-two pinned statement
+- `sha256sum -c SHA256SUMS` checks every file except the build workflow (`.github/`), the thirty-four pinned statement
   files included, before anything is built.
 - `ci/check_build.sh` requires that every module is built, that there are no errors, that `sorry` appears only in
   the pinned statements of Frames36, FramesTau, BalanceLaw, TieCount, BalanceRankThree, the nine folders of
-  version 1.8.0 and the one of version 1.9.0 (with fixed counts), and that the warnings equal
+  version 1.8.0, the one of version 1.9.0 and the two of version 1.10.0 (with fixed counts), and that the warnings equal
   `ci/warning_baseline.tsv`.
 - `ci/audit_check.py` compares every `#print axioms` line with one expected table.
 

@@ -15,6 +15,7 @@
 2	W	CenteredTwoRow/Release.lean	Variable name `ha` is not explicitly referenced.
 1	W	CenteredTwoRow/Release.lean	Variable name `hn` is not explicitly referenced.
 12	W	CenteredTwoRow/Statement.lean	declaration uses `sorry`
+9	W	DeficitIdentity/Statement.lean	declaration uses `sorry`
 9	W	FlagThree/Statement.lean	declaration uses `sorry`
 1	W	FrameDeletion/Statement.lean	'Mathlib.Data.Real.Archimedean' has been deprecated: please replace this import by
 8	W	FrameDeletion/Statement.lean	declaration uses `sorry`
@@ -41,6 +42,7 @@
 4	W	FramesTau/WeightedFivePointCore.lean	Variable name `hm` is not explicitly referenced.
 13	W	FriedmanSaddle/Statement.lean	declaration uses `sorry`
 9	W	RealFlagThree/Statement.lean	declaration uses `sorry`
+6	W	RelationAMGM/Statement.lean	declaration uses `sorry`
 1	W	SharpMoment38/Balance.lean	Variable name `a` is not explicitly referenced.
 1	W	SharpMoment38/Balance.lean	Variable name `i` is not explicitly referenced.
 2	W	SharpMoment38/Frame.lean	This simp argument is unused:

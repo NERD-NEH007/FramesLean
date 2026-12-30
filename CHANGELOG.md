@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.10.0
+Two folders added. The files of version 1.9.0 are unchanged except README.md, CHANGELOG.md, `lakefile.toml`,
+`ci/audit_check.py`, `ci/check_build.sh`, `ci/warning_baseline.tsv`, the build workflow and SHA256SUMS. The toolchain is
+unchanged (Lean v4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474). The build workflow builds the new folders and
+runs their two audit files (`AxiomAudit.lean` of each); its time limits are unchanged (90 minutes for the build step,
+100 for the job).
+- `DeficitIdentity/`: for positive vectors F and x satisfying the same finitely many monomial relations, and weights w
+  and multipliers λ with Σ w = 1 and 2 share(F) − 2 w = Σ_ρ λ_ρ a_ρ, the identity G_w(F) − G_w(x) = K + Σ_ρ λ_ρ B_ρ with
+  K and B_ρ Kullback–Leibler divergences; its consequences when every λ_ρ ≥ 0.
+- `RelationAMGM/`: the certificate inequality C m^d ≤ H from weighted AM–GM on a size line and on monomial relations;
+  for d = 2 and c = 1, m²/Σ x² ≤ 1/C. The inequality only: no certificate and no certificate checker is formalized.
+- Two pinned statement files are added, one `Statement.lean` per new folder (thirty-four in total). Their statements
+  keep a `sorry` placeholder, as those of Frames36 and FramesTau do.
+
 ## 1.9.0
 One folder added. The files of version 1.8.0 are unchanged except README.md, CHANGELOG.md, `lakefile.toml`,
 `ci/audit_check.py`, `ci/check_build.sh`, `ci/warning_baseline.tsv`, the build workflow and SHA256SUMS. The toolchain is
